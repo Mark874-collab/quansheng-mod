@@ -33,7 +33,7 @@
         .card h3 { color: #38bdf8; font-size: 15px; margin-bottom: 10px; }
         .card p { font-size: 12.5px; color: #94a3b8; margin-bottom: 10px; line-height: 1.4; }
         input[type="text"], input[type="number"], select { width: 100%; background: #0e131b; border: 1px solid #283244; color: #fff; padding: 7px 10px; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
-        canvas { background: #ffedd5; width: 320px; height: 160px; image-rendering: pixelated; border: 4px solid #ea580c; border-radius: 8px; display: block; margin: 10px auto; box-shadow: 0 0 20px rgba(234, 88, 12, 0.3); }
+        canvas { background: #ffedd5; width: 320px; height: 160px; image-rendering: pixelated; border: 4px solid #ea580c; border-radius: 8px; display: block; margin: 10px auto; }
         .btn-act { background: #2563eb; color: #fff; border: none; padding: 8px 13px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 6px; margin-top: 4px; }
         .btn-green { background: #059669; }
         table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -55,6 +55,7 @@
             <button id="nav-guide" class="nav-btn" onclick="openTab('guide')">📖 Шпаргалка</button>
         </div>
     </header>
+
     <div class="tools-bar" id="sub-toolbar">
         <div class="tool-list" id="tool-list"></div>
         <div style="display:flex; gap:8px;">
@@ -68,7 +69,6 @@
     <main>
         <iframe id="frame" allow="serial; usb"></iframe>
 
-        <!-- Улучшенный генератор логотипа 128x64 -->
         <div id="panel-logo" class="pro-panel hidden">
             <div class="card">
                 <h3>🎨 Конструктор логотипа (128×64 пикс.)</h3>
@@ -81,35 +81,31 @@
                 </select>
                 <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">Или загрузите свою картинку:</label>
                 <input type="file" id="l-img" accept="image/*" onchange="loadImg(event)">
-                <label style="font-size:12px; color:#94a3b8;">Чёткость картинки (порог ч/б): <input type="range" id="l-thresh" min="40" max="220" value="128" oninput="reprocessImg()"></label>
+                <label style="font-size:12px; color:#94a3b8;">Чёткость картинки: <input type="range" id="l-thresh" min="40" max="220" value="128" oninput="reprocessImg()"></label>
                 <div style="margin-top:8px;">
                     <button class="btn-act" onclick="savePNG()">💾 Скачать PNG</button>
-                    <button class="btn-act btn-green" onclick="saveBIN()">📦 Скачать .BIN для прошивки</button>
+                    <button class="btn-act btn-green" onclick="saveBIN()">📦 Скачать .BIN</button>
                 </div>
             </div>
             <div class="card" style="text-align:center;">
                 <h3>📟 Как будет выглядеть на дисплее</h3>
                 <canvas id="c-logo" width="128" height="64"></canvas>
-                <p style="font-size:11.5px;">Размер строго 128×64 пикселя (1 битный цвет), как требует экран UV-K5/UV-K6.</p>
             </div>
         </div>
-
-        <!-- Генератор сетки каналов и калькулятор антенн -->
         <div id="panel-calc" class="pro-panel hidden">
             <div class="card">
                 <h3>📋 Готовая сетка каналов (LPD + PMR + Авиа)</h3>
-                <p>Не вбивайте 80 каналов вручную! Скачайте готовый файл <b>.CSV</b> для программы CHIRP или веб-загрузчика — в нём уже прописаны 8 каналов PMR, 69 каналов LPD, Авиа-вышка и МКС:</p>
-                <button class="btn-act btn-green" onclick="downloadChannelsCSV()">📥 Скачать готовый файл каналов (.CSV)</button>
+                <p>Скачайте готовый файл <b>.CSV</b> для программы CHIRP или веб-загрузчика (8 каналов PMR, 69 каналов LPD, Авиа и МКС):</p>
+                <button class="btn-act btn-green" onclick="downloadChannelsCSV()">📥 Скачать файл каналов (.CSV)</button>
             </div>
             <div class="card">
                 <h3>📡 Калькулятор длины антенны (¼ и ½ волны)</h3>
-                <p>Введите рабочую частоту в МГц (например, <b>145.500</b> или <b>433.925</b>):</p>
+                <p>Введите частоту в МГц (например, <b>145.500</b> или <b>433.925</b>):</p>
                 <input type="number" id="freq-in" value="433.925" step="0.025" oninput="calcAntenna()">
                 <div id="ant-res" class="quiz-res"></div>
             </div>
         </div>
 
-        <!-- Шпаргалка и тест ревизий -->
         <div id="panel-guide" class="pro-panel hidden">
             <div class="card">
                 <h3>🔍 Определитель ревизии рации</h3>
@@ -131,6 +127,7 @@
             </div>
         </div>
     </main>
+
     <script translate="no">
         const ownHost = window.location.origin;
         let uploadedImg = null;
@@ -171,7 +168,6 @@
                 ]
             }
         };
-
         function openTab(t) {
             document.querySelectorAll('.nav-btn').forEach(b => b.className = 'nav-btn');
             const btn = document.getElementById('nav-' + t);
@@ -240,16 +236,13 @@
             const dark = document.getElementById('l-theme').value === 'dark';
             const bg = dark ? '#1c1917' : '#ffedd5';
             const fg = dark ? '#fb923c' : '#000000';
-
             ctx.imageSmoothingEnabled = false;
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, 128, 64);
-
             ctx.strokeStyle = fg;
             ctx.lineWidth = 2;
             ctx.strokeRect(2, 2, 124, 60);
             ctx.strokeRect(5, 5, 118, 54);
-
             ctx.fillStyle = fg;
             ctx.textAlign = 'center';
             ctx.font = 'bold 14px Arial, sans-serif';
@@ -272,25 +265,17 @@
             const ctx = c.getContext('2d');
             const thresh = parseInt(document.getElementById('l-thresh').value);
             const dark = document.getElementById('l-theme').value === 'dark';
-
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, 128, 64);
             ctx.drawImage(uploadedImg, 0, 0, 128, 64);
             const imgData = ctx.getImageData(0, 0, 128, 64);
             const d = imgData.data;
-
             for (let i = 0; i < d.length; i += 4) {
                 const lum = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
-                const isPixelOn = dark ? (lum > thresh) : (lum < thresh);
-                if (isPixelOn) {
-                    d[i] = dark ? 251 : 0;
-                    d[i+1] = dark ? 146 : 0;
-                    d[i+2] = dark ? 60 : 0;
-                } else {
-                    d[i] = dark ? 28 : 255;
-                    d[i+1] = dark ? 25 : 237;
-                    d[i+2] = dark ? 23 : 213;
-                }
+                const on = dark ? (lum > thresh) : (lum < thresh);
+                d[i] = on ? (dark ? 251 : 0) : (dark ? 28 : 255);
+                d[i+1] = on ? (dark ? 146 : 0) : (dark ? 25 : 237);
+                d[i+2] = on ? (dark ? 60 : 0) : (dark ? 23 : 213);
             }
             ctx.putImageData(imgData, 0, 0);
         }
@@ -329,8 +314,7 @@
             const wave = 299.792 / f;
             const q = (wave * 0.25 * 0.95 * 100).toFixed(1);
             const h = (wave * 0.5 * 0.95 * 100).toFixed(1);
-            document.getElementById('ant-res').innerHTML =
-                `📏 Для частоты <b>${f} МГц</b>:<br>• Четвертьволновый штырь (¼ λ): <b>${q} см</b><br>• Полуволновый диполь (½ λ): <b>${h} см</b>`;
+            document.getElementById('ant-res').innerHTML = `📏 Для частоты <b>${f} МГц</b>:<br>• Четвертьволновый штырь (¼ λ): <b>${q} см</b><br>• Полуволновый диполь (½ λ): <b>${h} см</b>`;
         }
 
         function downloadChannelsCSV() {
@@ -342,7 +326,8 @@
             }
             for (let i = 0; i < 69; i++) {
                 const freq = (433.075 + i * 0.025).toFixed(5);
-                csv += `${loc++},LPD ${i+1},${freq},,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`;            }
+                csv += `${loc++},LPD ${i+1},${freq},,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`;
+            }
             csv += `${loc++},ISS MKS,145.80000,,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`;
             csv += `${loc++},AVIA 121.5,121.50000,,0.000000,,88.5,88.5,023,NN,AM,25.0,\n`;
             const a = document.createElement('a');
