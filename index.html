@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quansheng Universal Flasher — V1 / V2 / V3</title>
+    <title>Quansheng Universal Flasher — MAX EDITION (V1 / V2 / V3)</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
         body { background: #0b0e14; color: #f0f4f8; display: flex; flex-direction: column; height: 100vh; }
@@ -48,15 +48,15 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
-        .tool-buttons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .tool-buttons { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
         .tool-label { font-size: 12px; color: #94a3b8; margin-right: 4px; }
         .tool-btn {
             background: #1e2430;
             color: #cbd5e1;
             border: 1px solid #334155;
-            padding: 5px 12px;
+            padding: 5px 11px;
             border-radius: 6px;
             font-size: 12px;
             font-weight: 600;
@@ -66,10 +66,10 @@
         .tool-btn:hover { background: #2d3748; color: #fff; }
         .tool-btn.active-tool { background: #e2e8f0; color: #0f172a; border-color: #ffffff; }
 
-        .newtab-link { color: #60a5fa; text-decoration: none; font-size: 12px; font-weight: 600; }
+        .newtab-link { color: #60a5fa; text-decoration: none; font-size: 12px; font-weight: 600; white-space: nowrap; }
         .newtab-link:hover { text-decoration: underline; }
 
-        /* Подсказка по кнопкам на рации */
+        /* Подсказка по кнопкам на рации и USB */
         .hint-bar {
             background: #181d27;
             border-bottom: 1px solid #2d3545;
@@ -87,7 +87,7 @@
 <body>
 
     <header>
-        <div class="brand">📻 Quansheng Universal Flasher <span class="badge">V1 • V2 • V3</span></div>
+        <div class="brand">📻 Quansheng Universal Flasher <span class="badge">MAX EDITION</span></div>
         <div class="rev-row">
             <button id="rev-v1" class="rev-btn active-v1" onclick="setRevision('v1')">Ревизия V1</button>
             <button id="rev-v2" class="rev-btn" onclick="setRevision('v2')">Ревизия V2</button>
@@ -96,9 +96,7 @@
     </header>
 
     <div class="tools-bar">
-        <div class="tool-buttons" id="tool-list">
-            <!-- Кнопки инструментов подставляются автоматически -->
-        </div>
+        <div class="tool-buttons" id="tool-list"></div>
         <a id="ext-link" class="newtab-link" href="#" target="_blank">Открыть в новой вкладке ↗</a>
     </div>
 
@@ -117,21 +115,25 @@
                 tools: [
                     { name: '1. UVMOD-Enhanced (патчи + батарея)', url: ownHost + '/UVMOD-Enhanced/' },
                     { name: '2. Классический UVMOD', url: 'https://' + 'whosmatt' + '.github' + '.io/uvmod/' },
-                    { name: '3. UVTools (прошивка Egzumer / F4HWN)', url: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' }
+                    { name: '3. UVTools (прошивки Egzumer / F4HWN)', url: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' },
+                    { name: '4. k5prog-web (IJV + Бэкап калибровок)', url: 'https://' + 'k5' + '.m0krj' + '.com/' },
+                    { name: '5. F4HWN UV Studio (Экран рации + прошивка)', url: 'https://' + 'armel' + '.github' + '.io/uvstudio/' }
                 ]
             },
             v2: {
                 hint: '⚡ <b>Ревизия V2 (60 КБ):</b> Вход в прошивку: <b>PTT + включение</b>. Заливайте только прошивки с пометкой <b>V2</b>!',
                 tools: [
                     { name: '1. UVMOD-Enhanced (для V2)', url: ownHost + '/UVMOD-Enhanced/' },
-                    { name: '2. F4HWN UVTools2 (сборки V2)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
+                    { name: '2. F4HWN UVTools2 (сборки V2)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' },
+                    { name: '3. Egzumer UVTools (сборки V2)', url: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' },
+                    { name: '4. k5prog-web (Бэкап EEPROM V2)', url: 'https://' + 'k5' + '.m0krj' + '.com/' }
                 ]
             },
             v3: {
                 hint: '🚀 <b>Ревизия V3 (новая память):</b> Зажмите <b>PTT + Боковую кнопку 2</b> и включите рацию. Заливайте только прошивки <b>V3</b>!',
                 tools: [
-                    { name: '1. F4HWN UV Studio v3.0.0', url: 'https://' + 'armel' + '.github' + '.io/uvstudio/' },
-                    { name: '2. F4HWN UVTools2 (классический)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
+                    { name: '1. F4HWN UV Studio v3.0.0 (Прошивка + Экран)', url: 'https://' + 'armel' + '.github' + '.io/uvstudio/' },
+                    { name: '2. F4HWN UVTools2 (Загрузчик V3)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
                 ]
             }
         };
@@ -145,7 +147,7 @@
             document.getElementById('hint-text').innerHTML = data[rev].hint;
 
             const list = document.getElementById('tool-list');
-            list.innerHTML = '<span class="tool-label">Выберите прошивальщик:</span>';
+            list.innerHTML = '<span class="tool-label">Инструмент:</span>';
 
             data[rev].tools.forEach((tool, index) => {
                 const btn = document.createElement('button');
@@ -160,13 +162,12 @@
                 list.appendChild(btn);
             });
 
-            // Сразу открываем первый инструмент из списка
             const firstUrl = data[rev].tools[0].url;
             document.getElementById('frame').src = firstUrl;
             document.getElementById('ext-link').href = firstUrl;
         }
 
-        // Запуск при открытии сайта
+        // Запуск при открытии страницы
         setRevision('v1');
     </script>
 
