@@ -3,38 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quansheng PRO Studio — V1 / V2 / V3</title>
+    <title>Quansheng ULTRA Studio — V1 / V2 / V3</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
         body { background: #090c10; color: #f1f5f9; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-        header { background: #121721; border-bottom: 1px solid #283244; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        header { background: #121721; border-bottom: 1px solid #283244; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
         .brand { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
         .brand span { color: #38bdf8; }
         .tag { background: #78350f; color: #fbbf24; font-size: 11px; padding: 2px 8px; border-radius: 10px; }
-        .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
-        .nav-btn { background: #1b2230; color: #94a3b8; border: 1px solid #283244; padding: 6px 12px; border-radius: 7px; cursor: pointer; font-size: 12.5px; font-weight: 600; }
+        .nav-group { display: flex; gap: 5px; flex-wrap: wrap; }
+        .nav-btn { background: #1b2230; color: #94a3b8; border: 1px solid #283244; padding: 6px 11px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; }
         .nav-btn:hover { color: #fff; }
         .active-v1 { background: #2563eb; color: #fff; border-color: #3b82f6; }
         .active-v2 { background: #7c3aed; color: #fff; border-color: #8b5cf6; }
         .active-v3 { background: #059669; color: #fff; border-color: #10b981; }
         .active-pro { background: #d97706; color: #fff; border-color: #f59e0b; }
-        .tools-bar { background: #0e131b; border-bottom: 1px solid #283244; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .tools-bar { background: #0e131b; border-bottom: 1px solid #283244; padding: 7px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
         .tool-list { display: flex; gap: 6px; flex-wrap: wrap; }
-        .tool-btn { background: #1b2230; color: #cbd5e1; border: 1px solid #334155; padding: 5px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .tool-btn { background: #1b2230; color: #cbd5e1; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
         .tool-btn.active-tool { background: #f8fafc; color: #0f172a; border-color: #fff; }
         .link-btn { background: #172554; color: #38bdf8; border: 1px solid #1e3a8a; padding: 4px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600; }
-        .hint-strip { background: #141a24; border-bottom: 1px solid #283244; padding: 6px 20px; font-size: 12px; color: #cbd5e1; }
+        .hint-strip { background: #141a24; border-bottom: 1px solid #283244; padding: 6px 18px; font-size: 12px; color: #cbd5e1; }
         .hint-strip b { color: #fbbf24; }
         main { flex: 1; position: relative; width: 100%; height: 100%; overflow: hidden; }
         iframe { width: 100%; height: 100%; border: none; background: #fff; }
         .hidden { display: none !important; }
-        .pro-panel { width: 100%; height: 100%; overflow-y: auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-content: start; }
+        .pro-panel { width: 100%; height: 100%; overflow-y: auto; padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; align-content: start; }
         .card { background: #161d2b; border: 1px solid #283244; border-radius: 10px; padding: 16px; }
         .card h3 { color: #38bdf8; font-size: 15px; margin-bottom: 10px; }
-        .card p { font-size: 12.5px; color: #94a3b8; margin-bottom: 10px; }
-        input[type="text"] { width: 100%; background: #0e131b; border: 1px solid #283244; color: #fff; padding: 7px 10px; border-radius: 6px; margin-bottom: 8px; }
-        canvas { background: #ffedd5; width: 256px; height: 128px; image-rendering: pixelated; border: 3px solid #f97316; border-radius: 6px; display: block; margin: 10px auto; }
-        .btn-act { background: #2563eb; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .card p { font-size: 12.5px; color: #94a3b8; margin-bottom: 10px; line-height: 1.4; }
+        input[type="text"], input[type="number"], select { width: 100%; background: #0e131b; border: 1px solid #283244; color: #fff; padding: 7px 10px; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
+        canvas { background: #ffedd5; width: 320px; height: 160px; image-rendering: pixelated; border: 4px solid #ea580c; border-radius: 8px; display: block; margin: 10px auto; box-shadow: 0 0 20px rgba(234, 88, 12, 0.3); }
+        .btn-act { background: #2563eb; color: #fff; border: none; padding: 8px 13px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 6px; margin-top: 4px; }
+        .btn-green { background: #059669; }
         table { width: 100%; border-collapse: collapse; font-size: 12px; }
         td, th { padding: 6px; border-bottom: 1px solid #283244; text-align: left; }
         .quiz-btn { display: block; width: 100%; text-align: left; background: #1e2638; border: 1px solid #334155; color: #fff; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; cursor: pointer; font-size: 12.5px; }
@@ -43,13 +44,14 @@
 </head>
 <body>
     <header>
-        <div class="brand">📻 <span>Quansheng PRO Studio</span> <span class="tag">MASTER</span></div>
+        <div class="brand">📻 <span>Quansheng ULTRA Studio</span> <span class="tag">PRO</span></div>
         <div class="nav-group">
             <button id="nav-v1" class="nav-btn active-v1" onclick="openTab('v1')">Ревизия V1</button>
             <button id="nav-v2" class="nav-btn" onclick="openTab('v2')">Ревизия V2</button>
             <button id="nav-v3" class="nav-btn" onclick="openTab('v3')">Ревизия V3</button>
             <button id="nav-emu" class="nav-btn" onclick="openTab('emu')">🕹️ Эмулятор</button>
-            <button id="nav-logo" class="nav-btn" onclick="openTab('logo')">🎨 Логотип 128×64</button>
+            <button id="nav-logo" class="nav-btn" onclick="openTab('logo')">🎨 Логотип HD</button>
+            <button id="nav-calc" class="nav-btn" onclick="openTab('calc')">📡 Каналы и Антенны</button>
             <button id="nav-guide" class="nav-btn" onclick="openTab('guide')">📖 Шпаргалка</button>
         </div>
     </header>
@@ -66,20 +68,48 @@
     <main>
         <iframe id="frame" allow="serial; usb"></iframe>
 
+        <!-- Улучшенный генератор логотипа 128x64 -->
         <div id="panel-logo" class="pro-panel hidden">
             <div class="card">
-                <h3>🎨 Генератор логотипа при включении (128×64)</h3>
-                <p>Напишите позывной или номер телефона для экрана приветствия рации:</p>
-                <input type="text" id="l1" value="QUANSHENG PRO" oninput="drawLogo()">
-                <input type="text" id="l2" value="V1 • V2 • V3" oninput="drawLogo()">
-                <button class="btn-act" onclick="savePNG()">💾 Скачать картинку (128×64 PNG)</button>
+                <h3>🎨 Конструктор логотипа (128×64 пикс.)</h3>
+                <p>Создайте чёткий экран загрузки (позывной, телефон или свою картинку):</p>
+                <input type="text" id="l1" value="QUANSHENG" oninput="drawLogo()">
+                <input type="text" id="l2" value="+7 (999) 000-00-00" oninput="drawLogo()">
+                <select id="l-theme" onchange="drawLogo()">
+                    <option value="light">Светлый экран (чёрный текст на оранжевом)</option>
+                    <option value="dark">Тёмный экран (оранжевый текст на чёрном)</option>
+                </select>
+                <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">Или загрузите свою картинку:</label>
+                <input type="file" id="l-img" accept="image/*" onchange="loadImg(event)">
+                <label style="font-size:12px; color:#94a3b8;">Чёткость картинки (порог ч/б): <input type="range" id="l-thresh" min="40" max="220" value="128" oninput="reprocessImg()"></label>
+                <div style="margin-top:8px;">
+                    <button class="btn-act" onclick="savePNG()">💾 Скачать PNG</button>
+                    <button class="btn-act btn-green" onclick="saveBIN()">📦 Скачать .BIN для прошивки</button>
+                </div>
             </div>
             <div class="card" style="text-align:center;">
-                <h3>📟 Предпросмотр на экране</h3>
+                <h3>📟 Как будет выглядеть на дисплее</h3>
                 <canvas id="c-logo" width="128" height="64"></canvas>
+                <p style="font-size:11.5px;">Размер строго 128×64 пикселя (1 битный цвет), как требует экран UV-K5/UV-K6.</p>
             </div>
         </div>
 
+        <!-- Генератор сетки каналов и калькулятор антенн -->
+        <div id="panel-calc" class="pro-panel hidden">
+            <div class="card">
+                <h3>📋 Готовая сетка каналов (LPD + PMR + Авиа)</h3>
+                <p>Не вбивайте 80 каналов вручную! Скачайте готовый файл <b>.CSV</b> для программы CHIRP или веб-загрузчика — в нём уже прописаны 8 каналов PMR, 69 каналов LPD, Авиа-вышка и МКС:</p>
+                <button class="btn-act btn-green" onclick="downloadChannelsCSV()">📥 Скачать готовый файл каналов (.CSV)</button>
+            </div>
+            <div class="card">
+                <h3>📡 Калькулятор длины антенны (¼ и ½ волны)</h3>
+                <p>Введите рабочую частоту в МГц (например, <b>145.500</b> или <b>433.925</b>):</p>
+                <input type="number" id="freq-in" value="433.925" step="0.025" oninput="calcAntenna()">
+                <div id="ant-res" class="quiz-res"></div>
+            </div>
+        </div>
+
+        <!-- Шпаргалка и тест ревизий -->
         <div id="panel-guide" class="pro-panel hidden">
             <div class="card">
                 <h3>🔍 Определитель ревизии рации</h3>
@@ -96,13 +126,15 @@
                     <tr><td><b>F + 2</b></td><td>Мощность (Low / Mid / High)</td></tr>
                     <tr><td><b>F + 8</b></td><td>Подсветка и инверсия экрана</td></tr>
                     <tr><td><b>F + *</b></td><td>Сканер частот и субтонов</td></tr>
+                    <tr><td><b>PTT + F + Вкл</b></td><td>Скрытое сервисное меню калибровок</td></tr>
                 </table>
             </div>
         </div>
     </main>
-
     <script translate="no">
         const ownHost = window.location.origin;
+        let uploadedImg = null;
+
         const cfg = {
             v1: {
                 hint: '⚠️ <b>Ревизия V1:</b> Зажмите <b>PTT</b> и включите рацию.',
@@ -147,19 +179,28 @@
 
             const frame = document.getElementById('frame');
             const pLogo = document.getElementById('panel-logo');
+            const pCalc = document.getElementById('panel-calc');
             const pGuide = document.getElementById('panel-guide');
             const bar = document.getElementById('sub-toolbar');
             const hint = document.getElementById('hint-text');
 
             frame.classList.add('hidden');
             pLogo.classList.add('hidden');
+            pCalc.classList.add('hidden');
             pGuide.classList.add('hidden');
 
             if (t === 'logo') {
                 bar.classList.add('hidden');
                 pLogo.classList.remove('hidden');
-                hint.innerHTML = '🎨 <b>Генератор логотипа:</b> Введите текст и скачайте картинку 128×64.';
+                hint.innerHTML = '🎨 <b>Конструктор логотипа HD:</b> Чёткий 1-битный рендер 128×64 с выгрузкой в .BIN и .PNG.';
                 drawLogo();
+                return;
+            }
+            if (t === 'calc') {
+                bar.classList.add('hidden');
+                pCalc.classList.remove('hidden');
+                hint.innerHTML = '📡 <b>Инженерный блок:</b> Генерация списка каналов LPD/PMR и расчёт антенн.';
+                calcAntenna();
                 return;
             }
             if (t === 'guide') {
@@ -193,37 +234,112 @@
         }
 
         function drawLogo() {
+            uploadedImg = null;
             const c = document.getElementById('c-logo');
             const ctx = c.getContext('2d');
-            ctx.fillStyle = '#ffedd5';
+            const dark = document.getElementById('l-theme').value === 'dark';
+            const bg = dark ? '#1c1917' : '#ffedd5';
+            const fg = dark ? '#fb923c' : '#000000';
+
+            ctx.imageSmoothingEnabled = false;
+            ctx.fillStyle = bg;
             ctx.fillRect(0, 0, 128, 64);
-            ctx.strokeStyle = '#000';
+
+            ctx.strokeStyle = fg;
             ctx.lineWidth = 2;
             ctx.strokeRect(2, 2, 124, 60);
-            ctx.fillStyle = '#000';
+            ctx.strokeRect(5, 5, 118, 54);
+
+            ctx.fillStyle = fg;
             ctx.textAlign = 'center';
-            ctx.font = 'bold 13px monospace';
-            ctx.fillText(document.getElementById('l1').value.slice(0, 16), 64, 28);
-            ctx.font = '11px monospace';
+            ctx.font = 'bold 14px Arial, sans-serif';
+            ctx.fillText(document.getElementById('l1').value.slice(0, 14), 64, 29);
+            ctx.font = 'bold 10px monospace';
             ctx.fillText(document.getElementById('l2').value.slice(0, 18), 64, 48);
+        }
+
+        function loadImg(e) {
+            const f = e.target.files[0];
+            if (!f) return;
+            const img = new Image();
+            img.onload = () => { uploadedImg = img; reprocessImg(); };
+            img.src = URL.createObjectURL(f);
+        }
+
+        function reprocessImg() {
+            if (!uploadedImg) return;
+            const c = document.getElementById('c-logo');
+            const ctx = c.getContext('2d');
+            const thresh = parseInt(document.getElementById('l-thresh').value);
+            const dark = document.getElementById('l-theme').value === 'dark';
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 128, 64);
+            ctx.drawImage(uploadedImg, 0, 0, 128, 64);
+            const imgData = ctx.getImageData(0, 0, 128, 64);
+            const d = imgData.data;
+
+            for (let i = 0; i < d.length; i += 4) {
+                const lum = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+                const isPixelOn = dark ? (lum > thresh) : (lum < thresh);
+                if (isPixelOn) {
+                    d[i] = dark ? 251 : 0;
+                    d[i+1] = dark ? 146 : 0;
+                    d[i+2] = dark ? 60 : 0;
+                } else {
+                    d[i] = dark ? 28 : 255;
+                    d[i+1] = dark ? 25 : 237;
+                    d[i+2] = dark ? 23 : 213;
+                }
+            }
+            ctx.putImageData(imgData, 0, 0);
         }
 
         function savePNG() {
             const a = document.createElement('a');
             a.download = 'quansheng-logo-128x64.png';
-            a.href = document.getElementById('c-logo').toDataURL();
+            a.href = document.getElementById('c-logo').toDataURL('image/png');
             a.click();
         }
 
-        function checkRev(r) {
-            const res = document.getElementById('q-res');
-            res.classList.remove('hidden');
-            if (r === 'v1') res.innerHTML = '✅ <b>Это V1!</b> Выбирайте синюю вкладку <b>Ревизия V1</b>.';
-            if (r === 'v2') res.innerHTML = '⚡ <b>Это V2!</b> Выбирайте <b>Ревизия V2</b> и файлы с пометкой V2.';
-            if (r === 'v3') res.innerHTML = '🚀 <b>Это V3!</b> Выбирайте <b>Ревизия V3</b> и <b>UV Studio v3.0.0</b>.';
+        function saveBIN() {
+            const ctx = document.getElementById('c-logo').getContext('2d');
+            const d = ctx.getImageData(0, 0, 128, 64).data;
+            const dark = document.getElementById('l-theme').value === 'dark';
+            const buf = new Uint8Array(1024);
+            for (let page = 0; page < 8; page++) {
+                for (let x = 0; x < 128; x++) {
+                    let byte = 0;
+                    for (let bit = 0; bit < 8; bit++) {
+                        const idx = ((page * 8 + bit) * 128 + x) * 4;
+                        const active = dark ? (d[idx] > 100) : (d[idx] < 100);
+                        if (active) byte |= (1 << bit);
+                    }
+                    buf[page * 128 + x] = byte;
+                }
+            }
+            const a = document.createElement('a');
+            a.download = 'bootscreen_128x64.bin';
+            a.href = URL.createObjectURL(new Blob([buf], { type: 'application/octet-stream' }));
+            a.click();
         }
 
-        openTab('v1');
-    </script>
-</body>
-</html>
+        function calcAntenna() {
+            const f = parseFloat(document.getElementById('freq-in').value) || 433.925;
+            const wave = 299.792 / f;
+            const q = (wave * 0.25 * 0.95 * 100).toFixed(1);
+            const h = (wave * 0.5 * 0.95 * 100).toFixed(1);
+            document.getElementById('ant-res').innerHTML =
+                `📏 Для частоты <b>${f} МГц</b>:<br>• Четвертьволновый штырь (¼ λ): <b>${q} см</b><br>• Полуволновый диполь (½ λ): <b>${h} см</b>`;
+        }
+
+        function downloadChannelsCSV() {
+            let csv = "Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip\n";
+            let loc = 1;
+            for (let i = 0; i < 8; i++) {
+                const freq = (446.00625 + i * 0.0125).toFixed(5);
+                csv += `${loc++},PMR ${i+1},${freq},,0.000000,,88.5,88.5,023,NN,NFM,6.25,\n`;
+            }
+            for (let i = 0; i < 69; i++) {
+                const freq = (433.075 + i * 0.025).toFixed(5);
+                csv += `${loc++},LPD ${i+1},${freq},,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`;
