@@ -1,3 +1,35 @@
+            document.getElementById('hw-o').innerHTML=`📏 Штырь ¼: <b>${((299.792/f)*23.75).toFixed(1)} см</b> | Потери: <b>${Math.round((1-Math.pow(10,-w/10))*100)}%</b>`;
+        }
+        function calcQTH() {
+            const a=document.getElementById('q1').value.toUpperCase(), b=document.getElementById('q2').value.toUpperCase();
+            if(a.length<4||b.length<4)return;
+            const la1=(a.charCodeAt(1)-65)*10-90+ +a[3], lo1=(a.charCodeAt(0)-65)*20-180+ +a[2]*2;
+            const la2=(b.charCodeAt(1)-65)*10-90+ +b[3], lo2=(b.charCodeAt(0)-65)*20-180+ +b[2]*2;
+            const d=Math.round(111*Math.hypot(la2-la1,(lo2-lo1)*Math.cos(la1*0.0174)));
+            document.getElementById('qth-o').innerHTML=`🧭 Расстояние: <b>~${d} км</b>`;
+        }
+        function pin(t) { document.getElementById('pin-o').textContent='🔌 '+t; }
+        async function chkUSB() { if(!('serial' in navigator))return alert('Нужен Chrome/Edge/Яндекс'); await navigator.serial.requestPort(); alert('✅ ОК!'); }
+        function calcBat() { const c=+document.getElementById('b-c').value, p=+document.getElementById('b-p').value; document.getElementById('bat-o').innerHTML=`🔋 Время: <b>~${Math.round(c/p)} ч.</b>`; }
+        function resc(s) {
+            const m=['','🚑 Выньте АКБ на 10с, зажмите PTT (или PTT+Бок2 для V3), включите и прошейте.','🔊 Залейте прошивку с пометкой V2!','🔍 V1: без метки. V2: метка V2. V3: вход PTT+Бок2.'];
+            document.getElementById('rsc-o').innerHTML=m[s];
+        }
+        function addLg() {
+            const l=JSON.parse(localStorage.getItem('ql')||'[]');
+            l.unshift({d:new Date().toLocaleDateString(),c:document.getElementById('lg-c').value||'Клиент',m:document.getElementById('lg-m').value||'UV-K5'});
+            localStorage.setItem('ql',JSON.stringify(l)); renLg();
+        }
+        function renLg() {
+            const l=JSON.parse(localStorage.getItem('ql')||'[]');
+            document.getElementById('lg-tb').innerHTML='<tr><th>Дата</th><th>Клиент</th><th>Инфо</th></tr>'+l.map(x=>`<tr><td>${x.d}</td><td>${x.c}</td><td>${x.m}</td></tr>`).join('');
+        }
+        function calcOrd() { document.getElementById('ord-o').innerHTML=`💵 Итого: <b>${(+document.getElementById('o-n').value)*(+document.getElementById('o-p').value)} ₽</b>`; }
+        function prtCard() { const w=window.open('','','width=450,height=350'); w.document.write('<h3>📻 Quansheng</h3><p>F+5 Спектр | F+0 Модуляция | F+2 Мощность</p><script>window.print()<\/script>'); }
+        setRev('v1'); ach('Старт');
+    </script>
+</body>
+</html>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
