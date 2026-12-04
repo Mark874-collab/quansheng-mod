@@ -3,92 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quansheng Universal Flasher — MAX EDITION (V1 / V2 / V3)</title>
+    <title>Quansheng Universal Flasher — V1 / V2 / V3</title>
     <style>
+        :root {
+            --bg-dark: #090c10;
+            --bg-header: #121721;
+            --bg-sub: #0e131b;
+            --bg-btn: #1b2230;
+            --border: #283244;
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+            --v1-color: #2563eb;
+            --v2-color: #7c3aed;
+            --v3-color: #059669;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
-        body { background: #0b0e14; color: #f0f4f8; display: flex; flex-direction: column; height: 100vh; }
+        body { background: var(--bg-dark); color: var(--text-main); display: flex; flex-direction: column; height: 100vh; }
 
-        /* 1-й уровень: Шапка и выбор ревизии */
+        /* Шапка: логотип и выбор ревизии */
         header {
-            background: #151922;
-            border-bottom: 1px solid #2d3545;
-            padding: 10px 20px;
+            background: var(--bg-header);
+            border-bottom: 1px solid var(--border);
+            padding: 11px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
+        .brand-accent { color: #38bdf8; }
+        .tag { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
+
+        .rev-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .rev-btn {
+            background: var(--bg-btn);
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+            padding: 7px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .rev-btn:hover { color: #fff; border-color: #475569; }
+        .rev-btn.active-v1 { background: var(--v1-color); color: #fff; border-color: #3b82f6; box-shadow: 0 0 14px rgba(37, 99, 235, 0.4); }
+        .rev-btn.active-v2 { background: var(--v2-color); color: #fff; border-color: #8b5cf6; box-shadow: 0 0 14px rgba(124, 58, 237, 0.4); }
+        .rev-btn.active-v3 { background: var(--v3-color); color: #fff; border-color: #10b981; box-shadow: 0 0 14px rgba(5, 150, 105, 0.4); }
+
+        /* Панель инструментов (второй ряд кнопок) */
+        .tools-bar {
+            background: var(--bg-sub);
+            border-bottom: 1px solid var(--border);
+            padding: 9px 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 10px;
         }
-        .brand { font-size: 17px; font-weight: 700; color: #60a5fa; display: flex; align-items: center; gap: 8px; }
-        .badge { background: #10b981; color: #000; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
-
-        .rev-row { display: flex; gap: 8px; flex-wrap: wrap; }
-        .rev-btn {
-            background: #1e2430;
-            color: #94a3b8;
-            border: 1px solid #2d3545;
-            padding: 7px 15px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-        .rev-btn:hover { color: #fff; border-color: #475569; }
-        .rev-btn.active-v1 { background: #3b82f6; color: #fff; border-color: #3b82f6; }
-        .rev-btn.active-v2 { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
-        .rev-btn.active-v3 { background: #10b981; color: #fff; border-color: #10b981; }
-
-        /* 2-й уровень: Выбор прошивальщика (как каналы телевизора) */
-        .tools-bar {
-            background: #11151d;
-            border-bottom: 1px solid #2d3545;
-            padding: 8px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .tool-buttons { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-        .tool-label { font-size: 12px; color: #94a3b8; margin-right: 4px; }
+        .tool-list { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+        .tool-caption { font-size: 12px; color: var(--text-dim); margin-right: 4px; font-weight: 600; }
         .tool-btn {
-            background: #1e2430;
+            background: var(--bg-btn);
             color: #cbd5e1;
             border: 1px solid #334155;
-            padding: 5px 11px;
+            padding: 6px 12px;
             border-radius: 6px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
+            transition: 0.15s;
+        }
+        .tool-btn:hover { background: #283347; color: #fff; }
+        .tool-btn.active-tool { background: #f8fafc; color: #0f172a; border-color: #ffffff; box-shadow: 0 2px 8px rgba(255,255,255,0.15); }
+
+        .action-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .link-btn {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 5px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
             transition: 0.2s;
         }
-        .tool-btn:hover { background: #2d3748; color: #fff; }
-        .tool-btn.active-tool { background: #e2e8f0; color: #0f172a; border-color: #ffffff; }
+        .link-btn:hover { background: rgba(56, 189, 248, 0.2); color: #fff; }
 
-        .newtab-link { color: #60a5fa; text-decoration: none; font-size: 12px; font-weight: 600; white-space: nowrap; }
-        .newtab-link:hover { text-decoration: underline; }
-
-        /* Подсказка по кнопкам на рации и USB */
-        .hint-bar {
-            background: #181d27;
-            border-bottom: 1px solid #2d3545;
-            padding: 6px 20px;
-            font-size: 12px;
+        /* Строка инструкции по кнопкам на рации */
+        .hint-strip {
+            background: #141a24;
+            border-bottom: 1px solid var(--border);
+            padding: 7px 22px;
+            font-size: 12.5px;
             color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        .hint-bar b { color: #fbbf24; }
+        .hint-strip b { color: #fbbf24; }
 
-        /* Окно прошивальщика */
-        main { flex: 1; width: 100%; height: 100%; background: #0b0e14; }
+        /* Рабочее окно */
+        main { flex: 1; width: 100%; height: 100%; background: var(--bg-dark); }
         iframe { width: 100%; height: 100%; border: none; background: #ffffff; }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="brand">📻 Quansheng Universal Flasher <span class="badge">MAX EDITION</span></div>
-        <div class="rev-row">
+        <div class="brand">
+            📻 <span>Quansheng <span class="brand-accent">Universal Flasher</span></span>
+            <span class="tag">V1 • V2 • V3</span>
+        </div>
+        <div class="rev-group">
             <button id="rev-v1" class="rev-btn active-v1" onclick="setRevision('v1')">Ревизия V1</button>
             <button id="rev-v2" class="rev-btn" onclick="setRevision('v2')">Ревизия V2</button>
             <button id="rev-v3" class="rev-btn" onclick="setRevision('v3')">Ревизия V3</button>
@@ -96,11 +126,14 @@
     </header>
 
     <div class="tools-bar">
-        <div class="tool-buttons" id="tool-list"></div>
-        <a id="ext-link" class="newtab-link" href="#" target="_blank">Открыть в новой вкладке ↗</a>
+        <div class="tool-list" id="tool-list"></div>
+        <div class="action-links">
+            <a id="fw-download-link" class="link-btn" href="#" target="_blank">📥 Скачать прошивки (.bin)</a>
+            <a id="ext-link" class="link-btn" href="#" target="_blank">Открыть отдельно ↗</a>
+        </div>
     </div>
 
-    <div class="hint-bar" id="hint-text"></div>
+    <div class="hint-strip" id="hint-text"></div>
 
     <main>
         <iframe id="frame" allow="serial; usb"></iframe>
@@ -109,28 +142,31 @@
     <script>
         const ownHost = window.location.origin;
 
-        const data = {
+        const config = {
             v1: {
                 hint: '⚠️ <b>Ревизия V1 (60 КБ):</b> Выключите рацию, зажмите <b>PTT (передача)</b> и включите (загорится белый фонарик).',
+                fwUrl: 'https://' + 'github' + '.com/armel/uv-k5-firmware-custom/releases',
                 tools: [
                     { name: '1. UVMOD-Enhanced (патчи + батарея)', url: ownHost + '/UVMOD-Enhanced/' },
                     { name: '2. Классический UVMOD', url: 'https://' + 'whosmatt' + '.github' + '.io/uvmod/' },
-                    { name: '3. UVTools (прошивки Egzumer / F4HWN)', url: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' },
-                    { name: '4. k5prog-web (IJV + Бэкап калибровок)', url: 'https://' + 'k5' + '.m0krj' + '.com/' },
-                    { name: '5. F4HWN UV Studio (Экран рации + прошивка)', url: 'https://' + 'armel' + '.github' + '.io/uvstudio/' }
+                    { name: '3. Egzumer UVTools', url: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' },
+                    { name: '4. F4HWN UVTools2', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' },
+                    { name: '5. k5prog-web (IJV + Бэкап калибровок)', url: 'https://' + 'sq5bpf' + '.github' + '.io/k5prog-web/' }
                 ]
             },
             v2: {
-                hint: '⚡ <b>Ревизия V2 (60 КБ):</b> Вход в прошивку: <b>PTT + включение</b>. Заливайте только прошивки с пометкой <b>V2</b>!',
+                hint: '⚡ <b>Ревизия V2 (60 КБ):</b> Вход в прошивку: <b>PTT + включение</b>. Заливайте только прошивки с пометкой <b>V2</b> (иначе не будет звука/приёма)!',
+                fwUrl: 'https://' + 'github' + '.com/armel/uv-k5-firmware-custom/releases',
                 tools: [
                     { name: '1. UVMOD-Enhanced (для V2)', url: ownHost + '/UVMOD-Enhanced/' },
                     { name: '2. F4HWN UVTools2 (сборки V2)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' },
                     { name: '3. Egzumer UVTools (сборки V2)', url: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' },
-                    { name: '4. k5prog-web (Бэкап EEPROM V2)', url: 'https://' + 'k5' + '.m0krj' + '.com/' }
+                    { name: '4. k5prog-web (Бэкап EEPROM V2)', url: 'https://' + 'sq5bpf' + '.github' + '.io/k5prog-web/' }
                 ]
             },
             v3: {
                 hint: '🚀 <b>Ревизия V3 (новая память):</b> Зажмите <b>PTT + Боковую кнопку 2</b> и включите рацию. Заливайте только прошивки <b>V3</b>!',
+                fwUrl: 'https://' + 'github' + '.com/armel/uv-k1-k5v3-firmware-custom/releases',
                 tools: [
                     { name: '1. F4HWN UV Studio v3.0.0 (Прошивка + Экран)', url: 'https://' + 'armel' + '.github' + '.io/uvstudio/' },
                     { name: '2. F4HWN UVTools2 (Загрузчик V3)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
@@ -144,12 +180,13 @@
             document.getElementById('rev-v3').className = 'rev-btn';
             document.getElementById('rev-' + rev).classList.add('active-' + rev);
 
-            document.getElementById('hint-text').innerHTML = data[rev].hint;
+            document.getElementById('hint-text').innerHTML = config[rev].hint;
+            document.getElementById('fw-download-link').href = config[rev].fwUrl;
 
             const list = document.getElementById('tool-list');
-            list.innerHTML = '<span class="tool-label">Инструмент:</span>';
+            list.innerHTML = '<span class="tool-caption">Прошивальщик:</span>';
 
-            data[rev].tools.forEach((tool, index) => {
+            config[rev].tools.forEach((tool, index) => {
                 const btn = document.createElement('button');
                 btn.className = 'tool-btn' + (index === 0 ? ' active-tool' : '');
                 btn.textContent = tool.name;
@@ -162,12 +199,12 @@
                 list.appendChild(btn);
             });
 
-            const firstUrl = data[rev].tools[0].url;
+            const firstUrl = config[rev].tools[0].url;
             document.getElementById('frame').src = firstUrl;
             document.getElementById('ext-link').href = firstUrl;
         }
 
-        // Запуск при открытии страницы
+        // Запуск по умолчанию
         setRevision('v1');
     </script>
 
