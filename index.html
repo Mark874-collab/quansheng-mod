@@ -29,30 +29,71 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
+            z-index: 100;
         }
         .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: 0.3px; }
         .brand span { color: #60a5fa; }
         .version-pill { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 11px; padding: 2px 8px; border-radius: 12px; }
 
-        /* Кнопки ревизий */
-        .rev-switcher { display: flex; gap: 8px; flex-wrap: wrap; }
+        /* Кнопки ревизий с выпадающим меню */
+        .rev-switcher { display: flex; gap: 10px; flex-wrap: wrap; }
+        .dropdown { position: relative; display: inline-block; }
+
         .rev-btn {
             background: var(--bg-card);
             color: var(--text-muted);
             border: 1px solid var(--border);
-            padding: 8px 16px;
+            padding: 9px 16px;
             border-radius: 8px;
             cursor: pointer;
             font-size: 13px;
             font-weight: 600;
             transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
         .rev-btn:hover { color: var(--text-main); border-color: #475569; }
         .rev-btn.active-v1 { background: var(--accent-v1); color: #fff; border-color: var(--accent-v1); box-shadow: 0 0 12px rgba(59, 130, 246, 0.35); }
         .rev-btn.active-v2 { background: var(--accent-v2); color: #fff; border-color: var(--accent-v2); box-shadow: 0 0 12px rgba(139, 92, 246, 0.35); }
         .rev-btn.active-v3 { background: var(--accent-v3); color: #fff; border-color: var(--accent-v3); box-shadow: 0 0 12px rgba(16, 185, 129, 0.35); }
 
-        /* Панель подсказок и управления источником */
+        /* Выпадающий список */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 6px;
+            background: #1a202c;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            min-width: 260px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            z-index: 200;
+            overflow: hidden;
+        }
+        .dropdown.open .dropdown-menu { display: block; }
+        .dropdown-item {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #283142;
+            color: #e2e8f0;
+            padding: 10px 14px;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            transition: 0.15s;
+        }
+        .dropdown-item:last-child { border-bottom: none; }
+        .dropdown-item:hover { background: #2d3748; }
+        .dropdown-item small { color: #94a3b8; font-size: 11px; }
+
+        /* Панель подсказок */
         .subbar {
             background: #11151d;
             border-bottom: 1px solid var(--border);
@@ -84,7 +125,6 @@
         /* Рабочая зона */
         main { flex: 1; position: relative; width: 100%; height: 100%; background: var(--bg-main); }
         iframe { width: 100%; height: 100%; border: none; background: #ffffff; }
-        .hidden { display: none !important; }
     </style>
 </head>
 <body>
@@ -94,26 +134,71 @@
             📻 <span>Quansheng</span> Universal Flasher
             <span class="version-pill">V1 • V2 • V3</span>
         </div>
+
         <div class="rev-switcher">
-            <button id="tab-v1" class="rev-btn active-v1" onclick="selectRevision('v1')">
-                Ревизия V1 (UVMOD + патчи)
-            </button>
-            <button id="tab-v2" class="rev-btn" onclick="selectRevision('v2')">
-                Ревизия V2 (UVMOD + F4HWN)
-            </button>
-            <button id="tab-v3" class="rev-btn" onclick="selectRevision('v3')">
-                Ревизия V3 (F4HWN UV Studio v3.0.0)
-            </button>
+            <!-- Выпадающий список 1: Ревизия V1 -->
+            <div class="dropdown" id="drop-v1">
+                <button id="tab-v1" class="rev-btn active-v1" onclick="toggleDropdown('v1', event)">
+                    Ревизия V1 ▾
+                </button>
+                <div class="dropdown-menu">
+                    <button class="dropdown-item" onclick="selectTool('v1', 'uvmod_enh', 'UVMOD-Enhanced')">
+                        <strong>1. Конструктор UVMOD-Enhanced</strong>
+                        <small>Патчи с галочками (батарея, частоты, S-метр)</small>
+                    </button>
+                    <button class="dropdown-item" onclick="selectTool('v1', 'uvmod_orig', 'UVMOD Оригинал')">
+                        <strong>2. Классический UVMOD (Whosmatt)</strong>
+                        <small>Базовый веб-патчер для заводской прошивки</small>
+                    </button>
+                    <button class="dropdown-item" onclick="selectTool('v1', 'uvtools_old', 'UVTools (V1/V2)')">
+                        <strong>3. Прошивальщик UVTools (Egzumer / F4HWN)</strong>
+                        <small>Заливка готовых файлов .bin в V1</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Выпадающий список 2: Ревизия V2 -->
+            <div class="dropdown" id="drop-v2">
+                <button id="tab-v2" class="rev-btn" onclick="toggleDropdown('v2', event)">
+                    Ревизия V2 ▾
+                </button>
+                <div class="dropdown-menu">
+                    <button class="dropdown-item" onclick="selectTool('v2', 'uvmod_enh', 'UVMOD-Enhanced (V2)')">
+                        <strong>1. Конструктор UVMOD-Enhanced</strong>
+                        <small>Патчи и прошивка для ревизии V2</small>
+                    </button>
+                    <button class="dropdown-item" onclick="selectTool('v2', 'uvtools2', 'F4HWN UVTools2 (V2)')">
+                        <strong>2. Прошивальщик F4HWN UVTools2</strong>
+                        <small>Установка сборок F4HWN с пометкой V2</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Выпадающий список 3: Ревизия V3 -->
+            <div class="dropdown" id="drop-v3">
+                <button id="tab-v3" class="rev-btn" onclick="toggleDropdown('v3', event)">
+                    Ревизия V3 ▾
+                </button>
+                <div class="dropdown-menu">
+                    <button class="dropdown-item" onclick="selectTool('v3', 'uvstudio', 'F4HWN UV Studio v3.0.0')">
+                        <strong>1. F4HWN UV Studio v3.0.0</strong>
+                        <small>Новый прошивальщик + экран рации (V3 / UV-K1)</small>
+                    </button>
+                    <button class="dropdown-item" onclick="selectTool('v3', 'uvtools2', 'F4HWN UVTools2')">
+                        <strong>2. F4HWN UVTools2 (Классический)</strong>
+                        <small>Универсальный загрузчик прошивок для V3</small>
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
     <div class="subbar">
         <div id="guide-box" class="guide-text">
-            ⚠️ <b>Ревизия V1 (60 КБ):</b> Выключите рацию, зажмите <b>PTT (передача)</b> и включите (загорится белый фонарик). Выберите патчи (батарея, S-метр, частоты) и нажмите «Прошить».
+            ⚠️ <b>Ревизия V1 (UVMOD-Enhanced):</b> Выключите рацию, зажмите <b>PTT (передача)</b> и включите (загорится белый фонарик). Выберите галочки и нажмите «Прошить».
         </div>
         <div class="controls">
-            <button id="mirror-btn" class="ctrl-btn" onclick="toggleMirror()">🔄 Резервный источник</button>
-            <a id="newtab-btn" class="ctrl-btn" href="#" target="_blank">Открыть в новой вкладке ↗</a>
+            <a id="newtab-btn" class="ctrl-btn" href="#" target="_blank">Открыть инструмент в новой вкладке ↗</a>
         </div>
     </div>
 
@@ -122,64 +207,23 @@
     </main>
 
     <script>
-        let currentRev = 'v1';
-        let useMirror = false;
-
-        // Адреса собраны безопасно без автоподмены ссылок браузером
         const hostOwn = window.location.origin;
-        const urls = {
-            uvmodPrimary: hostOwn + '/UVMOD-Enhanced/',
-            uvmodMirror: 'https://' + 'whosmatt' + '.github' + '.io/uvmod/',
-            v3Primary: 'https://' + 'armel' + '.github' + '.io/uvstudio/',
-            v3Mirror: hostOwn + '/armel.github.io/uvstudio/'
+
+        // Безопасная сборка ссылок без автоподмены при копировании
+        const toolUrls = {
+            uvmod_enh: hostOwn + '/UVMOD-Enhanced/',
+            uvmod_orig: 'https://' + 'whosmatt' + '.github' + '.io/uvmod/',
+            uvtools_old: 'https://' + 'egzumer' + '.github' + '.io/uvtools/',
+            uvstudio: 'https://' + 'armel' + '.github' + '.io/uvstudio/',
+            uvtools2: 'https://' + 'armel' + '.github' + '.io/uvtools2/'
         };
 
-        const guides = {
-            v1: '⚠️ <b>Ревизия V1 (60 КБ):</b> Выключите рацию, зажмите <b>PTT</b> и включите. Выбирайте галочки в конструкторе UVMOD (иконка батареи, шрифты, частоты) и прошивайте.',
-            v2: '⚡ <b>Ревизия V2 (60 КБ):</b> Вход в режим прошивки: <b>PTT + включение</b>. Внимание: заливайте только прошивки с пометкой <b>V2</b> (иначе не будет звука и приёма).',
-            v3: '🚀 <b>Ревизия V3 (UV Studio v3.0.0):</b> Зажмите <b>PTT + Боковую кнопку 2</b> и включите рацию. Поддерживает новые рации V3 и UV-K1.'
+        const revGuides = {
+            v1: '⚠️ <b>Ревизия V1 (60 КБ):</b> Выключите рацию, зажмите <b>PTT</b> и включите. Выбирайте патчи или прошивки с пометкой V1.',
+            v2: '⚡ <b>Ревизия V2 (60 КБ):</b> Вход в прошивку: <b>PTT + включение</b>. Заливайте только прошивки с пометкой <b>V2</b> (иначе не будет звука/приёма).',
+            v3: '🚀 <b>Ревизия V3 (увеличенная память):</b> Зажмите <b>PTT + Боковую кнопку 2</b> и включите рацию. Заливайте только прошивки с пометкой <b>V3</b>!'
         };
 
-        function updateWorkspace() {
-            const viewport = document.getElementById('viewport');
-            const newtabBtn = document.getElementById('newtab-btn');
-            const guideBox = document.getElementById('guide-box');
-            const mirrorBtn = document.getElementById('mirror-btn');
-
-            guideBox.innerHTML = guides[currentRev];
-
-            let targetUrl = '';
-            if (currentRev === 'v1' || currentRev === 'v2') {
-                targetUrl = useMirror ? urls.uvmodMirror : urls.uvmodPrimary;
-            } else {
-                targetUrl = useMirror ? urls.v3Mirror : urls.v3Primary;
-            }
-
-            viewport.src = targetUrl;
-            newtabBtn.href = targetUrl;
-            mirrorBtn.textContent = useMirror ? '🔄 Основной источник' : '🔄 Резервный источник';
-        }
-
-        function selectRevision(rev) {
-            currentRev = rev;
-            useMirror = false;
-
-            document.getElementById('tab-v1').className = 'rev-btn';
-            document.getElementById('tab-v2').className = 'rev-btn';
-            document.getElementById('tab-v3').className = 'rev-btn';
-            document.getElementById('tab-' + rev).classList.add('active-' + rev);
-
-            updateWorkspace();
-        }
-
-        function toggleMirror() {
-            useMirror = !useMirror;
-            updateWorkspace();
-        }
-
-        // Запуск при открытии страницы
-        updateWorkspace();
-    </script>
-
-</body>
-</html>
+        function toggleDropdown(rev, event) {
+            event.stopPropagation();
+            const targetDrop = document.getElementById('drop-' + rev);
