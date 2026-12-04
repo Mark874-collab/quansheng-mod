@@ -342,8 +342,24 @@
             }
             for (let i = 0; i < 69; i++) {
                 const freq = (433.075 + i * 0.025).toFixed(5);
-                csv += `${loc++},LPD ${i+1},${freq},,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`;
-openTab('v1');
-</script>
+                csv += `${loc++},LPD ${i+1},${freq},,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`;            }
+            csv += `${loc++},ISS MKS,145.80000,,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`;
+            csv += `${loc++},AVIA 121.5,121.50000,,0.000000,,88.5,88.5,023,NN,AM,25.0,\n`;
+            const a = document.createElement('a');
+            a.download = 'quansheng_PMR_LPD_AVIA.csv';
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+            a.click();
+        }
+
+        function checkRev(r) {
+            const res = document.getElementById('q-res');
+            res.classList.remove('hidden');
+            if (r === 'v1') res.innerHTML = '✅ <b>Это V1!</b> Выбирайте синюю вкладку <b>Ревизия V1</b>.';
+            if (r === 'v2') res.innerHTML = '⚡ <b>Это V2!</b> Выбирайте <b>Ревизия V2</b> и файлы с пометкой V2.';
+            if (r === 'v3') res.innerHTML = '🚀 <b>Это V3!</b> Выбирайте <b>Ревизия V3</b> и <b>UV Studio v3.0.0</b>.';
+        }
+
+        openTab('v1');
+    </script>
 </body>
 </html>
