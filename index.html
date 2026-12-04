@@ -3,102 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quansheng Universal Mod — V1 / V2 / V3</title>
+    <title>Quansheng Universal Flasher — V1 / V2 / V3</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: #0d1117; color: #e6edf3; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-        .topbar { background-color: #161b22; border-bottom: 1px solid #30363d; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-        .logo { font-size: 17px; font-weight: 700; color: #58a6ff; display: flex; align-items: center; gap: 8px; }
-        .badge { background: #238636; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 10px; }
-        .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-        .tab-btn { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
-        .tab-btn:hover { background: #30363d; }
-        .tab-btn.active-v1 { background: #1f6feb; color: #fff; border-color: #388bfd; }
-        .tab-btn.active-v2 { background: #8957e5; color: #fff; border-color: #a371f7; }
-        .tab-btn.active-v3 { background: #238636; color: #fff; border-color: #2ea043; }
-        .hint-bar { background: #1c2128; border-bottom: 1px solid #30363d; padding: 8px 20px; font-size: 13px; color: #c9d1d9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .hint-bar strong { color: #ffa657; }
-        .ext-btn { background: #30363d; color: #58a6ff; text-decoration: none; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 5px; border: 1px solid #484f58; }
-        .ext-btn:hover { background: #3c444d; }
-        .workspace { flex: 1; position: relative; width: 100%; height: 100%; background: #0d1117; }
+        :root {
+            --bg-main: #0b0e14;
+            --bg-panel: #151922;
+            --bg-card: #1e2430;
+            --border: #2d3545;
+            --text-main: #f0f4f8;
+            --text-muted: #94a3b8;
+            --accent-v1: #3b82f6;
+            --accent-v2: #8b5cf6;
+            --accent-v3: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+        body { background: var(--bg-main); color: var(--text-main); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+        /* Верхняя панель */
+        header {
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: 0.3px; }
+        .brand span { color: #60a5fa; }
+        .version-pill { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 11px; padding: 2px 8px; border-radius: 12px; }
+
+        /* Кнопки ревизий */
+        .rev-switcher { display: flex; gap: 8px; flex-wrap: wrap; }
+        .rev-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .rev-btn:hover { color: var(--text-main); border-color: #475569; }
+        .rev-btn.active-v1 { background: var(--accent-v1); color: #fff; border-color: var(--accent-v1); box-shadow: 0 0 12px rgba(59, 130, 246, 0.35); }
+        .rev-btn.active-v2 { background: var(--accent-v2); color: #fff; border-color: var(--accent-v2); box-shadow: 0 0 12px rgba(139, 92, 246, 0.35); }
+        .rev-btn.active-v3 { background: var(--accent-v3); color: #fff; border-color: var(--accent-v3); box-shadow: 0 0 12px rgba(16, 185, 129, 0.35); }
+
+        /* Панель подсказок и управления источником */
+        .subbar {
+            background: #11151d;
+            border-bottom: 1px solid var(--border);
+            padding: 9px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+        }
+        .guide-text { color: #cbd5e1; }
+        .guide-text b { color: #fbbf24; }
+        .controls { display: flex; gap: 8px; align-items: center; }
+        .ctrl-btn {
+            background: var(--bg-card);
+            color: #93c5fd;
+            border: 1px solid var(--border);
+            padding: 5px 11px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .ctrl-btn:hover { background: #283040; color: #fff; }
+
+        /* Рабочая зона */
+        main { flex: 1; position: relative; width: 100%; height: 100%; background: var(--bg-main); }
         iframe { width: 100%; height: 100%; border: none; background: #ffffff; }
-        .hidden { display: none; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <div class="topbar">
-        <div class="logo">
-            📻 Quansheng Universal Mod <span class="badge">V1 • V2 • V3</span>
+    <header>
+        <div class="brand">
+            📻 <span>Quansheng</span> Universal Flasher
+            <span class="version-pill">V1 • V2 • V3</span>
         </div>
-        <div class="tabs">
-            <button id="btn-v1" class="tab-btn active-v1" onclick="switchMode('v1')">
+        <div class="rev-switcher">
+            <button id="tab-v1" class="rev-btn active-v1" onclick="selectRevision('v1')">
                 Ревизия V1 (UVMOD + патчи)
             </button>
-            <button id="btn-v2" class="tab-btn" onclick="switchMode('v2')">
+            <button id="tab-v2" class="rev-btn" onclick="selectRevision('v2')">
                 Ревизия V2 (UVMOD + F4HWN)
             </button>
-            <button id="btn-v3" class="tab-btn" onclick="switchMode('v3')">
+            <button id="tab-v3" class="rev-btn" onclick="selectRevision('v3')">
                 Ревизия V3 (F4HWN UV Studio v3.0.0)
             </button>
         </div>
-    </div>
+    </header>
 
-    <div class="hint-bar">
-        <div id="hint-text">
-            ⚠️ <strong>Ревизия V1 (60 КБ):</strong> Выключите рацию, зажмите <strong>PTT (передача)</strong> и включите (загорится белый фонарик). Выберите галочки (батарея, S-метр, частоты) и нажмите «Прошить».
+    <div class="subbar">
+        <div id="guide-box" class="guide-text">
+            ⚠️ <b>Ревизия V1 (60 КБ):</b> Выключите рацию, зажмите <b>PTT (передача)</b> и включите (загорится белый фонарик). Выберите патчи (батарея, S-метр, частоты) и нажмите «Прошить».
         </div>
-        <a id="direct-link" class="ext-btn" href="#" target="_blank">Открыть инструмент в новой вкладке ↗</a>
+        <div class="controls">
+            <button id="mirror-btn" class="ctrl-btn" onclick="toggleMirror()">🔄 Резервный источник</button>
+            <a id="newtab-btn" class="ctrl-btn" href="#" target="_blank">Открыть в новой вкладке ↗</a>
+        </div>
     </div>
 
-    <div class="workspace">
-        <iframe id="frame-uvmod" allow="serial"></iframe>
-        <iframe id="frame-v3" class="hidden" allow="serial"></iframe>
-    </div>
+    <main>
+        <iframe id="viewport" allow="serial; usb"></iframe>
+    </main>
 
     <script>
-        const baseHost = 'https://' + 'mark874-collab' + '.github' + '.io';
-        const urlUvmod = baseHost + '/UVMOD-Enhanced/';
-        const urlStudio = baseHost + '/armel.github.io/uvstudio/';
+        let currentRev = 'v1';
+        let useMirror = false;
 
-        const frameUvmod = document.getElementById('frame-uvmod');
-        const frameV3 = document.getElementById('frame-v3');
-        const directLink = document.getElementById('direct-link');
+        // Адреса собраны безопасно без автоподмены ссылок браузером
+        const hostOwn = window.location.origin;
+        const urls = {
+            uvmodPrimary: hostOwn + '/UVMOD-Enhanced/',
+            uvmodMirror: 'https://' + 'whosmatt' + '.github' + '.io/uvmod/',
+            v3Primary: 'https://' + 'armel' + '.github' + '.io/uvstudio/',
+            v3Mirror: hostOwn + '/armel.github.io/uvstudio/'
+        };
 
-        frameUvmod.src = urlUvmod;
-        frameV3.src = urlStudio;
-        directLink.href = urlUvmod;
+        const guides = {
+            v1: '⚠️ <b>Ревизия V1 (60 КБ):</b> Выключите рацию, зажмите <b>PTT</b> и включите. Выбирайте галочки в конструкторе UVMOD (иконка батареи, шрифты, частоты) и прошивайте.',
+            v2: '⚡ <b>Ревизия V2 (60 КБ):</b> Вход в режим прошивки: <b>PTT + включение</b>. Внимание: заливайте только прошивки с пометкой <b>V2</b> (иначе не будет звука и приёма).',
+            v3: '🚀 <b>Ревизия V3 (UV Studio v3.0.0):</b> Зажмите <b>PTT + Боковую кнопку 2</b> и включите рацию. Поддерживает новые рации V3 и UV-K1.'
+        };
 
-        function switchMode(mode) {
-            const btnV1 = document.getElementById('btn-v1');
-            const btnV2 = document.getElementById('btn-v2');
-            const btnV3 = document.getElementById('btn-v3');
-            const hintText = document.getElementById('hint-text');
+        function updateWorkspace() {
+            const viewport = document.getElementById('viewport');
+            const newtabBtn = document.getElementById('newtab-btn');
+            const guideBox = document.getElementById('guide-box');
+            const mirrorBtn = document.getElementById('mirror-btn');
 
-            btnV1.className = 'tab-btn';
-            btnV2.className = 'tab-btn';
-            btnV3.className = 'tab-btn';
+            guideBox.innerHTML = guides[currentRev];
 
-            if (mode === 'v1') {
-                btnV1.classList.add('active-v1');
-                frameUvmod.classList.remove('hidden');
-                frameV3.classList.add('hidden');
-                hintText.innerHTML = '⚠️ <strong>Ревизия V1 (60 КБ):</strong> Выключите рацию, зажмите <strong>PTT</strong> и включите. Выбирайте галочки в конструкторе UVMOD или готовую прошивку под V1.';
-                directLink.href = urlUvmod;
-            } else if (mode === 'v2') {
-                btnV2.classList.add('active-v2');
-                frameUvmod.classList.remove('hidden');
-                frameV3.classList.add('hidden');
-                hintText.innerHTML = '⚡ <strong>Ревизия V2 (60 КБ):</strong> Вход в прошивку через зажатие <strong>PTT + включение</strong>. Выбирайте прошивки с пометкой V2 (иначе не будет звука/приёма).';
-                directLink.href = urlUvmod;
-            } else if (mode === 'v3') {
-                btnV3.classList.add('active-v3');
-                frameUvmod.classList.add('hidden');
-                frameV3.classList.remove('hidden');
-                hintText.innerHTML = '🚀 <strong>Ревизия V3 (UV Studio v3.0.0):</strong> Зажмите <strong>PTT + Боковую кнопку 2</strong> и включите рацию. Заливайте только прошивки с пометкой <strong>V3</strong>!';
-                directLink.href = urlStudio;
+            let targetUrl = '';
+            if (currentRev === 'v1' || currentRev === 'v2') {
+                targetUrl = useMirror ? urls.uvmodMirror : urls.uvmodPrimary;
+            } else {
+                targetUrl = useMirror ? urls.v3Mirror : urls.v3Primary;
             }
+
+            viewport.src = targetUrl;
+            newtabBtn.href = targetUrl;
+            mirrorBtn.textContent = useMirror ? '🔄 Основной источник' : '🔄 Резервный источник';
         }
+
+        function selectRevision(rev) {
+            currentRev = rev;
+            useMirror = false;
+
+            document.getElementById('tab-v1').className = 'rev-btn';
+            document.getElementById('tab-v2').className = 'rev-btn';
+            document.getElementById('tab-v3').className = 'rev-btn';
+            document.getElementById('tab-' + rev).classList.add('active-' + rev);
+
+            updateWorkspace();
+        }
+
+        function toggleMirror() {
+            useMirror = !useMirror;
+            updateWorkspace();
+        }
+
+        // Запуск при открытии страницы
+        updateWorkspace();
     </script>
 
 </body>
