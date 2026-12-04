@@ -86,21 +86,22 @@
                 Ревизия V2 (UVMOD + F4HWN)
             </button>
             <button id="btn-v3" class="tab-btn" onclick="switchMode('v3')">
-                Ревизия V3 (F4HWN UVTools2)
+                Ревизия V3 (F4HWN UV Studio v3.0.0)
             </button>
         </div>
     </div>
 
     <div class="hint-bar">
         <div id="hint-text">
-            ⚠️ <strong>Ревизия V1:</strong> Выключите рацию, зажмите <strong>PTT (передача)</strong> и включите (загорится белый фонарик). Выберите патчи (батарея, S-метр, частоты) и нажмите «Прошить».
+            ⚠️ <strong>Ревизия V1 (60 КБ):</strong> Выключите рацию, зажмите <strong>PTT (передача)</strong> и включите (загорится белый фонарик). Выберите галочки (батарея, S-метр, частоты) и нажмите «Прошить».
         </div>
-        <a id="direct-link" class="ext-btn" href="https://valek.net.ru" target="_blank">Открыть во весь экран ↗</a>
+        <a id="direct-link" class="ext-btn" href="https://github.io" target="_blank">Открыть инструмент в новой вкладке ↗</a>
     </div>
 
     <div class="workspace">
-        <!-- Разрешение allow="serial" обязательно для прошивки по USB-кабелю внутри сайта -->
-        <iframe id="frame-uvmod" src="https://valek.net.ru" allow="serial"></iframe>
+        <!-- Ваш собственный форк UVMOD-Enhanced для V1 и V2 -->
+        <iframe id="frame-uvmod" src="https://github.io" allow="serial"></iframe>
+        <!-- Ваш собственный форк F4HWN UV Studio v3.0.0 для V3 -->
         <iframe id="frame-v3" class="hidden" src="https://github.io" allow="serial"></iframe>
     </div>
 
@@ -123,18 +124,18 @@
                 frameUvmod.classList.remove('hidden');
                 frameV3.classList.add('hidden');
                 hintText.innerHTML = '⚠️ <strong>Ревизия V1 (60 КБ):</strong> Выключите рацию, зажмите <strong>PTT</strong> и включите. Выбирайте галочки в конструкторе UVMOD или готовую прошивку под V1.';
-                directLink.href = 'https://valek.net.ru';
+                directLink.href = 'https://github.io';
             } else if (mode === 'v2') {
                 btnV2.classList.add('active-v2');
                 frameUvmod.classList.remove('hidden');
                 frameV3.classList.add('hidden');
-                hintText.innerHTML = '⚡ <strong>Ревизия V2 (60 КБ):</strong> Вход в прошивку через зажатие <strong>PTT + включение</strong>. Внимание: для V2 нужны прошивки с пометкой V2 (иначе не будет звука/приёма).';
-                directLink.href = 'https://valek.net.ru';
+                hintText.innerHTML = '⚡ <strong>Ревизия V2 (60 КБ):</strong> Вход в прошивку через зажатие <strong>PTT + включение</strong>. Выбирайте прошивки с пометкой V2 (иначе не будет звука/приёма).';
+                directLink.href = 'https://github.io';
             } else if (mode === 'v3') {
                 btnV3.classList.add('active-v3');
                 frameUvmod.classList.add('hidden');
                 frameV3.classList.remove('hidden');
-                hintText.innerHTML = '🚀 <strong>Ревизия V3 (увеличенная память):</strong> Зажмите <strong>PTT + Боковую кнопку 2</strong> и включите рацию. Заливайте только прошивки с пометкой <strong>V3</strong>!';
+                hintText.innerHTML = '🚀 <strong>Ревизия V3 (UV Studio v3.0.0):</strong> Зажмите <strong>PTT + Боковую кнопку 2</strong> и включите рацию. Заливайте только прошивки с пометкой <strong>V3</strong>!';
                 directLink.href = 'https://github.io';
             }
         }
