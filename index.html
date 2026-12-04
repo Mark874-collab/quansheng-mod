@@ -7,66 +7,19 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background-color: #0d1117; color: #e6edf3; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-
-        /* Шапка сайта */
-        .topbar {
-            background-color: #161b22;
-            border-bottom: 1px solid #30363d;
-            padding: 10px 20px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
+        .topbar { background-color: #161b22; border-bottom: 1px solid #30363d; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
         .logo { font-size: 17px; font-weight: 700; color: #58a6ff; display: flex; align-items: center; gap: 8px; }
         .badge { background: #238636; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 10px; }
-
-        /* Кнопки выбора ревизии */
         .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-        .tab-btn {
-            background: #21262d;
-            color: #c9d1d9;
-            border: 1px solid #30363d;
-            padding: 7px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-            transition: 0.2s;
-        }
+        .tab-btn { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
         .tab-btn:hover { background: #30363d; }
         .tab-btn.active-v1 { background: #1f6feb; color: #fff; border-color: #388bfd; }
         .tab-btn.active-v2 { background: #8957e5; color: #fff; border-color: #a371f7; }
         .tab-btn.active-v3 { background: #238636; color: #fff; border-color: #2ea043; }
-
-        /* Панель инструкции под шапкой */
-        .hint-bar {
-            background: #1c2128;
-            border-bottom: 1px solid #30363d;
-            padding: 8px 20px;
-            font-size: 13px;
-            color: #c9d1d9;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+        .hint-bar { background: #1c2128; border-bottom: 1px solid #30363d; padding: 8px 20px; font-size: 13px; color: #c9d1d9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         .hint-bar strong { color: #ffa657; }
-        .ext-btn {
-            background: #30363d;
-            color: #58a6ff;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 5px;
-            border: 1px solid #484f58;
-        }
+        .ext-btn { background: #30363d; color: #58a6ff; text-decoration: none; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 5px; border: 1px solid #484f58; }
         .ext-btn:hover { background: #3c444d; }
-
-        /* Рабочая область */
         .workspace { flex: 1; position: relative; width: 100%; height: 100%; background: #0d1117; }
         iframe { width: 100%; height: 100%; border: none; background: #ffffff; }
         .hidden { display: none; }
@@ -95,25 +48,32 @@
         <div id="hint-text">
             ⚠️ <strong>Ревизия V1 (60 КБ):</strong> Выключите рацию, зажмите <strong>PTT (передача)</strong> и включите (загорится белый фонарик). Выберите галочки (батарея, S-метр, частоты) и нажмите «Прошить».
         </div>
-        <a id="direct-link" class="ext-btn" href="https://github.io" target="_blank">Открыть инструмент в новой вкладке ↗</a>
+        <a id="direct-link" class="ext-btn" href="#" target="_blank">Открыть инструмент в новой вкладке ↗</a>
     </div>
 
     <div class="workspace">
-        <!-- Ваш собственный форк UVMOD-Enhanced для V1 и V2 -->
-        <iframe id="frame-uvmod" src="https://github.io" allow="serial"></iframe>
-        <!-- Ваш собственный форк F4HWN UV Studio v3.0.0 для V3 -->
-        <iframe id="frame-v3" class="hidden" src="https://github.io" allow="serial"></iframe>
+        <iframe id="frame-uvmod" allow="serial"></iframe>
+        <iframe id="frame-v3" class="hidden" allow="serial"></iframe>
     </div>
 
     <script>
+        const baseHost = 'https://' + 'mark874-collab' + '.github' + '.io';
+        const urlUvmod = baseHost + '/UVMOD-Enhanced/';
+        const urlStudio = baseHost + '/armel.github.io/uvstudio/';
+
+        const frameUvmod = document.getElementById('frame-uvmod');
+        const frameV3 = document.getElementById('frame-v3');
+        const directLink = document.getElementById('direct-link');
+
+        frameUvmod.src = urlUvmod;
+        frameV3.src = urlStudio;
+        directLink.href = urlUvmod;
+
         function switchMode(mode) {
             const btnV1 = document.getElementById('btn-v1');
             const btnV2 = document.getElementById('btn-v2');
             const btnV3 = document.getElementById('btn-v3');
-            const frameUvmod = document.getElementById('frame-uvmod');
-            const frameV3 = document.getElementById('frame-v3');
             const hintText = document.getElementById('hint-text');
-            const directLink = document.getElementById('direct-link');
 
             btnV1.className = 'tab-btn';
             btnV2.className = 'tab-btn';
@@ -124,19 +84,19 @@
                 frameUvmod.classList.remove('hidden');
                 frameV3.classList.add('hidden');
                 hintText.innerHTML = '⚠️ <strong>Ревизия V1 (60 КБ):</strong> Выключите рацию, зажмите <strong>PTT</strong> и включите. Выбирайте галочки в конструкторе UVMOD или готовую прошивку под V1.';
-                directLink.href = 'https://github.io';
+                directLink.href = urlUvmod;
             } else if (mode === 'v2') {
                 btnV2.classList.add('active-v2');
                 frameUvmod.classList.remove('hidden');
                 frameV3.classList.add('hidden');
                 hintText.innerHTML = '⚡ <strong>Ревизия V2 (60 КБ):</strong> Вход в прошивку через зажатие <strong>PTT + включение</strong>. Выбирайте прошивки с пометкой V2 (иначе не будет звука/приёма).';
-                directLink.href = 'https://github.io';
+                directLink.href = urlUvmod;
             } else if (mode === 'v3') {
                 btnV3.classList.add('active-v3');
                 frameUvmod.classList.add('hidden');
                 frameV3.classList.remove('hidden');
                 hintText.innerHTML = '🚀 <strong>Ревизия V3 (UV Studio v3.0.0):</strong> Зажмите <strong>PTT + Боковую кнопку 2</strong> и включите рацию. Заливайте только прошивки с пометкой <strong>V3</strong>!';
-                directLink.href = 'https://github.io';
+                directLink.href = urlStudio;
             }
         }
     </script>
