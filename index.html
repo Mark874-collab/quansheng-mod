@@ -3,215 +3,377 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quansheng PRO Studio — V1 / V2 / V3</title>
+    <title>Quansheng PRO Studio — 50-in-1 Edition</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-        body { background: #090c10; color: #f1f5f9; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-        header { background: #121721; border-bottom: 1px solid #283244; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-        .brand { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-        .brand span { color: #38bdf8; }
-        .tag { background: #1e3a8a; color: #93c5fd; font-size: 11px; padding: 2px 8px; border-radius: 10px; }
-        .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
-        .nav-btn { background: #1b2230; color: #94a3b8; border: 1px solid #283244; padding: 6px 13px; border-radius: 7px; cursor: pointer; font-size: 12.5px; font-weight: 600; transition: 0.15s; }
-        .nav-btn:hover { color: #fff; border-color: #475569; }
-        .active-v1 { background: #2563eb; color: #fff; border-color: #3b82f6; }
-        .active-v2 { background: #7c3aed; color: #fff; border-color: #8b5cf6; }
-        .active-v3 { background: #059669; color: #fff; border-color: #10b981; }
-        .active-pro { background: #d97706; color: #fff; border-color: #f59e0b; }
-        .tools-bar { background: #0e131b; border-bottom: 1px solid #283244; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-        .tool-list { display: flex; gap: 6px; flex-wrap: wrap; }
-        .tool-btn { background: #1b2230; color: #cbd5e1; border: 1px solid #334155; padding: 5px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
-        .tool-btn:hover { background: #283347; color: #fff; }
-        .tool-btn.active-tool { background: #f8fafc; color: #0f172a; border-color: #fff; }
-        .link-btn { background: #172554; color: #38bdf8; border: 1px solid #1e3a8a; padding: 4px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600; }
-        .hint-strip { background: #141a24; border-bottom: 1px solid #283244; padding: 6px 20px; font-size: 12px; color: #cbd5e1; }
-        .hint-strip b { color: #fbbf24; }
-        main { flex: 1; position: relative; width: 100%; height: 100%; overflow: hidden; }
-        iframe { width: 100%; height: 100%; border: none; background: #fff; }
-        .hidden { display: none !important; }
-        .pro-panel { width: 100%; height: 100%; overflow-y: auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; align-content: start; }
-        .card { background: #161d2b; border: 1px solid #283244; border-radius: 10px; padding: 16px; }
-        .card h3 { color: #38bdf8; font-size: 15px; margin-bottom: 10px; }
-        .card p { font-size: 12.5px; color: #94a3b8; margin-bottom: 10px; }
-        input[type="text"], select { width: 100%; background: #0e131b; border: 1px solid #283244; color: #fff; padding: 7px 10px; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
-        canvas { background: #ffedd5; width: 256px; height: 128px; image-rendering: pixelated; border: 3px solid #f97316; border-radius: 6px; display: block; margin: 10px auto; }
-        .btn-act { background: #2563eb; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 6px; }
-        .btn-grn { background: #059669; }
-        table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        td { padding: 6px; border-bottom: 1px solid #283244; text-align: left; }
-        .quiz-btn { display: block; width: 100%; text-align: left; background: #1e2638; border: 1px solid #334155; color: #fff; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; cursor: pointer; font-size: 12.5px; }
-        .quiz-res { background: #064e3b; border: 1px solid #10b981; color: #a7f3d0; padding: 10px; border-radius: 6px; font-size: 12.5px; margin-top: 8px; }
+        :root { --bg:#090c10; --hd:#121721; --cd:#161d2b; --in:#0e131b; --bd:#283244; --tx:#f1f5f9; --dm:#94a3b8; --ac:#38bdf8; }
+        body.t-red { --bg:#0d0404; --hd:#1c0808; --cd:#260b0b; --in:#140505; --bd:#4a1515; --tx:#fecaca; --dm:#f87171; --ac:#ef4444; }
+        body.t-mat { --bg:#020a02; --hd:#051705; --cd:#082408; --in:#031003; --bd:#14532d; --tx:#bbf7d0; --dm:#4ade80; --ac:#22c55e; }
+        body.t-lgt { --bg:#f1f5f9; --hd:#fff; --cd:#fff; --in:#e2e8f0; --bd:#cbd5e1; --tx:#0f172a; --dm:#475569; --ac:#0284c7; }
+        body.big button, body.big input, body.big select { padding:11px 14px!important; font-size:15px!important; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--tx); display:flex; flex-direction:column; height:100vh; overflow:hidden; transition:0.2s; }
+        header { background:var(--hd); border-bottom:1px solid var(--bd); padding:8px 14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+        .brand { font-size:15px; font-weight:800; color:var(--ac); display:flex; align-items:center; gap:6px; }
+        .badge { background:#d97706; color:#fff; font-size:10px; padding:2px 6px; border-radius:8px; }
+        .mini { background:var(--in); color:var(--tx); border:1px solid var(--bd); padding:4px 8px; border-radius:6px; font-size:11px; cursor:pointer; }
+        .tabs { display:flex; gap:4px; flex-wrap:wrap; padding:6px 14px; background:var(--in); border-bottom:1px solid var(--bd); }
+        .tbtn { background:var(--cd); color:var(--dm); border:1px solid var(--bd); padding:6px 10px; border-radius:6px; cursor:pointer; font-size:12px; font-weight:600; }
+        .tbtn.act { background:var(--ac); color:#000; border-color:var(--ac); font-weight:700; }
+        main { flex:1; position:relative; width:100%; height:100%; overflow:hidden; }
+        .view { width:100%; height:100%; overflow-y:auto; padding:14px; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; align-content:start; }
+        .full { width:100%; height:100%; display:flex; flex-direction:column; }
+        .hid { display:none!important; }
+        .card { background:var(--cd); border:1px solid var(--bd); border-radius:10px; padding:13px; }
+        .card h3 { color:var(--ac); font-size:13.5px; margin-bottom:8px; border-bottom:1px solid var(--bd); padding-bottom:4px; }
+        .card p { font-size:11.5px; color:var(--dm); margin-bottom:7px; line-height:1.4; }
+        input, select, textarea { width:100%; background:var(--in); border:1px solid var(--bd); color:var(--tx); padding:6px 9px; border-radius:6px; margin-bottom:6px; font-size:12.5px; }
+        .btn { background:var(--ac); color:#000; border:none; padding:5px 10px; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer; margin:2px 4px 4px 0; }
+        .b-sec { background:var(--in); color:var(--tx); border:1px solid var(--bd); }
+        .b-grn { background:#16a34a; color:#fff; }
+        .b-red { background:#dc2626; color:#fff; }
+        .box { background:var(--in); border:1px solid var(--ac); padding:7px; border-radius:6px; font-size:11.5px; margin-top:5px; line-height:1.45; }
+        table { width:100%; border-collapse:collapse; font-size:11px; }
+        td, th { padding:4px 5px; border-bottom:1px solid var(--bd); text-align:left; }
+        iframe { flex:1; width:100%; border:none; background:#fff; }
+        canvas { border:2px solid var(--bd); border-radius:6px; display:block; margin:6px auto; image-rendering:pixelated; }
+        #top-btn { position:fixed; bottom:14px; right:18px; z-index:99; }
     </style>
 </head>
 <body>
     <header>
-        <div class="brand">📻 <span>Quansheng PRO Studio</span> <span class="tag">V1 • V2 • V3</span></div>
-        <div class="nav-group">
-            <button id="nav-v1" class="nav-btn active-v1" onclick="openTab('v1')">Ревизия V1</button>
-            <button id="nav-v2" class="nav-btn" onclick="openTab('v2')">Ревизия V2</button>
-            <button id="nav-v3" class="nav-btn" onclick="openTab('v3')">Ревизия V3</button>
-            <button id="nav-emu" class="nav-btn" onclick="openTab('emu')">🕹️ Эмулятор</button>
-            <button id="nav-logo" class="nav-btn" onclick="openTab('logo')">🎨 Логотип 128×64</button>
-            <button id="nav-guide" class="nav-btn" onclick="openTab('guide')">📖 Шпаргалка</button>
+        <div class="brand">📻 Quansheng PRO Studio <span class="badge">50-IN-1</span></div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            <span class="mini" id="ses-tm">⏱️ 00:00</span>
+            <button class="mini" onclick="addRadCnt()">📻 Прошито: <b id="rad-cnt">0</b> (+1)</button>
+            <button class="mini" onclick="toggleFS()">⛶ Экран</button>
+            <button class="mini" onclick="document.body.classList.toggle('big')">📱 Крупно</button>
+            <input type="range" min="40" max="100" value="100" style="width:55px;margin:0;" title="Яркость" oninput="document.body.style.filter='brightness('+this.value+'%)'">
+            <select class="mini" onchange="document.body.className=this.value">
+                <option value="">🌌 Космос</option>
+                <option value="t-red">🔴 Ночь</option>
+                <option value="t-mat">🟢 Матрица</option>
+                <option value="t-lgt">☀️ Светлая</option>
+            </select>
+            <button class="mini" onclick="resetAll()">🔄 Сброс</button>
         </div>
     </header>
-    <div class="tools-bar" id="sub-toolbar">
-        <div class="tool-list" id="tool-list"></div>
-        <div style="display:flex; gap:8px;">
-            <a id="fw-link" class="link-btn" href="#" target="_blank">📥 Скачать прошивки (.bin)</a>
-            <a id="ext-link" class="link-btn" href="#" target="_blank">Открыть отдельно ↗</a>
-        </div>
+    <div class="tabs">
+        <button id="t-flash" class="tbtn act" onclick="openLab('flash')">1. Прошивка и Эмулятор</button>
+        <button id="t-gfx" class="tbtn" onclick="openLab('gfx')">2. Логотип 128×64 и QR</button>
+        <button id="t-freq" class="tbtn" onclick="openLab('freq')">3. Каналы, Тула и .BIN</button>
+        <button id="t-hw" class="tbtn" onclick="openLab('hw')">4. Железо, Антенны и Кабель</button>
+        <button id="t-audio" class="tbtn" onclick="openLab('audio')">5. Звук, Морзе и Мастерская</button>
     </div>
-
-    <div class="hint-strip" id="hint-text"></div>
-
     <main>
-        <iframe id="frame" allow="serial; usb"></iframe>
-
-        <div id="panel-logo" class="pro-panel hidden">
-            <div class="card">
-                <h3>🎨 Генератор логотипа и QR-кода (128×64)</h3>
-                <p>Напишите позывной, телефон или сгенерируйте QR-код для экрана приветствия:</p>
-                <input type="text" id="l1" value="QUANSHENG PRO" oninput="drawLogo()">
-                <input type="text" id="l2" value="+7 (900) 000-00-00" oninput="drawLogo()">
-                <button class="btn-act" onclick="savePNG()">💾 Скачать PNG</button>
-                <button class="btn-act btn-grn" onclick="saveBIN()">📦 Скачать .BIN</button>
-                <hr style="border-color:#283244; margin:12px 0;">
-                <input type="text" id="qr-in" value="tel:+79001234567" placeholder="Телефон или ссылка для QR">
-                <button class="btn-act" style="background:#d97706;" onclick="makeQR()">🔲 Сделать QR-код</button>
+        <!-- ОТСЕК 1: ПРОШИВКА V1/V2/V3 И ЭМУЛЯТОР -->
+        <div id="lab-flash" class="full">
+            <div style="padding:7px 14px;background:var(--hd);border-bottom:1px solid var(--bd);display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+                <div>
+                    <button class="btn" onclick="setRev('v1')">🔵 V1</button>
+                    <button class="btn" style="background:#8b5cf6;color:#fff;" onclick="setRev('v2')">🟣 V2</button>
+                    <button class="btn b-grn" onclick="setRev('v3')">🟢 V3</button>
+                    <button class="btn" style="background:#f59e0b;" onclick="setRev('emu')">🕹️ Эмулятор</button>
+                </div>
+                <div id="f-tools"></div>
+                <div style="display:flex;gap:5px;">
+                    <button class="btn b-sec" onclick="alert('✅ Чек-лист перед прошивкой:\n1. Батарея заряжена >50%\n2. Штекер вставлен до щелчка\n3. Сделан бэкап калибровок\n4. Выбрана точная ревизия V1/V2/V3')">☑️ Чек-лист</button>
+                    <a id="f-fw" class="btn b-sec" href="#" target="_blank" style="text-decoration:none;">📥 .BIN</a>
+                    <a id="f-ext" class="btn b-sec" href="#" target="_blank" style="text-decoration:none;">↗ Отдельно</a>
+                </div>
             </div>
-            <div class="card" style="text-align:center;">
-                <h3>📟 Предпросмотр на экране</h3>
-                <canvas id="c-logo" width="128" height="64"></canvas>
+            <div id="f-hint" style="padding:5px 14px;font-size:12px;background:var(--in);border-bottom:1px solid var(--bd);"></div>
+            <iframe id="f-frm" allow="serial; usb"></iframe>
+        </div>
+
+        <!-- ОТСЕК 2: ГРАФИКА 128x64, ФОТО, ГАЛЕРЕЯ ИКОНОК И QR -->
+        <div id="lab-gfx" class="view hid">
+            <div class="card">
+                <h3>🎨 Конструктор логотипа 128×64 (Текст + Фото + Иконки)</h3>
+                <input type="text" id="g-l1" value="QUANSHENG PRO" oninput="drawTxt()">
+                <input type="text" id="g-l2" value="+7 (900) 000-00-00" oninput="drawTxt()">
+                <input type="file" accept="image/*" onchange="loadImg(event)">
+                <div style="display:flex;gap:5px;align-items:center;margin-bottom:6px;">
+                    <span style="font-size:11px;">Чёткость:</span>
+                    <input type="range" id="g-th" min="30" max="220" value="128" oninput="reImg()" style="margin:0;">
+                    <button class="btn b-sec" onclick="invImg()">🌓 Инверсия</button>
+                </div>
+                <div style="margin-bottom:6px;">
+                    <span style="font-size:11px;color:var(--dm);">Иконки: </span>
+                    <button class="btn b-sec" onclick="stampIcon('📡')">📡</button>
+                    <button class="btn b-sec" onclick="stampIcon('☢️')">☢️</button>
+                    <button class="btn b-sec" onclick="stampIcon('⚡')">⚡</button>
+                    <button class="btn b-sec" onclick="stampIcon('🐺')">🐺</button>
+                    <button class="btn b-sec" onclick="stampIcon('🔋')">🔋</button>
+                </div>
+                <canvas id="c-main" width="128" height="64" style="width:256px;height:128px;background:#ffedd5;"></canvas>
+                <button class="btn" onclick="dlPNG()">💾 Скачать PNG</button>
+                <button class="btn b-grn" onclick="dlBIN()">📦 Скачать .BIN</button>
+            </div>
+            <div class="card">
+                <h3>📱 QR-код на экран + 🎛️ Индикатор батареи</h3>
+                <input type="text" id="qr-txt" value="tel:+79001234567" placeholder="Телефон или ник Telegram">
+                <button class="btn" onclick="makeQR()">🔲 QR-код на экран 128×64</button>
+                <div class="box">Нажмите кнопку — QR-код появится на экране слева, откуда его можно скачать в <b>.BIN</b>!</div>
+                <hr style="border-color:var(--bd);margin:8px 0;">
+                <p><b>Предпросмотр стилей UVMOD:</b></p>
+                <div class="box">🔋 [84% 8.2V] • 📶 S9+20dB • 📡 18-1300 МГц</div>
+            </div>
+        </div>
+        <!-- ОТСЕК 3: КАНАЛЫ, БАЗА ТУЛЫ, ИМПОРТ CSV И ИНСПЕКТОР .BIN -->
+        <div id="lab-freq" class="view hid">
+            <div class="card">
+                <h3>🛡️ Инспектор .BIN + Генератор имени бэкапа</h3>
+                <input type="file" accept=".bin" onchange="chkBin(event)">
+                <div id="bin-o" class="box">Выберите файл прошивки .bin для проверки</div>
+                <hr style="border-color:var(--bd);margin:8px 0;">
+                <button class="btn b-sec" onclick="genBakName()">📋 Сформировать имя файла бэкапа</button>
+                <div id="bak-o" class="box hid"></div>
+                <hr style="border-color:var(--bd);margin:8px 0;">
+                <p><b>Сравнение прошивок:</b> <b>F4HWN</b> (спектр + макс. функций) | <b>Egzumer</b> (быстрый спектр) | <b>IJV</b> (тонкий SSB/AM)</p>
+            </div>
+
+            <div class="card">
+                <h3>🎛️ Конструктор и Импорт каналов (.CSV)</h3>
+                <div style="display:flex;gap:5px;">
+                    <input type="text" id="c-n" placeholder="Имя" style="margin:0;">
+                    <input type="number" id="c-f" placeholder="433.500" step="0.005" style="margin:0;">
+                    <button class="btn" onclick="addCh()">+</button>
+                </div>
+                <input type="file" accept=".csv" onchange="impCSV(event)" style="margin-top:5px;" title="Импорт чужого CSV">
+                <table id="c-tb"><tr><th>#</th><th>Имя</th><th>Частота</th></tr></table>
+                <div style="margin-top:6px;">
+                    <button class="btn b-grn" onclick="dlCSV()">📥 Мой .CSV</button>
+                    <button class="btn b-sec" onclick="dlAllCSV()">📦 LPD+PMR (77 кан.)</button>
+                    <button class="btn b-sec" onclick="genTeamCSV()">🌲 Сетка 16 кан. (Охота/Страйкбол)</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔍 Поиск частот, Проверка и База (Тула)</h3>
+                <input type="text" id="f-srch" placeholder="Введите частоту (433.500) или слово (Авиа, МКС, Тула)" oninput="searchFreq()">
+                <div id="srch-o" class="box">
+                    <b>📍 Вызывные и Тула:</b><br>
+                    • <b>145.500 МГц</b> — Вызывной радиолюбителей (2м)<br>
+                    • <b>433.500 МГц</b> — Вызывной LPD 18 кан. (70см)<br>
+                    • <b>446.00625 МГц</b> — PMR 1 канал (без лицензии)<br>
+                    • <b>145.800 МГц</b> — МКС (ISS) Голосовой канал<br>
+                    • <b>118–136 МГц</b> — Авиадиапазон (Только приём AM)
+                </div>
+                <hr style="border-color:var(--bd);margin:8px 0;">
+                <button class="btn b-sec" onclick="genQuiet()">🎲 Тихая частота + Субтон</button>
+                <div id="quiet-o" class="box hid"></div>
+            </div>
+        </div>
+        <!-- ОТСЕК 4: ЖЕЛЕЗО, КАБЕЛЬ 2-PIN, АНТЕННЫ, КСВ И БАТАРЕЯ -->
+        <div id="lab-hw" class="view hid">
+            <div class="card">
+                <h3>🔌 Диагностика USB-кабеля + Распиновка 2-Pin</h3>
+                <button class="btn b-grn" onclick="chkUSB()">🔌 Проверить COM-порт кабеля</button>
+                <div style="margin-top:6px;">
+                    <button class="btn b-sec" onclick="pin('2.5 Кончик: TXD (Данные в рацию) / Микрофон+')">2.5 Кончик</button>
+                    <button class="btn b-sec" onclick="pin('2.5 Кольцо: RXD (Данные из рации) / PTT')">2.5 Кольцо</button>
+                    <button class="btn b-sec" onclick="pin('3.5 Кончик: Динамик (SPK+)')">3.5 Кончик</button>
+                    <button class="btn b-sec" onclick="pin('3.5 Земля: Общий GND')">3.5 Земля</button>
+                </div>
+                <div id="pin-o" class="box">Нажмите контакт для проверки распайки</div>
+                <hr style="border-color:var(--bd);margin:8px 0;">
+                <p><b>Апгрейд SI4732 (КВ/SSB):</b> пайка чипа на шину I2C платы + прошивка с поддержкой SI4732.</p>
+                <p><b>Если не шьётся:</b> проверьте драйвер CH340, дожмите штекер до щелчка, зажмите PTT до включения.</p>
+            </div>
+
+            <div class="card">
+                <h3>📡 Антенны, Длина волны, Стены и КСВ</h3>
+                <input type="number" id="hw-f" value="433.925" step="0.025" oninput="calcHW()">
+                <select id="hw-w" onchange="calcHW()">
+                    <option value="0">Открытое место (0 дБ)</option>
+                    <option value="6">Кирпичная стена (-6 дБ)</option>
+                    <option value="12">Бетон / Подвал (-12 дБ)</option>
+                    <option value="8">Влажный лес (-8 дБ)</option>
+                </select>
+                <div id="hw-o" class="box"></div>
+                <hr style="border-color:var(--bd);margin:8px 0;">
+                <label style="font-size:11px;color:var(--dm);">Калькулятор КСВ (введите КСВ от 1.0 до 5.0):</label>
+                <input type="number" id="swr-in" value="1.5" step="0.1" min="1" oninput="calcSWR()">
+                <div id="swr-o" class="box"></div>
+            </div>
+
+            <div class="card">
+                <h3>🔋 Калькулятор АКБ + 🧭 QTH-локатор</h3>
+                <select id="b-c" onchange="calcBat()"><option value="1600">1600 мАч (Штатный)</option><option value="2200">2200 мАч (Усиленный)</option><option value="3500">3500 мАч (Макс)</option></select>
+                <select id="b-p" onchange="calcBat()"><option value="110">Low (1 Вт)</option><option value="180">Mid (3 Вт)</option><option value="260">High (5 Вт)</option></select>
+                <div id="bat-o" class="box"></div>
+                <hr style="border-color:var(--bd);margin:8px 0;">
+                <div style="display:flex;gap:5px;">
+                    <input type="text" id="q1" value="KO84" maxlength="6">
+                    <input type="text" id="q2" value="KO85" maxlength="6">
+                </div>
+                <button class="btn" onclick="calcQTH()">🧭 Расстояние (км)</button>
+                <div id="qth-o" class="box"></div>
             </div>
         </div>
 
-        <div id="panel-guide" class="pro-panel hidden">
+        <!-- ОТСЕК 5: ЗВУК, МОРЗЕ, СПРАВОЧНИК И БЛОКНОТ МАСТЕРА -->
+        <div id="lab-audio" class="view hid">
             <div class="card">
-                <h3>🔍 Определитель ревизии рации</h3>
-                <button class="quiz-btn" onclick="checkRev('v1')">1. Нет пометки V2/V3 под батареей, вход через <b>PTT</b></button>
-                <button class="quiz-btn" onclick="checkRev('v2')">2. Написано <b>V2</b> под батареей (или пропал звук от прошивки V1)</button>
-                <button class="quiz-btn" onclick="checkRev('v3')">3. Новая рация V3 / UV-K1, вход через <b>PTT + Боковая 2</b></button>
-                <div id="q-res" class="quiz-res hidden"></div>
+                <h3>🔊 Генератор Морзе, Тон 1750 Гц и Роджер-Бип</h3>
+                <input type="text" id="m-in" value="SOS TULA 73">
+                <button class="btn" onclick="playM()">📡 Морзе</button>
+                <button class="btn b-sec" onclick="tone(1750,0.8)">🔔 1750 Гц</button>
+                <button class="btn b-sec" onclick="roger()">🎵 Роджер-Бип</button>
+                <div id="m-out" class="box">Код: ... --- ...</div>
+                <hr style="border-color:var(--bd);margin:8px 0;">
+                <button class="btn b-red" onclick="runTOT()">⏱️ Таймер ТОТ (60с)</button>
+                <span id="tot-t" style="font-weight:700;margin-left:8px;">00:60</span>
             </div>
+
             <div class="card">
-                <h3>⌨️ Горячие клавиши F4HWN / Egzumer</h3>
+                <h3>📖 Шпаргалка: Кнопки, Q-коды и Алфавит</h3>
                 <table>
-                    <tr><td><b>F + 5</b></td><td>Анализатор спектра («Водопад»)</td></tr>
-                    <tr><td><b>F + 0</b></td><td>Переключение FM / AM / USB</td></tr>
-                    <tr><td><b>F + 2</b></td><td>Мощность (Low / Mid / High)</td></tr>
-                    <tr><td><b>F + 8</b></td><td>Подсветка и инверсия экрана</td></tr>
-                    <tr><td><b>F + *</b></td><td>Сканер частот и субтонов</td></tr>
+                    <tr><td><b>F + 5</b></td><td>Спектр («Водопад»)</td><td><b>QTH</b></td><td>Местоположение</td></tr>
+                    <tr><td><b>F + 0</b></td><td>FM / AM / USB</td><td><b>QSL</b></td><td>Принял / Понял</td></tr>
+                    <tr><td><b>F + 2</b></td><td>Мощность L/M/H</td><td><b>QRM</b></td><td>Помехи станций</td></tr>
+                    <tr><td><b>F + *</b></td><td>Сканер частот</td><td><b>73 / 88</b></td><td>Привет / Любовь</td></tr>
+                    <tr><td><b>PTT+F+Вкл</b></td><td>Сервисное меню</td><td><b>А-Б-В</b></td><td>Анна-Борис-Василий</td></tr>
                 </table>
+            </div>
+
+            <div class="card">
+                <h3>📝 Блокнот мастера + 💰 Расчёт заказа</h3>
+                <textarea id="note-box" rows="3" placeholder="Заметки: частоты друзей, ревизии раций..." oninput="saveNote()"></textarea>
+                <div style="display:flex;gap:5px;">
+                    <input type="number" id="o-n" value="3" oninput="calcOrd()">
+                    <input type="number" id="o-p" value="500" oninput="calcOrd()">
+                </div>
+                <div id="ord-o" class="box"></div>
+                <button class="btn b-sec" style="margin-top:6px;" onclick="prtCard()">🖨️ Печать памятки клиента</button>
             </div>
         </div>
     </main>
-
+    <button id="top-btn" class="btn b-sec" onclick="document.querySelectorAll('.view').forEach(v=>v.scrollTop=0)">⬆️ Наверх</button>
     <script translate="no">
-        const ownHost = window.location.origin;
-        const cfg = {
-            v1: {
-                hint: '⚠️ <b>Ревизия V1 (60 КБ):</b> Выключите рацию, зажмите <b>PTT</b> и включите.',
-                fw: 'https://' + 'github' + '.com/armel/uv-k5-firmware-custom/releases',
-                tools: [
-                    { name: '1. UVMOD-Enhanced', url: ownHost + '/UVMOD-Enhanced/' },
-                    { name: '2. Классический UVMOD', url: 'https://' + 'whosmatt' + '.github' + '.io/uvmod/' },
-                    { name: '3. Egzumer UVTools', url: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' },
-                    { name: '4. F4HWN UVTools2', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
-                ]
-            },
-            v2: {
-                hint: '⚡ <b>Ревизия V2 (60 КБ):</b> Зажмите <b>PTT</b> и включите. Только прошивки с пометкой <b>V2</b>!',
-                fw: 'https://' + 'github' + '.com/armel/uv-k5-firmware-custom/releases',
-                tools: [
-                    { name: '1. UVMOD-Enhanced (V2)', url: ownHost + '/UVMOD-Enhanced/' },
-                    { name: '2. F4HWN UVTools2 (V2)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' },
-                    { name: '3. Egzumer UVTools (V2)', url: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' }
-                ]
-            },
-            v3: {
-                hint: '🚀 <b>Ревизия V3:</b> Зажмите <b>PTT + Боковую 2</b> и включите. Только прошивки <b>V3</b>!',
-                fw: 'https://' + 'github' + '.com/armel/uv-k1-k5v3-firmware-custom/releases',
-                tools: [
-                    { name: '1. F4HWN UV Studio v3.0.0', url: 'https://' + 'armel' + '.github' + '.io/uvstudio/' },
-                    { name: '2. F4HWN UVTools2 (V3)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
-                ]
-            },
-            emu: {
-                hint: '🕹️ <b>Браузерный эмулятор UV-K1 / UV-K5 V3:</b> Тестируйте прошивку F4HWN и приложения в браузере!',
-                fw: 'https://' + 'github' + '.com/armel/uv-k1-k5v3-firmware-custom/releases',
-                tools: [
-                    { name: '1. UV-K1 / V3 App Bench (Эмулятор)', url: 'https://' + 'dobrishinov' + '.github' + '.io/uvk1-app-bench/' }
-                ]
-            }
+        const host = window.location.origin;
+        let gImg = null, gInv = false, chs = [], secSes = 0;
+
+        setInterval(() => {
+            secSes++;
+            const m = String(Math.floor(secSes / 60)).padStart(2, '0'), s = String(secSes % 60).padStart(2, '0');
+            document.getElementById('ses-tm').textContent = `⏱️ ${m}:${s}`;
+        }, 1000);
+
+        function toggleFS() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else document.exitFullscreen();
+        }
+        function addRadCnt() {
+            const c = (+localStorage.getItem('rc') || 0) + 1;
+            localStorage.setItem('rc', c); document.getElementById('rad-cnt').textContent = c;
+        }
+        function resetAll() { localStorage.clear(); location.reload(); }
+
+        function openLab(id) {
+            document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('act'));
+            document.getElementById('t-' + id).classList.add('act');
+            ['flash', 'gfx', 'freq', 'hw', 'audio'].forEach(x => document.getElementById('lab-' + x).classList.add('hid'));
+            document.getElementById('lab-' + id).classList.remove('hid');
+            localStorage.setItem('last_tab', id);
+            if (id === 'gfx') drawTxt();
+            if (id === 'hw') { calcHW(); calcSWR(); calcBat(); calcQTH(); }
+            if (id === 'audio') { document.getElementById('note-box').value = localStorage.getItem('qs_note') || ''; calcOrd(); }
+        }
+
+        const fCfg = {
+            v1: { h:'⚠️ <b>V1:</b> Зажмите <b>PTT</b> и включите.', fw:'https://'+'github'+'.com/armel/uv-k5-firmware-custom/releases', t:[{n:'1. UVMOD-Enh',u:host+'/UVMOD-Enhanced/'},{n:'2. UVMOD',u:'https://'+'whosmatt'+'.github'+'.io/uvmod/'},{n:'3. Egzumer',u:'https://'+'egzumer'+'.github'+'.io/uvtools/'},{n:'4. F4HWN',u:'https://'+'armel'+'.github'+'.io/uvtools2/'}] },
+            v2: { h:'⚡ <b>V2:</b> <b>PTT + Вкл</b>. Только файлы <b>V2</b>!', fw:'https://'+'github'+'.com/armel/uv-k5-firmware-custom/releases', t:[{n:'1. UVMOD (V2)',u:host+'/UVMOD-Enhanced/'},{n:'2. F4HWN (V2)',u:'https://'+'armel'+'.github'+'.io/uvtools2/'},{n:'3. Egzumer (V2)',u:'https://'+'egzumer'+'.github'+'.io/uvtools/'}] },
+            v3: { h:'🚀 <b>V3:</b> <b>PTT + Боковая 2</b> + Вкл. Только <b>V3</b>!', fw:'https://'+'github'+'.com/armel/uv-k1-k5v3-firmware-custom/releases', t:[{n:'1. UV Studio v3',u:'https://'+'armel'+'.github'+'.io/uvstudio/'},{n:'2. UVTools2 (V3)',u:'https://'+'armel'+'.github'+'.io/uvtools2/'}] },
+            emu: { h:'🕹️ <b>Эмулятор F4HWN:</b> Тест прошивки в браузере.', fw:'https://'+'github'+'.com/armel/uv-k1-k5v3-firmware-custom/releases', t:[{n:'1. App Bench V3/K1',u:'https://'+'dobrishinov'+'.github'+'.io/uvk1-app-bench/'}] }
         };
-
-        function openTab(t) {
-            document.querySelectorAll('.nav-btn').forEach(b => b.className = 'nav-btn');
-            const btn = document.getElementById('nav-' + t);
-            btn.classList.add((t === 'v1' || t === 'v2' || t === 'v3') ? 'active-' + t : 'active-pro');
-
-            const frame = document.getElementById('frame'), pLogo = document.getElementById('panel-logo');
-            const pGuide = document.getElementById('panel-guide'), bar = document.getElementById('sub-toolbar');
-            const hint = document.getElementById('hint-text');
-
-            frame.classList.add('hidden'); pLogo.classList.add('hidden'); pGuide.classList.add('hidden');
-
-            if (t === 'logo') { bar.classList.add('hidden'); pLogo.classList.remove('hidden'); hint.innerHTML = '🎨 <b>Генератор логотипа и QR:</b> Создайте заставку 128×64.'; drawLogo(); return; }
-            if (t === 'guide') { bar.classList.add('hidden'); pGuide.classList.remove('hidden'); hint.innerHTML = '📖 <b>Шпаргалка:</b> Определение ревизии и горячие клавиши.'; return; }
-
-            bar.classList.remove('hidden'); frame.classList.remove('hidden');
-            hint.innerHTML = cfg[t].hint; document.getElementById('fw-link').href = cfg[t].fw;
-
-            const list = document.getElementById('tool-list'); list.innerHTML = '';
-            cfg[t].tools.forEach((item, i) => {
-                const b = document.createElement('button');
-                b.className = 'tool-btn' + (i === 0 ? ' active-tool' : ''); b.textContent = item.name;
-                b.onclick = () => {
-                    document.querySelectorAll('.tool-btn').forEach(x => x.classList.remove('active-tool'));
-                    b.classList.add('active-tool'); frame.src = item.url; document.getElementById('ext-link').href = item.url;
-                };
-                list.appendChild(b);
+        function setRev(r) {
+            document.getElementById('f-hint').innerHTML = fCfg[r].h;
+            document.getElementById('f-fw').href = fCfg[r].fw;
+            const bx = document.getElementById('f-tools'); bx.innerHTML = '';
+            fCfg[r].t.forEach(x => {
+                const b = document.createElement('button'); b.className = 'btn b-sec'; b.textContent = x.n;
+                b.onclick = () => { document.getElementById('f-frm').src = x.u; document.getElementById('f-ext').href = x.u; };
+                bx.appendChild(b);
             });
-            frame.src = cfg[t].tools[0].url; document.getElementById('ext-link').href = cfg[t].tools[0].url;
+            document.getElementById('f-frm').src = fCfg[r].t[0].u;
+            document.getElementById('f-ext').href = fCfg[r].t[0].u;
         }
 
-        function drawLogo() {
-            const ctx = document.getElementById('c-logo').getContext('2d');
-            ctx.fillStyle = '#ffedd5'; ctx.fillRect(0, 0, 128, 64);
-            ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.strokeRect(2, 2, 124, 60);
-            ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.font = 'bold 13px monospace';
-            ctx.fillText(document.getElementById('l1').value.slice(0, 16), 64, 28);
-            ctx.font = '11px monospace'; ctx.fillText(document.getElementById('l2').value.slice(0, 18), 64, 48);
+        const cm = document.getElementById('c-main'), cx = cm.getContext('2d');
+        function drawTxt() {
+            gImg = null; cx.fillStyle = gInv ? '#1c1917' : '#ffedd5'; cx.fillRect(0,0,128,64);
+            cx.strokeStyle = gInv ? '#fb923c' : '#000'; cx.strokeRect(2,2,124,60);
+            cx.fillStyle = gInv ? '#fb923c' : '#000'; cx.textAlign = 'center'; cx.font = 'bold 13px Arial';
+            cx.fillText(document.getElementById('g-l1').value.slice(0,15), 64, 28);
+            cx.font = '10px monospace'; cx.fillText(document.getElementById('g-l2').value.slice(0,18), 64, 48);
         }
-
-        function makeQR() {
-            const img = new Image(); img.crossOrigin = 'Anonymous';
-            img.onload = () => {
-                const ctx = document.getElementById('c-logo').getContext('2d');
-                ctx.fillStyle = '#ffedd5'; ctx.fillRect(0, 0, 128, 64); ctx.drawImage(img, 36, 4, 56, 56);
-            };
-            img.src = 'https://qrserver.com' + encodeURIComponent(document.getElementById('qr-in').value);
-        }
-
-        function savePNG() { const a = document.createElement('a'); a.download = 'logo-128x64.png'; a.href = document.getElementById('c-logo').toDataURL(); a.click(); }
-        function saveBIN() {
-            const d = document.getElementById('c-logo').getContext('2d').getImageData(0, 0, 128, 64).data, b = new Uint8Array(1024);
-            for (let p = 0; p < 8; p++) for (let x = 0; x < 128; x++) {
-                let v = 0; for (let k = 0; k < 8; k++) if (d[((p * 8 + k) * 128 + x) * 4] < 100) v |= (1 << k);
-                b[p * 128 + x] = v;
+        function stampIcon(ic) { cx.font = '24px Arial'; cx.fillText(ic, 64, 40); }
+        function invImg() { gInv = !gInv; gImg ? reImg() : drawTxt(); }
+        function loadImg(e) { const i = new Image(); i.onload = () => { gImg = i; reImg(); }; i.src = URL.createObjectURL(e.target.files[0]); }
+        function reImg() {
+            if (!gImg) return; const th = +document.getElementById('g-th').value;
+            cx.fillStyle = '#fff'; cx.fillRect(0,0,128,64); cx.drawImage(gImg,0,0,128,64);
+            const d = cx.getImageData(0,0,128,64);
+            for (let i=0; i<d.data.length; i+=4) {
+                const on = ((d.data[i]+d.data[i+1]+d.data[i+2])/3 < th) ^ gInv;
+                d.data[i]=on?(gInv?251:0):(gInv?28:255); d.data[i+1]=on?(gInv?146:0):(gInv?25:237); d.data[i+2]=on?(gInv?60:0):(gInv?23:213);
             }
-            const a = document.createElement('a'); a.download = 'bootscreen.bin'; a.href = URL.createObjectURL(new Blob([b])); a.click();
+            cx.putImageData(d,0,0);
+        }
+        function makeQR() {
+            const i = new Image(); i.crossOrigin = 'Anonymous';
+            i.onload = () => { cx.fillStyle='#ffedd5'; cx.fillRect(0,0,128,64); cx.drawImage(i,36,4,56,56); };
+            i.src = 'https://qrserver.com' + encodeURIComponent(document.getElementById('qr-txt').value);
+        }
+        function dlPNG() { const a = document.createElement('a'); a.download='logo.png'; a.href=cm.toDataURL(); a.click(); }
+        function dlBIN() {
+            const d = cx.getImageData(0,0,128,64).data, b = new Uint8Array(1024);
+            for (let p=0;p<8;p++) for (let x=0;x<128;x++) { let v=0; for (let k=0;k<8;k++) if (gInv?d[((p*8+k)*128+x)*4]>100:d[((p*8+k)*128+x)*4]<100) v|=(1<<k); b[p*128+x]=v; }
+            const a = document.createElement('a'); a.download='boot.bin'; a.href=URL.createObjectURL(new Blob([b])); a.click();
         }
 
-        function checkRev(r) {
-            const res = document.getElementById('q-res'); res.classList.remove('hidden');
-            if (r === 'v1') res.innerHTML = '✅ <b>Это V1!</b> Выбирайте синюю вкладку <b>Ревизия V1</b>.';
-            if (r === 'v2') res.innerHTML = '⚡ <b>Это V2!</b> Выбирайте <b>Ревизия V2</b> и файлы с пометкой V2.';
-            if (r === 'v3') res.innerHTML = '🚀 <b>Это V3!</b> Выбирайте <b>Ревизия V3</b> и <b>UV Studio v3.0.0</b>.';
+        function chkBin(e) { const f=e.target.files[0]; if(f) document.getElementById('bin-o').innerHTML=`📄 ${f.name} (${(f.size/1024).toFixed(1)} КБ) — `+(f.size<=61440?'✅ V1/V2/V3':'⚠️ Только V3!'); }
+        function genBakName() { const b=document.getElementById('bak-o'); b.classList.remove('hid'); b.textContent='Backup_UVK5_'+(new Date().toISOString().slice(0,10))+'.bin'; }
+        function addCh() {
+            const n=document.getElementById('c-n').value||'CH', f=+document.getElementById('c-f').value; if(!f)return; chs.push({n,f:f.toFixed(5)}); renCh();
         }
+        function renCh() { document.getElementById('c-tb').innerHTML='<tr><th>#</th><th>Имя</th><th>Частота</th></tr>'+chs.map((x,i)=>`<tr><td>${i+1}</td><td>${x.n}</td><td>${x.f}</td></tr>`).join(''); }
+        function impCSV(e) {
+            const r = new FileReader(); r.onload = () => {
+                r.result.split('\n').slice(1).forEach(l => { const p = l.split(','); if (p[2]) chs.push({n:p[1]||'CH', f:parseFloat(p[2]).toFixed(5)}); }); renCh();
+            }; r.readAsText(e.target.files[0]);
+        }
+        function dlCSV() {
+            let s="Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip\n";
+            chs.forEach((x,i)=>s+=`${i+1},${x.n},${x.f},,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`);
+            const a=document.createElement('a'); a.download='ch.csv'; a.href=URL.createObjectURL(new Blob([s])); a.click();
+        }
+        function dlAllCSV() {
+            let s="Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip\n", l=1;
+            for(let i=0;i<8;i++) s+=`${l++},PMR ${i+1},${(446.00625+i*0.0125).toFixed(5)},,0.000000,,88.5,88.5,023,NN,NFM,6.25,\n`;
+            for(let i=0;i<69;i++) s+=`${l++},LPD ${i+1},${(433.075+i*0.025).toFixed(5)},,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`;
+            const a=document.createElement('a'); a.download='lpd_pmr.csv'; a.href=URL.createObjectURL(new Blob([s])); a.click();
+        }
+        function genTeamCSV() {
+            let s="Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip\n";
+            for(let i=1;i<=16;i++) s+=`${i},TEAM ${i},${(433.100+i*0.05).toFixed(5)},,0.000000,Tone,103.5,88.5,023,NN,FM,25.0,\n`;
+            const a=document.createElement('a'); a.download='team_16ch.csv'; a.href=URL.createObjectURL(new Blob([s])); a.click();
+        }
+        function searchFreq() {
+            const q = document.getElementById('f-srch').value.toLowerCase();
+            if (!q) return;
+            const ok = q.includes('433') || q.includes('446');
+            document.getElementById('srch-o').innerHTML = `🔍 Поиск <b>"${q}"</b>: ` + (ok ? '✅ Безлицензионный диапазон (LPD/PMR)' : '⚠️ Проверьте разрешение или используйте только на приём!');
+        }
+        function genQuiet() { const b=document.getElementById('quiet-o'); b.classList.remove('hid'); b.innerHTML=`🎲 LPD ${Math.floor(Math.random()*60)+5} | Тон DCS D023N`; }
 
-        openTab('v1');
-    </script>
-</body>
-</html>
+        async function chkUSB() { if(!('serial' in navigator))return alert('Нужен Chrome/Edge/Яндекс'); await navigator.serial.requestPort(); alert('✅ Кабель подключён!'); }
+        function pin(t) { document.getElementById('pin-o').textContent='🔌 '+t; }
+        function calcHW() {
+            const f=+document.getElementById('hw-f').value||433.925, w=+document.getElementById('hw-w').value;
+            document.getElementById('hw-o').innerHTML=`📏 Длина волны: <b>${(299.792/f).toFixed(2)} м</b> | Штырь ¼: <b>${((299.792/f)*23.75).toFixed(1)} см</b> | Потери: <b>${Math.round((1-Math.pow(10,-w/10))*100)}%</b>`;
+        }
+        function calcSWR() {
+            const s = Math.max(1, +document.getElementById('swr-in').value || 1.5);
+            const ref = Math.round(Math.pow((s - 1) / (s + 1), 2) * 100);
