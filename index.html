@@ -3,348 +3,425 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quansheng ULTRA Studio — V1 / V2 / V3</title>
+    <title>QUANSHENG LAB PRO — Полный радиолюбительский комбайн</title>
     <style>
+        :root {
+            --bg-main: #090c10; --bg-head: #121721; --bg-card: #161d2b; --bg-in: #0e131b;
+            --border: #283244; --text: #f1f5f9; --dim: #94a3b8; --accent: #38bdf8;
+        }
+        body.theme-red { --bg-main: #0d0404; --bg-head: #1c0808; --bg-card: #260b0b; --bg-in: #140505; --border: #4a1515; --text: #fecaca; --dim: #f87171; --accent: #ef4444; }
+        body.theme-matrix { --bg-main: #020a02; --bg-head: #051705; --bg-card: #082408; --bg-in: #031003; --border: #14532d; --text: #bbf7d0; --dim: #4ade80; --accent: #22c55e; }
+        body.theme-light { --bg-main: #f1f5f9; --bg-head: #ffffff; --bg-card: #ffffff; --bg-in: #e2e8f0; --border: #cbd5e1; --text: #0f172a; --dim: #475569; --accent: #0284c7; }
+        body.field-mode { font-size: 115%; }
+        body.field-mode button, body.field-mode input, body.field-mode select { padding: 11px 15px !important; font-size: 15px !important; }
+
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-        body { background: #090c10; color: #f1f5f9; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-        header { background: #121721; border-bottom: 1px solid #283244; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-        .brand { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-        .brand span { color: #38bdf8; }
-        .tag { background: #78350f; color: #fbbf24; font-size: 11px; padding: 2px 8px; border-radius: 10px; }
-        .nav-group { display: flex; gap: 5px; flex-wrap: wrap; }
-        .nav-btn { background: #1b2230; color: #94a3b8; border: 1px solid #283244; padding: 6px 11px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; }
-        .nav-btn:hover { color: #fff; }
-        .active-v1 { background: #2563eb; color: #fff; border-color: #3b82f6; }
-        .active-v2 { background: #7c3aed; color: #fff; border-color: #8b5cf6; }
-        .active-v3 { background: #059669; color: #fff; border-color: #10b981; }
-        .active-pro { background: #d97706; color: #fff; border-color: #f59e0b; }
-        .tools-bar { background: #0e131b; border-bottom: 1px solid #283244; padding: 7px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-        .tool-list { display: flex; gap: 6px; flex-wrap: wrap; }
-        .tool-btn { background: #1b2230; color: #cbd5e1; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
-        .tool-btn.active-tool { background: #f8fafc; color: #0f172a; border-color: #fff; }
-        .link-btn { background: #172554; color: #38bdf8; border: 1px solid #1e3a8a; padding: 4px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600; }
-        .hint-strip { background: #141a24; border-bottom: 1px solid #283244; padding: 6px 18px; font-size: 12px; color: #cbd5e1; }
-        .hint-strip b { color: #fbbf24; }
+        body { background: var(--bg-main); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; transition: 0.2s; }
+        header { background: var(--bg-head); border-bottom: 1px solid var(--border); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .brand { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; color: var(--accent); }
+        .badge { background: #d97706; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 8px; }
+        .top-ctrls { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+        .mini-sel { background: var(--bg-in); color: var(--text); border: 1px solid var(--border); padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+        .nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; padding: 6px 14px; background: var(--bg-in); border-bottom: 1px solid var(--border); }
+        .tab-btn { background: var(--bg-card); color: var(--dim); border: 1px solid var(--border); padding: 6px 11px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
+        .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+        .tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
         main { flex: 1; position: relative; width: 100%; height: 100%; overflow: hidden; }
-        iframe { width: 100%; height: 100%; border: none; background: #fff; }
+        .lab-view { width: 100%; height: 100%; overflow-y: auto; padding: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; align-content: start; }
+        .lab-full { width: 100%; height: 100%; display: flex; flex-direction: column; }
         .hidden { display: none !important; }
-        .pro-panel { width: 100%; height: 100%; overflow-y: auto; padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; align-content: start; }
-        .card { background: #161d2b; border: 1px solid #283244; border-radius: 10px; padding: 16px; }
-        .card h3 { color: #38bdf8; font-size: 15px; margin-bottom: 10px; }
-        .card p { font-size: 12.5px; color: #94a3b8; margin-bottom: 10px; line-height: 1.4; }
-        input[type="text"], input[type="number"], select { width: 100%; background: #0e131b; border: 1px solid #283244; color: #fff; padding: 7px 10px; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
-        canvas { background: #ffedd5; width: 320px; height: 160px; image-rendering: pixelated; border: 4px solid #ea580c; border-radius: 8px; display: block; margin: 10px auto; }
-        .btn-act { background: #2563eb; color: #fff; border: none; padding: 8px 13px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 6px; margin-top: 4px; }
-        .btn-green { background: #059669; }
-        table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        td, th { padding: 6px; border-bottom: 1px solid #283244; text-align: left; }
-        .quiz-btn { display: block; width: 100%; text-align: left; background: #1e2638; border: 1px solid #334155; color: #fff; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; cursor: pointer; font-size: 12.5px; }
-        .quiz-res { background: #064e3b; border: 1px solid #10b981; color: #a7f3d0; padding: 10px; border-radius: 6px; font-size: 12.5px; margin-top: 8px; }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+        .card h3 { color: var(--accent); font-size: 14px; margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+        .card p { font-size: 12px; color: var(--dim); margin-bottom: 8px; line-height: 1.4; }
+        input[type="text"], input[type="number"], select, textarea { width: 100%; background: var(--bg-in); border: 1px solid var(--border); color: var(--text); padding: 6px 9px; border-radius: 6px; margin-bottom: 7px; font-size: 12.5px; }
+        .btn { background: var(--accent); color: #000; border: none; padding: 6px 11px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; margin: 2px 4px 4px 0; }
+        .btn-sec { background: var(--bg-in); color: var(--text); border: 1px solid var(--border); }
+        .btn-red { background: #dc2626; color: #fff; }
+        .btn-green { background: #16a34a; color: #fff; }
+        .res-box { background: var(--bg-in); border: 1px solid var(--accent); padding: 8px; border-radius: 6px; font-size: 12px; margin-top: 6px; line-height: 1.45; }
+        table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+        th, td { padding: 5px; border-bottom: 1px solid var(--border); text-align: left; }
+        iframe { flex: 1; width: 100%; border: none; background: #fff; }
+        canvas { border: 2px solid var(--border); border-radius: 6px; display: block; margin: 6px auto; image-rendering: pixelated; }
     </style>
 </head>
 <body>
     <header>
-        <div class="brand">📻 <span>Quansheng ULTRA Studio</span> <span class="tag">PRO</span></div>
-        <div class="nav-group">
-            <button id="nav-v1" class="nav-btn active-v1" onclick="openTab('v1')">Ревизия V1</button>
-            <button id="nav-v2" class="nav-btn" onclick="openTab('v2')">Ревизия V2</button>
-            <button id="nav-v3" class="nav-btn" onclick="openTab('v3')">Ревизия V3</button>
-            <button id="nav-emu" class="nav-btn" onclick="openTab('emu')">🕹️ Эмулятор</button>
-            <button id="nav-logo" class="nav-btn" onclick="openTab('logo')">🎨 Логотип HD</button>
-            <button id="nav-calc" class="nav-btn" onclick="openTab('calc')">📡 Каналы и Антенны</button>
-            <button id="nav-guide" class="nav-btn" onclick="openTab('guide')">📖 Шпаргалка</button>
+        <div class="brand">📻 QUANSHENG LAB PRO <span class="badge">ALL-IN-ONE</span></div>
+        <div class="top-ctrls">
+            <span id="ach-badge" class="mini-sel" onclick="openLab('master')" title="Нажмите для просмотра наград">🏆 Награды: <b id="ach-count">0</b>/10</span>
+            <button class="mini-sel" onclick="document.body.classList.toggle('field-mode')">📱 Полевой режим</button>
+            <select class="mini-sel" onchange="document.body.className=this.value">
+                <option value="">🌌 Тема: Космос</option>
+                <option value="theme-red">🔴 Ночная радиорубка</option>
+                <option value="theme-matrix">🟢 Матрица</option>
+                <option value="theme-light">☀️ Дневной свет</option>
+            </select>
         </div>
     </header>
-
-    <div class="tools-bar" id="sub-toolbar">
-        <div class="tool-list" id="tool-list"></div>
-        <div style="display:flex; gap:8px;">
-            <a id="fw-link" class="link-btn" href="#" target="_blank">📥 Скачать прошивки</a>
-            <a id="ext-link" class="link-btn" href="#" target="_blank">Открыть отдельно ↗</a>
-        </div>
+    <div class="nav-tabs">
+        <button id="t-flash" class="tab-btn active" onclick="openLab('flash')">1. Прошивка и Эмулятор</button>
+        <button id="t-gfx" class="tab-btn" onclick="openLab('gfx')">2. Графика и Экран</button>
+        <button id="t-audio" class="tab-btn" onclick="openLab('audio')">3. Звук, SDR и Морзе</button>
+        <button id="t-freq" class="tab-btn" onclick="openLab('freq')">4. Каналы и Частоты</button>
+        <button id="t-hw" class="tab-btn" onclick="openLab('hw')">5. Антенны и Железо</button>
+        <button id="t-master" class="tab-btn" onclick="openLab('master')">6. Мастерская и Спасатель</button>
     </div>
-
-    <div class="hint-strip" id="hint-text"></div>
-
     <main>
-        <iframe id="frame" allow="serial; usb"></iframe>
+        <!-- ЛАБОРАТОРИЯ 1: ПРОШИВКА И ЭМУЛЯТОР -->
+        <div id="lab-flash" class="lab-full">
+            <div style="padding:7px 14px; background:var(--bg-head); border-bottom:1px solid var(--border); display:flex; gap:6px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                    <button class="btn" onclick="setFlashRev('v1')">🔵 Ревизия V1</button>
+                    <button class="btn" style="background:#8b5cf6;color:#fff;" onclick="setFlashRev('v2')">🟣 Ревизия V2</button>
+                    <button class="btn btn-green" onclick="setFlashRev('v3')">🟢 Ревизия V3</button>
+                    <button class="btn" style="background:#f59e0b;color:#000;" onclick="setFlashRev('emu')">🕹️ Эмулятор</button>
+                </div>
+                <div id="flash-subtools" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
+                <a id="flash-ext" class="btn btn-sec" href="#" target="_blank" style="text-decoration:none;">↗ Отдельно</a>
+            </div>
+            <div id="flash-hint" style="padding:5px 14px; font-size:12px; background:var(--bg-in); border-bottom:1px solid var(--border);"></div>
+            <iframe id="flash-frame" allow="serial; usb"></iframe>
+        </div>
 
-        <div id="panel-logo" class="pro-panel hidden">
+        <!-- ЛАБОРАТОРИЯ 2: ГРАФИКА, QR-КОД, ПОПИКСЕЛЬНЫЙ РЕДАКТОР И НАКЛЕЙКИ -->
+        <div id="lab-gfx" class="lab-view hidden">
             <div class="card">
-                <h3>🎨 Конструктор логотипа (128×64 пикс.)</h3>
-                <p>Создайте чёткий экран загрузки (позывной, телефон или свою картинку):</p>
-                <input type="text" id="l1" value="QUANSHENG" oninput="drawLogo()">
-                <input type="text" id="l2" value="+7 (999) 000-00-00" oninput="drawLogo()">
-                <select id="l-theme" onchange="drawLogo()">
-                    <option value="light">Светлый экран (чёрный текст на оранжевом)</option>
-                    <option value="dark">Тёмный экран (оранжевый текст на чёрном)</option>
-                </select>
-                <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">Или загрузите свою картинку:</label>
-                <input type="file" id="l-img" accept="image/*" onchange="loadImg(event)">
-                <label style="font-size:12px; color:#94a3b8;">Чёткость картинки: <input type="range" id="l-thresh" min="40" max="220" value="128" oninput="reprocessImg()"></label>
-                <div style="margin-top:8px;">
-                    <button class="btn-act" onclick="savePNG()">💾 Скачать PNG</button>
-                    <button class="btn-act btn-green" onclick="saveBIN()">📦 Скачать .BIN</button>
+                <h3>🎨 Попиксельный редактор и Фото (128×64)</h3>
+                <p>Рисуйте мышкой прямо по экрану или загрузите логотип/текст:</p>
+                <input type="text" id="g-l1" value="QUANSHENG LAB" oninput="drawGfxText()">
+                <input type="text" id="g-l2" value="+7 (900) 000-00-00" oninput="drawGfxText()">
+                <input type="file" accept="image/*" onchange="loadGfxImg(event)">
+                <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:11px;">Контраст:</span>
+                    <input type="range" id="g-th" min="30" max="220" value="128" oninput="reGfxImg()">
+                    <button class="btn btn-sec" onclick="gfxInvert()">🌓 Инверсия</button>
+                    <button class="btn btn-sec" onclick="gfxClear()">🧹 Очистить</button>
+                </div>
+                <canvas id="c-main" width="128" height="64" style="width:256px;height:128px;background:#ffedd5;cursor:crosshair;"></canvas>
+                <div style="text-align:center; margin-top:6px;">
+                    <button class="btn" onclick="dlGfxPNG()">💾 PNG</button>
+                    <button class="btn btn-green" onclick="dlGfxBIN()">📦 Готовый .BIN</button>
                 </div>
             </div>
-            <div class="card" style="text-align:center;">
-                <h3>📟 Как будет выглядеть на дисплее</h3>
-                <canvas id="c-logo" width="128" height="64"></canvas>
-            </div>
-        </div>
-        <div id="panel-calc" class="pro-panel hidden">
-            <div class="card">
-                <h3>📋 Готовая сетка каналов (LPD + PMR + Авиа)</h3>
-                <p>Скачайте готовый файл <b>.CSV</b> для программы CHIRP или веб-загрузчика (8 каналов PMR, 69 каналов LPD, Авиа и МКС):</p>
-                <button class="btn-act btn-green" onclick="downloadChannelsCSV()">📥 Скачать файл каналов (.CSV)</button>
-            </div>
-            <div class="card">
-                <h3>📡 Калькулятор длины антенны (¼ и ½ волны)</h3>
-                <p>Введите частоту в МГц (например, <b>145.500</b> или <b>433.925</b>):</p>
-                <input type="number" id="freq-in" value="433.925" step="0.025" oninput="calcAntenna()">
-                <div id="ant-res" class="quiz-res"></div>
-            </div>
-        </div>
 
-        <div id="panel-guide" class="pro-panel hidden">
             <div class="card">
-                <h3>🔍 Определитель ревизии рации</h3>
-                <button class="quiz-btn" onclick="checkRev('v1')">1. Нет пометки V2/V3 под батареей, вход через <b>PTT</b></button>
-                <button class="quiz-btn" onclick="checkRev('v2')">2. Написано <b>V2</b> под батареей (или пропал звук от прошивки V1)</button>
-                <button class="quiz-btn" onclick="checkRev('v3')">3. Новая рация V3 / UV-K1, вход через <b>PTT + Боковая 2</b></button>
-                <div id="q-res" class="quiz-res hidden"></div>
+                <h3>📱 Генератор QR-кода на экран рации</h3>
+                <p>Впишите телефон или ник Telegram — рация покажет рабочий QR при включении:</p>
+                <input type="text" id="qr-txt" value="tel:+79001234567" placeholder="tel:+7999... или https://t.me...">
+                <button class="btn" onclick="makeQR()">🔲 Сгенерировать QR на экран</button>
+                <div class="res-box">💡 После генерации QR перенесётся в левый экран 128×64, где вы можете скачать его в <b>.BIN</b>!</div>
             </div>
+
             <div class="card">
-                <h3>⌨️ Горячие клавиши F4HWN / Egzumer</h3>
+                <h3>🏷️ Генератор наклейки на аккумулятор и симулятор</h3>
+                <p>Создайте этикетку с позывным и частотой для печати на заднюю крышку рации:</p>
+                <input type="text" id="st-call" value="ПОЗЫВНОЙ: ТУЛА-1">
+                <input type="text" id="st-freq" value="ВЫЗОВ: 433.500 МГц (LPD 18)">
+                <button class="btn" onclick="drawSticker()">🖨️ Сформировать наклейку</button>
+                <button class="btn btn-sec" onclick="toggleBacklightSim()">💡 Тест подсветки (День/Ночь)</button>
+                <canvas id="c-sticker" width="240" height="90" style="background:#fff;"></canvas>
+            </div>
+        </div>
+        <!-- ЛАБОРАТОРИЯ 4: КАНАЛЫ, АНАЛИЗАТОР .BIN И РЕПИТЕРЫ -->
+        <div id="lab-freq" class="lab-view hidden">
+            <div class="card">
+                <h3>🛡️ Анализатор прошивки (.BIN) перед заливкой</h3>
+                <p>Выберите скачанный файл прошивки — проверка размера (60 КБ) и ревизии:</p>
+                <input type="file" accept=".bin" onchange="analyzeBin(event)">
+                <div id="bin-res" class="res-box">Выберите файл .bin для проверки</div>
+            </div>
+
+            <div class="card">
+                <h3>🎛️ Конструктор каналов + Шаблон LPD/PMR</h3>
+                <div style="display:flex; gap:5px; margin-bottom:6px;">
+                    <input type="text" id="ch-name" placeholder="Имя (ОХРАНА)" style="margin:0;">
+                    <input type="number" id="ch-freq" placeholder="433.500" step="0.005" style="margin:0;">
+                    <button class="btn" onclick="addChannel()">+</button>
+                </div>
+                <table id="ch-table">
+                    <tr><th>#</th><th>Имя</th><th>Частота</th><th>Тон</th></tr>
+                </table>
+                <div style="margin-top:8px;">
+                    <button class="btn btn-green" onclick="exportCustomCSV()">📥 Скачать мой .CSV</button>
+                    <button class="btn btn-sec" onclick="downloadFullLPD()">📦 Весь LPD+PMR+Авиа (79 кан.)</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔁 Калькулятор репитеров + Закрытая группа</h3>
+                <input type="number" id="rep-rx" value="145.625" step="0.025" oninput="calcRepeater()">
+                <select id="rep-shift" onchange="calcRepeater()">
+                    <option value="-0.6">Сдвиг -0.600 МГц (VHF 2м)</option>
+                    <option value="-7.6">Сдвиг -7.600 МГц (UHF 70см)</option>
+                    <option value="0.6">Сдвиг +0.600 МГц</option>
+                </select>
+                <div id="rep-res" class="res-box"></div>
+                <button class="btn btn-sec" style="margin-top:8px;" onclick="genPrivateGroup()">🔐 Сгенерировать «закрытый» канал</button>
+                <div id="priv-res" class="res-box hidden"></div>
+            </div>
+
+            <div class="card">
+                <h3>📖 Справочник частот и Q-кодов</h3>
                 <table>
-                    <tr><td><b>F + 5</b></td><td>Анализатор спектра («Водопад»)</td></tr>
-                    <tr><td><b>F + 0</b></td><td>Переключение FM / AM / USB</td></tr>
-                    <tr><td><b>F + 2</b></td><td>Мощность (Low / Mid / High)</td></tr>
-                    <tr><td><b>F + 8</b></td><td>Подсветка и инверсия экрана</td></tr>
-                    <tr><td><b>F + *</b></td><td>Сканер частот и субтонов</td></tr>
-                    <tr><td><b>PTT + F + Вкл</b></td><td>Скрытое сервисное меню калибровок</td></tr>
+                    <tr><td><b>433.075–434.775</b></td><td>LPD433 (69 кан., FM)</td></tr>
+                    <tr><td><b>446.006–446.093</b></td><td>PMR446 (8 кан., NFM)</td></tr>
+                    <tr><td><b>118.000–136.975</b></td><td>Авиадиапазон (Только приём AM)</td></tr>
+                    <tr><td><b>145.800 МГц</b></td><td>МКС (ISS) Голосовой канал</td></tr>
+                    <tr><td><b>QTH / QSL / 73</b></td><td>Местоположение / Принял / Наилучшие пожелания</td></tr>
                 </table>
             </div>
         </div>
-    </main>
+        <!-- ЛАБОРАТОРИЯ 5: АНТЕННЫ, QTH-ЛОКАТОР И ЖЕЛЕЗО -->
+        <div id="lab-hw" class="lab-view hidden">
+            <div class="card">
+                <h3>📡 Калькулятор антенны, кабеля и стен</h3>
+                <input type="number" id="hw-f" value="433.925" step="0.025" oninput="calcAllHW()">
+                <select id="hw-wall" onchange="calcAllHW()">
+                    <option value="0">Открытое пространство (0 дБ)</option>
+                    <option value="6">Кирпичная стена (-6 дБ / ~75% потерь)</option>
+                    <option value="12">Железобетон / Подвал (-12 дБ / ~94% потерь)</option>
+                    <option value="8">Густой влажный лес (-8 дБ / ~84% потерь)</option>
+                </select>
+                <div id="hw-res" class="res-box"></div>
+            </div>
 
+            <div class="card">
+                <h3>🧭 Карта азимутов (QTH-локатор)</h3>
+                <p>Расчёт расстояния и азимута между квадратами (например, <b>KO84</b> Тула -> <b>KO85</b> Москва):</p>
+                <div style="display:flex; gap:6px;">
+                    <input type="text" id="qth1" value="KO84" maxlength="6">
+                    <input type="text" id="qth2" value="KO85" maxlength="6">
+                </div>
+                <button class="btn" onclick="calcQTH()">🧭 Рассчитать азимут и км</button>
+                <div id="qth-res" class="res-box"></div>
+            </div>
+
+            <div class="card">
+                <h3>🔌 Интерактивная распиновка Kenwood 2-Pin</h3>
+                <p>Нажмите на контакт штекера для проверки распайки кабеля:</p>
+                <button class="btn btn-sec" onclick="showPin('2.5 Кончик: TXD (Данные в рацию) / Микрофон+')">2.5 мм Кончик</button>
+                <button class="btn btn-sec" onclick="showPin('2.5 Кольцо: RXD (Данные из рации) / PTT')">2.5 мм Кольцо</button>
+                <button class="btn btn-sec" onclick="showPin('3.5 Кончик: Динамик (SPK+)')">3.5 мм Кончик</button>
+                <button class="btn btn-sec" onclick="showPin('3.5 Основание: Общий провод (GND / Земля)')">3.5 мм Земля</button>
+                <div id="pin-res" class="res-box">Выберите контакт выше</div>
+                <button class="btn btn-green" style="margin-top:8px;" onclick="testSerialCable()">🔌 Проверить USB-кабель (COM-порт)</button>
+            </div>
+
+            <div class="card">
+                <h3>🔋 Калькулятор батареи и дальности</h3>
+                <select id="bat-cap" onchange="calcBat()">
+                    <option value="1600">Штатный АКБ 1600 мАч</option>
+                    <option value="2200">Усиленный АКБ 2200 мАч</option>
+                </select>
+                <select id="bat-pwr" onchange="calcBat()">
+                    <option value="low">Мощность Low (1 Вт)</option>
+                    <option value="mid">Мощность Mid (3 Вт)</option>
+                    <option value="high">Мощность High (5 Вт)</option>
+                </select>
+                <div id="bat-res" class="res-box"></div>
+            </div>
+        </div>
+        <!-- ЛАБОРАТОРИЯ 6: МАСТЕРСКАЯ, СПАСАТЕЛЬ И ЖУРНАЛ -->
+        <div id="lab-master" class="lab-view hidden">
+            <div class="card">
+                <h3>🚑 Спасатель из «кирпича» + Определитель V1/V2/V3</h3>
+                <button class="btn btn-sec" style="width:100%;text-align:left;" onclick="rescueStep(1)">1. Рация не включается / горит белый фонарик</button>
+                <button class="btn btn-sec" style="width:100%;text-align:left;" onclick="rescueStep(2)">2. Рация включается, но нет звука и приёма (ошибка V1/V2)</button>
+                <button class="btn btn-sec" style="width:100%;text-align:left;" onclick="rescueStep(3)">3. Как отличить V1, V2 и новую V3</button>
+                <div id="rescue-res" class="res-box">Выберите проблему выше для пошагового решения</div>
+            </div>
+
+            <div class="card">
+                <h3>📝 Журнал мастера (База прошитых раций)</h3>
+                <input type="text" id="log-client" placeholder="Клиент / Позывной">
+                <input type="text" id="log-model" placeholder="Модель и ревизия (UV-K5 V3 / F4HWN)">
+                <button class="btn" onclick="addLog()">➕ Записать в базу</button>
+                <button class="btn btn-sec" onclick="printClientCard()">🖨️ Памятка клиента</button>
+                <table id="log-table" style="margin-top:6px;">
+                    <tr><th>Дата</th><th>Клиент</th><th>Прошивка</th></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>💰 Калькулятор заказа + 🏆 Достижения</h3>
+                <input type="number" id="ord-cnt" value="5" min="1" oninput="calcOrder()">
+                <input type="number" id="ord-price" value="500" step="100" oninput="calcOrder()">
+                <div id="ord-res" class="res-box"></div>
+                <div id="ach-list" class="res-box" style="margin-top:8px;">🏆 Откройте инструменты, чтобы получить ачивки!</div>
+            </div>
+        </div>
+    </main>
     <script translate="no">
         const ownHost = window.location.origin;
-        let uploadedImg = null;
+        let gfxImg = null, gfxInv = false, customChannels = [], achievements = new Set(JSON.parse(localStorage.getItem('qs_ach') || '[]'));
 
-        const cfg = {
-            v1: {
-                hint: '⚠️ <b>Ревизия V1:</b> Зажмите <b>PTT</b> и включите рацию.',
-                fw: 'https://' + 'github' + '.com/armel/uv-k5-firmware-custom/releases',
-                tools: [
-                    { name: '1. UVMOD-Enhanced', url: ownHost + '/UVMOD-Enhanced/' },
-                    { name: '2. Классический UVMOD', url: 'https://' + 'whosmatt' + '.github' + '.io/uvmod/' },
-                    { name: '3. Egzumer UVTools', url: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' },
-                    { name: '4. F4HWN UVTools2', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
-                ]
-            },
-            v2: {
-                hint: '⚡ <b>Ревизия V2:</b> Зажмите <b>PTT</b> и включите. Только прошивки <b>V2</b>!',
-                fw: 'https://' + 'github' + '.com/armel/uv-k5-firmware-custom/releases',
-                tools: [
-                    { name: '1. UVMOD-Enhanced (V2)', url: ownHost + '/UVMOD-Enhanced/' },
-                    { name: '2. F4HWN UVTools2 (V2)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' },
-                    { name: '3. Egzumer UVTools (V2)', url: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' }
-                ]
-            },
-            v3: {
-                hint: '🚀 <b>Ревизия V3:</b> Зажмите <b>PTT + Боковую 2</b> и включите. Только прошивки <b>V3</b>!',
-                fw: 'https://' + 'github' + '.com/armel/uv-k1-k5v3-firmware-custom/releases',
-                tools: [
-                    { name: '1. F4HWN UV Studio v3.0.0', url: 'https://' + 'armel' + '.github' + '.io/uvstudio/' },
-                    { name: '2. F4HWN UVTools2 (V3)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
-                ]
-            },
-            emu: {
-                hint: '🕹️ <b>Браузерный эмулятор UV-K1 / UV-K5 V3:</b> Тестируйте прошивку F4HWN прямо в браузере!',
-                fw: 'https://' + 'github' + '.com/armel/uv-k1-k5v3-firmware-custom/releases',
-                tools: [
-                    { name: '1. UV-K1 / V3 App Bench (Эмулятор F4HWN)', url: 'https://' + 'dobrishinov' + '.github' + '.io/uvk1-app-bench/' }
-                ]
+        function unlockAch(name) {
+            if (!achievements.has(name)) {
+                achievements.add(name);
+                localStorage.setItem('qs_ach', JSON.stringify([...achievements]));
             }
+            document.getElementById('ach-count').textContent = Math.min(achievements.size, 10);
+            document.getElementById('ach-list').innerHTML = '🏆 <b>Полученные награды:</b><br>' + ([...achievements].join(', ') || 'Пока нет');
+        }
+
+        function openLab(id) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('t-' + id).classList.add('active');
+            ['flash', 'gfx', 'audio', 'freq', 'hw', 'master'].forEach(x => document.getElementById('lab-' + x).classList.add('hidden'));
+            document.getElementById('lab-' + id).classList.remove('hidden');
+            unlockAch('Лаборатория ' + id.toUpperCase());
+            if (id === 'gfx') { drawGfxText(); drawSticker(); }
+            if (id === 'freq') calcRepeater();
+            if (id === 'hw') { calcAllHW(); calcQTH(); calcBat(); }
+            if (id === 'master') { renderLogs(); calcOrder(); }
+        }
+
+        const flashCfg = {
+            v1: { hint: '⚠️ <b>Ревизия V1:</b> Зажмите <b>PTT</b> и включите рацию.', tools: [
+                { n: '1. UVMOD-Enhanced', u: ownHost + '/UVMOD-Enhanced/' },
+                { n: '2. Классический UVMOD', u: 'https://' + 'whosmatt' + '.github' + '.io/uvmod/' },
+                { n: '3. Egzumer UVTools', u: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' },
+                { n: '4. F4HWN UVTools2', u: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
+            ]},
+            v2: { hint: '⚡ <b>Ревизия V2:</b> Зажмите <b>PTT</b> и включите. Только прошивки <b>V2</b>!', tools: [
+                { n: '1. UVMOD-Enhanced (V2)', u: ownHost + '/UVMOD-Enhanced/' },
+                { n: '2. F4HWN UVTools2 (V2)', u: 'https://' + 'armel' + '.github' + '.io/uvtools2/' },
+                { n: '3. Egzumer UVTools (V2)', u: 'https://' + 'egzumer' + '.github' + '.io/uvtools/' }
+            ]},
+            v3: { hint: '🚀 <b>Ревизия V3:</b> Зажмите <b>PTT + Боковую 2</b> и включите. Только прошивки <b>V3</b>!', tools: [
+                { n: '1. F4HWN UV Studio v3.0.0', u: 'https://' + 'armel' + '.github' + '.io/uvstudio/' },
+                { n: '2. F4HWN UVTools2 (V3)', u: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
+            ]},
+            emu: { hint: '🕹️ <b>Эмулятор UV-K1 / V3:</b> Тестируйте прошивку F4HWN прямо в браузере!', tools: [
+                { n: '1. UV-K1 / V3 App Bench', u: 'https://' + 'dobrishinov' + '.github' + '.io/uvk1-app-bench/' }
+            ]}
         };
-        function openTab(t) {
-            document.querySelectorAll('.nav-btn').forEach(b => b.className = 'nav-btn');
-            const btn = document.getElementById('nav-' + t);
-            btn.classList.add((t === 'v1' || t === 'v2' || t === 'v3') ? 'active-' + t : 'active-pro');
 
-            const frame = document.getElementById('frame');
-            const pLogo = document.getElementById('panel-logo');
-            const pCalc = document.getElementById('panel-calc');
-            const pGuide = document.getElementById('panel-guide');
-            const bar = document.getElementById('sub-toolbar');
-            const hint = document.getElementById('hint-text');
-
-            frame.classList.add('hidden');
-            pLogo.classList.add('hidden');
-            pCalc.classList.add('hidden');
-            pGuide.classList.add('hidden');
-
-            if (t === 'logo') {
-                bar.classList.add('hidden');
-                pLogo.classList.remove('hidden');
-                hint.innerHTML = '🎨 <b>Конструктор логотипа HD:</b> Чёткий 1-битный рендер 128×64 с выгрузкой в .BIN и .PNG.';
-                drawLogo();
-                return;
-            }
-            if (t === 'calc') {
-                bar.classList.add('hidden');
-                pCalc.classList.remove('hidden');
-                hint.innerHTML = '📡 <b>Инженерный блок:</b> Генерация списка каналов LPD/PMR и расчёт антенн.';
-                calcAntenna();
-                return;
-            }
-            if (t === 'guide') {
-                bar.classList.add('hidden');
-                pGuide.classList.remove('hidden');
-                hint.innerHTML = '📖 <b>Шпаргалка мастера:</b> Определение ревизии и комбинации кнопок.';
-                return;
-            }
-
-            bar.classList.remove('hidden');
-            frame.classList.remove('hidden');
-            hint.innerHTML = cfg[t].hint;
-            document.getElementById('fw-link').href = cfg[t].fw;
-
-            const list = document.getElementById('tool-list');
-            list.innerHTML = '';
-            cfg[t].tools.forEach((item, i) => {
+        function setFlashRev(r) {
+            document.getElementById('flash-hint').innerHTML = flashCfg[r].hint;
+            const box = document.getElementById('flash-subtools');
+            box.innerHTML = '';
+            flashCfg[r].tools.forEach((t, i) => {
                 const b = document.createElement('button');
-                b.className = 'tool-btn' + (i === 0 ? ' active-tool' : '');
-                b.textContent = item.name;
+                b.className = 'btn ' + (i === 0 ? '' : 'btn-sec');
+                b.textContent = t.n;
                 b.onclick = () => {
-                    document.querySelectorAll('.tool-btn').forEach(x => x.classList.remove('active-tool'));
-                    b.classList.add('active-tool');
-                    frame.src = item.url;
-                    document.getElementById('ext-link').href = item.url;
+                    document.getElementById('flash-frame').src = t.u;
+                    document.getElementById('flash-ext').href = t.u;
                 };
-                list.appendChild(b);
+                box.appendChild(b);
             });
-            frame.src = cfg[t].tools[0].url;
-            document.getElementById('ext-link').href = cfg[t].tools[0].url;
+            document.getElementById('flash-frame').src = flashCfg[r].tools[0].u;
+            document.getElementById('flash-ext').href = flashCfg[r].tools[0].u;
+            unlockAch('Выбор ' + r.toUpperCase());
         }
 
-        function drawLogo() {
-            uploadedImg = null;
-            const c = document.getElementById('c-logo');
-            const ctx = c.getContext('2d');
-            const dark = document.getElementById('l-theme').value === 'dark';
-            const bg = dark ? '#1c1917' : '#ffedd5';
-            const fg = dark ? '#fb923c' : '#000000';
-            ctx.imageSmoothingEnabled = false;
-            ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, 128, 64);
-            ctx.strokeStyle = fg;
-            ctx.lineWidth = 2;
-            ctx.strokeRect(2, 2, 124, 60);
-            ctx.strokeRect(5, 5, 118, 54);
-            ctx.fillStyle = fg;
-            ctx.textAlign = 'center';
-            ctx.font = 'bold 14px Arial, sans-serif';
-            ctx.fillText(document.getElementById('l1').value.slice(0, 14), 64, 29);
-            ctx.font = 'bold 10px monospace';
-            ctx.fillText(document.getElementById('l2').value.slice(0, 18), 64, 48);
-        }
+        // Графика 128x64 + Рисование мышкой
+        const cMain = document.getElementById('c-main');
+        const ctxM = cMain.getContext('2d');
+        let painting = false;
+        cMain.onmousedown = () => painting = true;
+        cMain.onmouseup = () => painting = false;
+        cMain.onmousemove = (e) => {
+            if (!painting) return;
+            const rect = cMain.getBoundingClientRect();
+            const x = Math.floor((e.clientX - rect.left) / (rect.width / 128));
+            const y = Math.floor((e.clientY - rect.top) / (rect.height / 64));
+            ctxM.fillStyle = gfxInv ? '#fb923c' : '#000';
+            ctxM.fillRect(x, y, 2, 2);
+        };
 
-        function loadImg(e) {
-            const f = e.target.files[0];
-            if (!f) return;
+        function drawGfxText() {
+            gfxImg = null;
+            ctxM.fillStyle = gfxInv ? '#1c1917' : '#ffedd5';
+            ctxM.fillRect(0, 0, 128, 64);
+            ctxM.strokeStyle = gfxInv ? '#fb923c' : '#000';
+            ctxM.strokeRect(2, 2, 124, 60);
+            ctxM.fillStyle = gfxInv ? '#fb923c' : '#000';
+            ctxM.textAlign = 'center';
+            ctxM.font = 'bold 13px Arial';
+            ctxM.fillText(document.getElementById('g-l1').value.slice(0, 15), 64, 28);
+            ctxM.font = '10px monospace';
+            ctxM.fillText(document.getElementById('g-l2').value.slice(0, 18), 64, 48);
+        }
+        function gfxInvert() { gfxInv = !gfxInv; gfxImg ? reGfxImg() : drawGfxText(); }
+        function gfxClear() { ctxM.fillStyle = gfxInv ? '#1c1917' : '#ffedd5'; ctxM.fillRect(0, 0, 128, 64); }
+        function loadGfxImg(e) {
             const img = new Image();
-            img.onload = () => { uploadedImg = img; reprocessImg(); };
-            img.src = URL.createObjectURL(f);
+            img.onload = () => { gfxImg = img; reGfxImg(); };
+            img.src = URL.createObjectURL(e.target.files[0]);
         }
-
-        function reprocessImg() {
-            if (!uploadedImg) return;
-            const c = document.getElementById('c-logo');
-            const ctx = c.getContext('2d');
-            const thresh = parseInt(document.getElementById('l-thresh').value);
-            const dark = document.getElementById('l-theme').value === 'dark';
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, 128, 64);
-            ctx.drawImage(uploadedImg, 0, 0, 128, 64);
-            const imgData = ctx.getImageData(0, 0, 128, 64);
-            const d = imgData.data;
-            for (let i = 0; i < d.length; i += 4) {
-                const lum = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
-                const on = dark ? (lum > thresh) : (lum < thresh);
-                d[i] = on ? (dark ? 251 : 0) : (dark ? 28 : 255);
-                d[i+1] = on ? (dark ? 146 : 0) : (dark ? 25 : 237);
-                d[i+2] = on ? (dark ? 60 : 0) : (dark ? 23 : 213);
+        function reGfxImg() {
+            if (!gfxImg) return;
+            const th = parseInt(document.getElementById('g-th').value);
+            ctxM.fillStyle = '#fff'; ctxM.fillRect(0, 0, 128, 64);
+            ctxM.drawImage(gfxImg, 0, 0, 128, 64);
+            const d = ctxM.getImageData(0, 0, 128, 64);
+            for (let i = 0; i < d.data.length; i += 4) {
+                const on = ((d.data[i] + d.data[i+1] + d.data[i+2]) / 3 < th) ^ gfxInv;
+                d.data[i] = on ? (gfxInv ? 251 : 0) : (gfxInv ? 28 : 255);
+                d.data[i+1] = on ? (gfxInv ? 146 : 0) : (gfxInv ? 25 : 237);
+                d.data[i+2] = on ? (gfxInv ? 60 : 0) : (gfxInv ? 23 : 213);
             }
-            ctx.putImageData(imgData, 0, 0);
+            ctxM.putImageData(d, 0, 0);
         }
-
-        function savePNG() {
-            const a = document.createElement('a');
-            a.download = 'quansheng-logo-128x64.png';
-            a.href = document.getElementById('c-logo').toDataURL('image/png');
-            a.click();
+        function makeQR() {
+            const img = new Image();
+            img.crossOrigin = 'Anonymous';
+            img.onload = () => {
+                ctxM.fillStyle = '#ffedd5'; ctxM.fillRect(0, 0, 128, 64);
+                ctxM.drawImage(img, 36, 4, 56, 56);
+                unlockAch('QR-Мастер');
+            };
+            img.src = 'https://qrserver.com' + encodeURIComponent(document.getElementById('qr-txt').value);
         }
-
-        function saveBIN() {
-            const ctx = document.getElementById('c-logo').getContext('2d');
-            const d = ctx.getImageData(0, 0, 128, 64).data;
-            const dark = document.getElementById('l-theme').value === 'dark';
-            const buf = new Uint8Array(1024);
-            for (let page = 0; page < 8; page++) {
-                for (let x = 0; x < 128; x++) {
-                    let byte = 0;
-                    for (let bit = 0; bit < 8; bit++) {
-                        const idx = ((page * 8 + bit) * 128 + x) * 4;
-                        const active = dark ? (d[idx] > 100) : (d[idx] < 100);
-                        if (active) byte |= (1 << bit);
-                    }
-                    buf[page * 128 + x] = byte;
+        function dlGfxPNG() { const a = document.createElement('a'); a.download = 'logo.png'; a.href = cMain.toDataURL(); a.click(); }
+        function dlGfxBIN() {
+            const d = ctxM.getImageData(0, 0, 128, 64).data, buf = new Uint8Array(1024);
+            for (let p = 0; p < 8; p++) for (let x = 0; x < 128; x++) {
+                let b = 0;
+                for (let bit = 0; bit < 8; bit++) {
+                    const idx = ((p * 8 + bit) * 128 + x) * 4;
+                    if (gfxInv ? d[idx] > 100 : d[idx] < 100) b |= (1 << bit);
                 }
+                buf[p * 128 + x] = b;
             }
-            const a = document.createElement('a');
-            a.download = 'bootscreen_128x64.bin';
-            a.href = URL.createObjectURL(new Blob([buf], { type: 'application/octet-stream' }));
-            a.click();
+            const a = document.createElement('a'); a.download = 'bootscreen.bin'; a.href = URL.createObjectURL(new Blob([buf])); a.click();
         }
-
-        function calcAntenna() {
-            const f = parseFloat(document.getElementById('freq-in').value) || 433.925;
-            const wave = 299.792 / f;
-            const q = (wave * 0.25 * 0.95 * 100).toFixed(1);
-            const h = (wave * 0.5 * 0.95 * 100).toFixed(1);
-            document.getElementById('ant-res').innerHTML = `📏 Для частоты <b>${f} МГц</b>:<br>• Четвертьволновый штырь (¼ λ): <b>${q} см</b><br>• Полуволновый диполь (½ λ): <b>${h} см</b>`;
+        function drawSticker() {
+            const c = document.getElementById('c-sticker'), ctx = c.getContext('2d');
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 240, 90);
+            ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.strokeRect(4, 4, 232, 82);
+            ctx.fillStyle = '#000'; ctx.font = 'bold 14px Arial';
+            ctx.fillText(document.getElementById('st-call').value, 14, 34);
+            ctx.font = '12px monospace';
+            ctx.fillText(document.getElementById('st-freq').value, 14, 62);
         }
+        function toggleBacklightSim() { cMain.style.filter = cMain.style.filter ? '' : 'brightness(0.45) contrast(1.4)'; }
 
-        function downloadChannelsCSV() {
-            let csv = "Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip\n";
-            let loc = 1;
-            for (let i = 0; i < 8; i++) {
-                const freq = (446.00625 + i * 0.0125).toFixed(5);
-                csv += `${loc++},PMR ${i+1},${freq},,0.000000,,88.5,88.5,023,NN,NFM,6.25,\n`;
+        // Звук, SDR, Морзе, SSTV, Шифратор
+        async function startWaterfall() {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const actx = new AudioContext(), src = actx.createMediaStreamSource(stream), an = actx.createAnalyser();
+            an.fftSize = 256; src.connect(an);
+            const data = new Uint8Array(an.frequencyBinCount), c = document.getElementById('c-sdr'), ctx = c.getContext('2d');
+            unlockAch('SDR-Наблюдатель');
+            function loop() {
+                an.getByteFrequencyData(data);
+                const img = ctx.getImageData(0, 0, 300, 119);
+                ctx.putImageData(img, 0, 1);
+                for (let i = 0; i < data.length; i++) {
+                    ctx.fillStyle = `rgb(${data[i]}, ${data[i]/2}, ${255 - data[i]})`;
+                    ctx.fillRect(i * 2.5, 0, 3, 1);
+                }
+                requestAnimationFrame(loop);
             }
-            for (let i = 0; i < 69; i++) {
-                const freq = (433.075 + i * 0.025).toFixed(5);
-                csv += `${loc++},LPD ${i+1},${freq},,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`;
-            }
-            csv += `${loc++},ISS MKS,145.80000,,0.000000,,88.5,88.5,023,NN,FM,25.0,\n`;
-            csv += `${loc++},AVIA 121.5,121.50000,,0.000000,,88.5,88.5,023,NN,AM,25.0,\n`;
-            const a = document.createElement('a');
-            a.download = 'quansheng_PMR_LPD_AVIA.csv';
-            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-            a.click();
+            loop();
         }
-
-        function checkRev(r) {
-            const res = document.getElementById('q-res');
-            res.classList.remove('hidden');
-            if (r === 'v1') res.innerHTML = '✅ <b>Это V1!</b> Выбирайте синюю вкладку <b>Ревизия V1</b>.';
-            if (r === 'v2') res.innerHTML = '⚡ <b>Это V2!</b> Выбирайте <b>Ревизия V2</b> и файлы с пометкой V2.';
-            if (r === 'v3') res.innerHTML = '🚀 <b>Это V3!</b> Выбирайте <b>Ревизия V3</b> и <b>UV Studio v3.0.0</b>.';
+        function playTone(freq, dur) {
+            const ctx = new AudioContext(), osc = ctx.createOscillator();
+            osc.frequency.value = freq; osc.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + dur);
         }
-
-        openTab('v1');
-    </script>
-</body>
-</html>
+        function playRoger() { playTone(1200, 0.08); setTimeout(() => playTone(1600, 0.12), 90); }
+        function playMorse() {
