@@ -53,7 +53,6 @@
             <button id="nav-guide" class="nav-btn" onclick="openTab('guide')">📖 Шпаргалка</button>
         </div>
     </header>
-
     <div class="tools-bar" id="sub-toolbar">
         <div class="tool-list" id="tool-list"></div>
         <div style="display:flex; gap:8px;">
@@ -133,7 +132,7 @@
                 ]
             },
             emu: {
-                hint: '🕹️ <b>Браузерный эмулятор UV-K1 / UV-K5 V3:</b> Тестируйте прошивку F4HWN и приложения прямо в браузере!',
+                hint: '🕹️ <b>Браузерный эмулятор UV-K1 / UV-K5 V3:</b> Тестируйте прошивку F4HWN прямо в браузере!',
                 fw: 'https://' + 'github' + '.com/armel/uv-k1-k5v3-firmware-custom/releases',
                 tools: [
                     { name: '1. UV-K1 / V3 App Bench (Эмулятор F4HWN)', url: 'https://' + 'dobrishinov' + '.github' + '.io/uvk1-app-bench/' }
@@ -146,3 +145,85 @@
             const btn = document.getElementById('nav-' + t);
             btn.classList.add((t === 'v1' || t === 'v2' || t === 'v3') ? 'active-' + t : 'active-pro');
 
+            const frame = document.getElementById('frame');
+            const pLogo = document.getElementById('panel-logo');
+            const pGuide = document.getElementById('panel-guide');
+            const bar = document.getElementById('sub-toolbar');
+            const hint = document.getElementById('hint-text');
+
+            frame.classList.add('hidden');
+            pLogo.classList.add('hidden');
+            pGuide.classList.add('hidden');
+
+            if (t === 'logo') {
+                bar.classList.add('hidden');
+                pLogo.classList.remove('hidden');
+                hint.innerHTML = '🎨 <b>Генератор логотипа:</b> Введите текст и скачайте картинку 128×64.';
+                drawLogo();
+                return;
+            }
+            if (t === 'guide') {
+                bar.classList.add('hidden');
+                pGuide.classList.remove('hidden');
+                hint.innerHTML = '📖 <b>Шпаргалка мастера:</b> Определение ревизии и комбинации кнопок.';
+                return;
+            }
+
+            bar.classList.remove('hidden');
+            frame.classList.remove('hidden');
+            hint.innerHTML = cfg[t].hint;
+            document.getElementById('fw-link').href = cfg[t].fw;
+
+            const list = document.getElementById('tool-list');
+            list.innerHTML = '';
+            cfg[t].tools.forEach((item, i) => {
+                const b = document.createElement('button');
+                b.className = 'tool-btn' + (i === 0 ? ' active-tool' : '');
+                b.textContent = item.name;
+                b.onclick = () => {
+                    document.querySelectorAll('.tool-btn').forEach(x => x.classList.remove('active-tool'));
+                    b.classList.add('active-tool');
+                    frame.src = item.url;
+                    document.getElementById('ext-link').href = item.url;
+                };
+                list.appendChild(b);
+            });
+            frame.src = cfg[t].tools[0].url;
+            document.getElementById('ext-link').href = cfg[t].tools[0].url;
+        }
+
+        function drawLogo() {
+            const c = document.getElementById('c-logo');
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffedd5';
+            ctx.fillRect(0, 0, 128, 64);
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(2, 2, 124, 60);
+            ctx.fillStyle = '#000';
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 13px monospace';
+            ctx.fillText(document.getElementById('l1').value.slice(0, 16), 64, 28);
+            ctx.font = '11px monospace';
+            ctx.fillText(document.getElementById('l2').value.slice(0, 18), 64, 48);
+        }
+
+        function savePNG() {
+            const a = document.createElement('a');
+            a.download = 'quansheng-logo-128x64.png';
+            a.href = document.getElementById('c-logo').toDataURL();
+            a.click();
+        }
+
+        function checkRev(r) {
+            const res = document.getElementById('q-res');
+            res.classList.remove('hidden');
+            if (r === 'v1') res.innerHTML = '✅ <b>Это V1!</b> Выбирайте синюю вкладку <b>Ревизия V1</b>.';
+            if (r === 'v2') res.innerHTML = '⚡ <b>Это V2!</b> Выбирайте <b>Ревизия V2</b> и файлы с пометкой V2.';
+            if (r === 'v3') res.innerHTML = '🚀 <b>Это V3!</b> Выбирайте <b>Ревизия V3</b> и <b>UV Studio v3.0.0</b>.';
+        }
+
+        openTab('v1');
+    </script>
+</body>
+</html>
