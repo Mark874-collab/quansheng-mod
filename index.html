@@ -310,6 +310,25 @@
                 box.innerHTML = `🏙️ Город: <b>${city}</b><br>🛰️ Частота голоса МКС: <b>145.800 МГц</b> (FM) | Спутник SO-50: <b>436.795 МГц</b>`;
             }
         }
+        function setRevision(rev) {
+            ['v1', 'v2', 'v3', 'emu', 'logo', 'air', 'guide'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
+            document.getElementById('rev-' + rev).classList.add('active-' + rev);
+            const frame = document.getElementById('frame'), guide = document.getElementById('guide-panel'), logo = document.getElementById('logo-panel'), air = document.getElementById('air-panel'), bar = document.getElementById('sub-bar');
+            frame.classList.add('hidden'); guide.classList.add('hidden'); logo.classList.add('hidden'); air.classList.add('hidden'); bar.classList.add('hidden');
+            if (rev === 'guide') { guide.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '📖 <b>Шпаргалка мастера:</b> Ревизии, спасение из кирпича и печать памятки.'; return; }
+            if (rev === 'logo') { logo.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🎨 <b>Попиксельный редактор 128×64 HD:</b> Рисуйте мышкой, загружайте фото или QR-код.'; drawLogo(); return; }
+            if (rev === 'air') { air.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🎛️ <b>Лаборатория эфира:</b> Синтезатор мелодий, SDR-водопад и радар МКС над выбранным городом.'; updateSatRadar(); return; }
+            frame.classList.remove('hidden'); bar.classList.remove('hidden');
+            document.getElementById('hint-text').innerHTML = config[rev].hint; document.getElementById('fw-download-link').href = config[rev].fwUrl;
+            const list = document.getElementById('tool-list'); list.innerHTML = '<span class="tool-caption">Инструмент:</span>';
+            config[rev].tools.forEach((tool, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'tool-btn' + (index === 0 ? ' active-tool' : ''); btn.textContent = tool.name;
+                btn.onclick = () => { document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active-tool')); btn.classList.add('active-tool'); frame.src = tool.url; document.getElementById('ext-link').href = tool.url; };
+                list.appendChild(btn);
+            });
+            const firstUrl = config[rev].tools[0].url; frame.src = firstUrl; document.getElementById('ext-link').href = firstUrl;
+        }
 
         const savedTheme = localStorage.getItem('qs_theme') || '';
         document.body.className = savedTheme; document.getElementById('theme-select').value = savedTheme;
