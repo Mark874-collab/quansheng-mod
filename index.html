@@ -46,9 +46,11 @@
     <div class="tools-bar">
         <div class="tool-list" id="tool-list"></div>
         <div class="action-links">
-            <button class="link-btn" style="color:#34d399;border-color:rgba(52,211,153,0.3);" onclick="checkUsbCable()">🔌 Проверить USB-кабель</button>
-            <a id="fw-download-link" class="link-btn" href="#" target="_blank">📥 Скачать прошивки (.bin)</a>
-            <a id="ext-link" class="link-btn" href="#" target="_blank">Открыть отдельно ↗</a>
+            <input type="file" id="bin-input" accept=".bin" style="display:none" onchange="checkBinFile(event)">
+            <button class="link-btn" style="color:#fbbf24;border-color:rgba(251,191,36,0.35);" onclick="document.getElementById('bin-input').click()">🛡️ Проверить .BIN</button>
+            <button class="link-btn" style="color:#34d399;border-color:rgba(52,211,153,0.3);" onclick="checkUsbCable()">🔌 Проверить USB</button>
+            <a id="fw-download-link" class="link-btn" href="#" target="_blank">📥 Скачать прошивки</a>
+            <a id="ext-link" class="link-btn" href="#" target="_blank">↗</a>
         </div>
     </div>
     <div class="hint-strip" id="hint-text"></div>
@@ -92,10 +94,7 @@
             }
         };
         function setRevision(rev) {
-            document.getElementById('rev-v1').className = 'rev-btn';
-            document.getElementById('rev-v2').className = 'rev-btn';
-            document.getElementById('rev-v3').className = 'rev-btn';
-            document.getElementById('rev-emu').className = 'rev-btn';
+            ['v1', 'v2', 'v3', 'emu'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
             document.getElementById('rev-' + rev).classList.add('active-' + rev);
             document.getElementById('hint-text').innerHTML = config[rev].hint;
             document.getElementById('fw-download-link').href = config[rev].fwUrl;
@@ -119,12 +118,19 @@
         }
         async function checkUsbCable() {
             if (!('serial' in navigator)) return alert('❌ Ваш браузер не поддерживает Web Serial. Откройте сайт в Chrome, Edge или Яндекс.Браузере.');
-            try {
-                await navigator.serial.requestPort();
-                alert('✅ Отлично! USB-кабель программирования обнаружен и готов к работе.');
-            } catch (e) {
-                alert('⚠️ Порт не выбран или кабель не подключён к ПК.');
+            try { await navigator.serial.requestPort(); alert('✅ Отлично! USB-кабель программирования обнаружен и готов к работе.'); }
+            catch (e) { alert('⚠️ Порт не выбран или кабель не подключён к ПК.'); }
+        }
+        function checkBinFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const kb = (file.size / 1024).toFixed(1);
+            if (file.size <= 61440) {
+                alert(`✅ Файл "${file.name}" (${kb} КБ)\n\nРазмер в норме (до 60 КБ). Безопасно подходит для ревизий V1 / V2 (и V3, если файл собран под V3).`);
+            } else {
+                alert(`⚠️ ВНИМАНИЕ! Файл "${file.name}" (${kb} КБ)\n\nРазмер превышает 60 КБ! Эта прошивка ТОЛЬКО для новой ревизии V3 / UV-K1. Ни в коем случае не заливайте её в старые V1 или V2!`);
             }
+            e.target.value = '';
         }
         setRevision('v1');
     </script>
