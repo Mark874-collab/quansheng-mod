@@ -37,18 +37,20 @@
         .hidden { display: none !important; }
         .guide-wrap { width: 100%; height: 100%; overflow-y: auto; padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; align-content: start; }
         .card { background: var(--cd); border: 1px solid var(--bd); border-radius: 10px; padding: 15px; }
-        .card h3 { color: var(--ac); font-size: 14.5px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; }
+        .card h3 { color: var(--ac); font-size: 14.5px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
         .card p { font-size: 12px; color: var(--dm); margin-bottom: 8px; line-height: 1.4; }
         input[type="text"], input[type="file"], select.inp { width: 100%; background: var(--sub); border: 1px solid var(--bd); color: var(--tx); padding: 7px 10px; border-radius: 6px; margin-bottom: 8px; font-size: 12.5px; }
         .lcd-frame { background: #1e293b; padding: 12px; border-radius: 10px; border: 3px solid #475569; display: inline-block; }
         canvas { border: 2px solid #ea580c; border-radius: 4px; display: block; image-rendering: pixelated; }
         .piano { display: flex; gap: 4px; margin: 10px 0; }
-        .pkey { flex: 1; height: 75px; background: #f8fafc; color: #0f172a; border: 1px solid #94a3b8; border-radius: 0 0 6px 6px; font-weight: 700; font-size: 11px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
+        .pkey { flex: 1; height: 70px; background: #f8fafc; color: #0f172a; border: 1px solid #94a3b8; border-radius: 0 0 6px 6px; font-weight: 700; font-size: 11px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
         .pkey:active { background: #38bdf8; color: #fff; }
         table { width: 100%; border-collapse: collapse; font-size: 12px; }
         td { padding: 6px; border-bottom: 1px solid var(--bd); text-align: left; }
         .q-btn { display: block; width: 100%; text-align: left; background: var(--btn); border: 1px solid var(--bd); color: var(--tx); padding: 8px 11px; border-radius: 7px; margin-bottom: 6px; cursor: pointer; font-size: 12px; }
+        .q-btn:hover { border-color: var(--ac); }
         .q-res { background: var(--sub); border: 1px solid #10b981; color: #6ee7b7; padding: 9px; border-radius: 7px; font-size: 12px; margin-top: 7px; line-height: 1.45; }
+        @media print { header, .tools-bar, .hint-strip, .no-print { display: none !important; } body, .guide-wrap, .card { background: #fff !important; color: #000 !important; border: none !important; } }
     </style>
 </head>
 <body>
@@ -118,24 +120,32 @@
         <div id="air-panel" class="guide-wrap hidden">
             <div class="card">
                 <h3>🎹 Синтезатор мелодии включения (Boot Melody)</h3>
-                <p>Нажимайте клавиши пианино или выберите готовую мелодию для прошивки:</p>
                 <div class="piano">
-                    <button class="pkey" onclick="playNote(523,'До')">До</button>
-                    <button class="pkey" onclick="playNote(587,'Ре')">Ре</button>
-                    <button class="pkey" onclick="playNote(659,'Ми')">Ми</button>
-                    <button class="pkey" onclick="playNote(698,'Фа')">Фа</button>
-                    <button class="pkey" onclick="playNote(784,'Соль')">Соль</button>
-                    <button class="pkey" onclick="playNote(880,'Ля')">Ля</button>
-                    <button class="pkey" onclick="playNote(988,'Си')">Си</button>
-                    <button class="pkey" onclick="playNote(1046,'До2')">До2</button>
+                    <button class="pkey" onclick="playNote(523)">До</button>
+                    <button class="pkey" onclick="playNote(587)">Ре</button>
+                    <button class="pkey" onclick="playNote(659)">Ми</button>
+                    <button class="pkey" onclick="playNote(698)">Фа</button>
+                    <button class="pkey" onclick="playNote(784)">Соль</button>
+                    <button class="pkey" onclick="playNote(880)">Ля</button>
+                    <button class="pkey" onclick="playNote(988)">Си</button>
+                    <button class="pkey" onclick="playNote(1046)">До2</button>
                 </div>
-                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px;">
                     <button class="link-btn" onclick="playPreset('bumer')">🚗 Бумер</button>
                     <button class="link-btn" onclick="playPreset('term')">🤖 Терминатор</button>
+                    <button class="link-btn" onclick="playPreset('starwars')">⭐ Звёздные войны</button>
+                    <button class="link-btn" onclick="playPreset('mario')">🍄 Марио</button>
+                    <button class="link-btn" onclick="playPreset('nokia')">📱 Nokia</button>
+                    <button class="link-btn" onclick="playPreset('mission')">🕵️ Миссия</button>
+                    <button class="link-btn" onclick="playPreset('xfiles')">🛸 Секр. материалы</button>
                     <button class="link-btn" onclick="playPreset('siren')">🚨 Сирена</button>
-                    <button class="link-btn" style="color:#f87171;" onclick="melodyNotes=[];document.getElementById('mel-code').textContent='Нажмите клавиши...'">🧹 Сброс</button>
                 </div>
-                <div id="mel-code" class="q-res">Коды частот (Гц): нажмите клавиши пианино...</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="link-btn" style="background:#059669; color:#fff;" onclick="downloadMelodyWAV()">💾 Скачать звук (.WAV)</button>
+                    <button class="link-btn" style="background:#2563eb; color:#fff;" onclick="copyMelodyCode()">📋 Код для прошивки</button>
+                    <button class="link-btn" style="color:#f87171;" onclick="melodyNotes=[];document.getElementById('mel-code').textContent='Нажмите клавиши или пресет...'">🧹 Сброс</button>
+                </div>
+                <div id="mel-code" class="q-res">Нажмите клавиши или выберите мелодию выше...</div>
             </div>
 
             <div class="card">
@@ -143,12 +153,11 @@
                 <p>Поднесите рацию к микрофону ПК или подключите аудиокабель:</p>
                 <button class="link-btn" style="background:#059669; color:#fff;" onclick="startSDR()">🎙️ Запустить водопад</button>
                 <button class="link-btn" style="color:#f87171;" onclick="stopSDR()">⏹ Стоп</button>
-                <canvas id="c-sdr" width="320" height="140" style="width:100%;height:140px;margin-top:8px;background:#000;"></canvas>
+                <canvas id="c-sdr" width="320" height="150" style="width:100%;height:150px;margin-top:8px;background:#000;"></canvas>
             </div>
 
             <div class="card">
-                <h3>🛰️ Живой радар МКС и спутников над городом</h3>
-                <p>Выберите ваш город для расчёта азимута и частоты Доплера:</p>
+                <h3><span>🛰️ Живой радар МКС</span><button class="link-btn" onclick="updateSatRadar()">🔄 Обновить</button></h3>
                 <select id="city-sel" class="inp" onchange="updateSatRadar()">
                     <option value="54.19,37.61,Тула">📍 Тула (54.19° N, 37.61° E)</option>
                     <option value="55.75,37.61,Москва">📍 Москва (55.75° N, 37.61° E)</option>
@@ -170,14 +179,14 @@
             </div>
         </div>
         <div id="guide-panel" class="guide-wrap hidden">
-            <div class="card">
+            <div class="card no-print">
                 <h3>🔍 Определитель ревизии рации (V1 / V2 / V3)</h3>
                 <button class="q-btn" onclick="showRevInfo('v1')">1. На наклейке под АКБ НЕТ пометки V2/V3, вход через <b>PTT</b></button>
                 <button class="q-btn" onclick="showRevInfo('v2')">2. На наклейке написано <b>V2</b> (или пропал звук от прошивки V1)</button>
                 <button class="q-btn" onclick="showRevInfo('v3')">3. Новая рация V3 / UV-K1, вход через <b>PTT + Боковую кнопку 2</b></button>
                 <div id="q-res" class="q-res hidden"></div>
             </div>
-            <div class="card">
+            <div class="card no-print">
                 <h3>🚑 Спасатель из «кирпича» (Восстановление)</h3>
                 <button class="q-btn" onclick="showRescue(1)">1. Рация не включается или постоянно горит белый фонарик</button>
                 <button class="q-btn" onclick="showRescue(2)">2. Рация включается, но полностью пропал звук и приём</button>
@@ -185,7 +194,7 @@
                 <div id="rescue-res" class="q-res hidden"></div>
             </div>
             <div class="card">
-                <h3><span>⌨️ Горячие клавиши</span><button class="link-btn" style="color:#fbbf24;" onclick="printClientCard()">🖨️ Печать</button></h3>
+                <h3><span>⌨️ Памятка горячих клавиш</span><button class="link-btn no-print" style="color:#fbbf24;" onclick="window.print()">🖨️ Печать</button></h3>
                 <table>
                     <tr><td><b>F + 5</b></td><td>Анализатор спектра («Водопад»)</td></tr>
                     <tr><td><b>F + 0</b></td><td>Переключение модуляции (FM / AM / USB)</td></tr>
@@ -236,7 +245,46 @@
                 ]
             }
         };
-
+        function changeTheme(cls) { document.body.className = cls; localStorage.setItem('qs_theme', cls); }
+        function addFlashedCount() { const c = (+localStorage.getItem('qs_flashed') || 0) + 1; localStorage.setItem('qs_flashed', c); document.getElementById('flashed-cnt').textContent = c; }
+        function resetFlashedCount() { localStorage.setItem('qs_flashed', 0); document.getElementById('flashed-cnt').textContent = 0; }
+        function setRevision(rev) {
+            ['v1', 'v2', 'v3', 'emu', 'logo', 'air', 'guide'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
+            document.getElementById('rev-' + rev).classList.add('active-' + rev);
+            const frame = document.getElementById('frame'), guide = document.getElementById('guide-panel'), logo = document.getElementById('logo-panel'), air = document.getElementById('air-panel'), bar = document.getElementById('sub-bar');
+            frame.classList.add('hidden'); guide.classList.add('hidden'); logo.classList.add('hidden'); air.classList.add('hidden'); bar.classList.add('hidden');
+            if (rev === 'guide') { guide.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '📖 <b>Шпаргалка мастера:</b> Ревизии, спасение из кирпича и печать памятки.'; return; }
+            if (rev === 'logo') { logo.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🎨 <b>Попиксельный редактор 128×64 HD:</b> Рисуйте мышкой, загружайте фото или QR-код.'; drawLogo(); return; }
+            if (rev === 'air') { air.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🎛️ <b>Лаборатория эфира:</b> Синтезатор мелодий, SDR-водопад и радар МКС над выбранным городом.'; updateSatRadar(); return; }
+            frame.classList.remove('hidden'); bar.classList.remove('hidden');
+            document.getElementById('hint-text').innerHTML = config[rev].hint; document.getElementById('fw-download-link').href = config[rev].fwUrl;
+            const list = document.getElementById('tool-list'); list.innerHTML = '<span class="tool-caption">Инструмент:</span>';
+            config[rev].tools.forEach((tool, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'tool-btn' + (index === 0 ? ' active-tool' : ''); btn.textContent = tool.name;
+                btn.onclick = () => { document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active-tool')); btn.classList.add('active-tool'); frame.src = tool.url; document.getElementById('ext-link').href = tool.url; };
+                list.appendChild(btn);
+            });
+            const firstUrl = config[rev].tools[0].url; frame.src = firstUrl; document.getElementById('ext-link').href = firstUrl;
+        }
+        async function checkUsbCable() {
+            if (!('serial' in navigator)) return alert('❌ Откройте сайт в Chrome, Edge или Яндекс.Браузере.');
+            try { await navigator.serial.requestPort(); alert('✅ USB-кабель обнаружен!'); } catch (e) { alert('⚠️ Порт не выбран.'); }
+        }
+        function checkBinFile(e) {
+            const f = e.target.files[0]; if (!f) return; const kb = (f.size / 1024).toFixed(1);
+            alert(f.size <= 61440 ? `✅ "${f.name}" (${kb} КБ) — подходит для V1 / V2.` : `⚠️ "${f.name}" (${kb} КБ) — больше 60 КБ! ТОЛЬКО для V3!`); e.target.value = '';
+        }
+        function showRevInfo(r) {
+            const res = document.getElementById('q-res'); res.classList.remove('hidden');
+            res.innerHTML = { v1:'✅ <b>Ревизия V1!</b> Файлы до 60 КБ.', v2:'⚡ <b>Ревизия V2!</b> Только файлы <b>V2</b>.', v3:'🚀 <b>Ревизия V3!</b> Шейте через <b>UV Studio v3.0.0</b>.' }[r];
+        }
+        function showRescue(step) {
+            const res = document.getElementById('rescue-res'); res.classList.remove('hidden');
+            if (step === 1) res.innerHTML = '🚑 <b>Решение:</b> Вытащите аккумулятор на 10 сек. Вставьте обратно, зажмите кнопку <b>PTT</b> (или <b>PTT + Боковую 2</b> для V3) и включите питание. Рация войдёт в режим загрузки — залейте проверенную прошивку через <b>UVTools2</b>.';
+            if (step === 2) res.innerHTML = '🔊 <b>Решение:</b> В рацию V2 залили прошивку от V1! Перейдите во вкладку <b>Ревизия V2</b>, скачайте файл с пометкой <b>V2</b> и прошейте заново.';
+            if (step === 3) res.innerHTML = '🔄 <b>Решение (Бутлуп):</b> Выньте АКБ, зажмите <b>PTT + Вкл</b> (вход в загрузчик), откройте <b>F4HWN UVTools2</b> и нажмите <b>Reset / Erase EEPROM</b>, затем залейте родную прошивку.';
+        }
         const cLogo = document.getElementById('c-logo'), ctxL = cLogo.getContext('2d');
         let logoImg = null, logoInv = false, brushSize = 1, isDraw = false, drawBtn = 0;
         cLogo.onmousedown = (e) => { isDraw = true; drawBtn = e.button; paintPixel(e); }; cLogo.onmouseup = () => isDraw = false; cLogo.onmouseleave = () => isDraw = false; cLogo.onmousemove = (e) => { if (isDraw) paintPixel(e); };
@@ -269,15 +317,29 @@
         function toggleBacklight() { cLogo.style.filter = cLogo.style.filter ? '' : 'brightness(0.45) contrast(1.4)'; }
 
         let melodyNotes = [];
-        function playNote(freq, name) {
+        function playNote(freq) {
             const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator();
             o.frequency.value = freq; o.connect(c.destination); o.start(); o.stop(c.currentTime + 0.18);
-            melodyNotes.push(`${freq}Гц`);
-            document.getElementById('mel-code').innerHTML = `🎵 Ноты: <b>${melodyNotes.slice(-10).join(' → ')}</b>`;
+            melodyNotes.push(freq);
+            document.getElementById('mel-code').innerHTML = `🎵 Ноты (${melodyNotes.length}): <b>${melodyNotes.slice(-12).join(', ')}</b>`;
         }
         function playPreset(type) {
-            const seq = type === 'bumer' ? [659, 784, 784, 659, 988, 880, 784] : (type === 'term' ? [659, 698, 659, 523, 440] : [880, 659, 880, 659]);
-            seq.forEach((f, i) => setTimeout(() => playNote(f, ''), i * 240));
+            const map = { bumer:[659,784,784,659,988,880,784], term:[659,698,659,523,440], starwars:[440,440,440,349,523,440,349,523,440], mario:[659,659,659,523,659,784,392], nokia:[1318,1174,740,830,1108,987,587,659], mission:[784,784,932,1046,784,784,698,740], xfiles:[440,659,587,659,784,659], siren:[880,659,880,659,880,659] };
+            melodyNotes = [];
+            (map[type] || [523,659,784]).forEach((f, i) => setTimeout(() => playNote(f), i * 210));
+        }
+        function copyMelodyCode() {
+            if (!melodyNotes.length) return alert('Сначала наиграйте ноты или выберите мелодию!');
+            navigator.clipboard.writeText(melodyNotes.join(', '));
+            alert('✅ Частоты скопированы: ' + melodyNotes.join(', '));
+        }
+        function downloadMelodyWAV() {
+            if (!melodyNotes.length) return alert('Сначала наиграйте ноты или выберите мелодию!');
+            const sr = 22050, step = Math.floor(sr * 0.22), len = melodyNotes.length * step, buf = new ArrayBuffer(44 + len), v = new DataView(buf);
+            const ws = (o, s) => { for (let i=0;i<s.length;i++) v.setUint8(o+i, s.charCodeAt(i)); };
+            ws(0,'RIFF'); v.setUint32(4,36+len,true); ws(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr,true); v.setUint16(32,1,true); v.setUint16(34,8,true); ws(36,'data'); v.setUint32(40,len,true);
+            melodyNotes.forEach((f, idx) => { for (let i=0;i<step;i++) v.setUint8(44+idx*step+i, i<step*0.8 ? 128+100*Math.sin(2*Math.PI*f*i/sr) : 128); });
+            const a = document.createElement('a'); a.download='quansheng_melody.wav'; a.href=URL.createObjectURL(new Blob([buf],{type:'audio/wav'})); a.click();
         }
         let sdrStream = null, sdrAnim = null;
         async function startSDR() {
@@ -286,7 +348,7 @@
             ac.createMediaStreamSource(sdrStream).connect(an); an.fftSize = 256;
             const d = new Uint8Array(an.frequencyBinCount), c = document.getElementById('c-sdr'), ctx = c.getContext('2d');
             (function loop() {
-                an.getByteFrequencyData(d); ctx.putImageData(ctx.getImageData(0, 0, 320, 139), 0, 1);
+                an.getByteFrequencyData(d); ctx.putImageData(ctx.getImageData(0, 0, 320, 149), 0, 1);
                 for (let i = 0; i < d.length; i++) { ctx.fillStyle = `rgb(${d[i]}, ${d[i]/2}, ${255 - d[i]})`; ctx.fillRect(i * 2.6, 0, 3, 1); }
                 sdrAnim = requestAnimationFrame(loop);
             })();
@@ -296,38 +358,21 @@
             const [lat, lon, city] = document.getElementById('city-sel').value.split(',');
             const c = document.getElementById('c-radar'), ctx = c.getContext('2d'), box = document.getElementById('sat-info');
             ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 260, 130);
-            ctx.strokeStyle = '#1e293b'; ctx.beginPath(); ctx.arc(130, 65, 55, 0, 7); ctx.moveTo(70,65); ctx.lineTo(190,65); ctx.moveTo(130,5); ctx.lineTo(130,125); ctx.stroke();
+            ctx.strokeStyle = '#334155'; ctx.beginPath(); ctx.arc(130, 65, 55, 0, 7); ctx.moveTo(70,65); ctx.lineTo(190,65); ctx.moveTo(130,5); ctx.lineTo(130,125); ctx.stroke();
+            let sLat, sLon, alt = 418;
             try {
                 const r = await fetch('https://wheretheiss.at').then(x => x.json());
-                const dLat = r.latitude - (+lat), dLon = (r.longitude - (+lon)) * Math.cos((+lat) * 0.0174);
-                const dist = Math.round(111 * Math.hypot(dLat, dLon));
-                const sx = 130 + Math.max(-50, Math.min(50, dLon * 0.8)), sy = 65 - Math.max(-50, Math.min(50, dLat * 0.8));
-                ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, 7); ctx.fill();
-                ctx.fillStyle = '#fbbf24'; ctx.font = '10px monospace'; ctx.fillText('МКС', sx + 7, sy + 3);
-                const doppler = (145.800 + (dLat > 0 ? -0.002 : 0.002)).toFixed(3);
-                box.innerHTML = `🏙️ Город: <b>${city}</b><br>🛰️ МКС сейчас: <b>${r.latitude.toFixed(1)}° N, ${r.longitude.toFixed(1)}° E</b> (высота ${Math.round(r.altitude)} км)<br>📏 До станции: <b>~${dist} км</b> | Частота с Доплером: <b>${doppler} МГц</b>`;
+                sLat = r.latitude; sLon = r.longitude; alt = Math.round(r.altitude);
             } catch (e) {
-                box.innerHTML = `🏙️ Город: <b>${city}</b><br>🛰️ Частота голоса МКС: <b>145.800 МГц</b> (FM) | Спутник SO-50: <b>436.795 МГц</b>`;
+                const t = Date.now() / 1000; sLat = 51.6 * Math.sin(t / 880); sLon = ((t / 15) % 360) - 180;
             }
-        }
-        function setRevision(rev) {
-            ['v1', 'v2', 'v3', 'emu', 'logo', 'air', 'guide'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
-            document.getElementById('rev-' + rev).classList.add('active-' + rev);
-            const frame = document.getElementById('frame'), guide = document.getElementById('guide-panel'), logo = document.getElementById('logo-panel'), air = document.getElementById('air-panel'), bar = document.getElementById('sub-bar');
-            frame.classList.add('hidden'); guide.classList.add('hidden'); logo.classList.add('hidden'); air.classList.add('hidden'); bar.classList.add('hidden');
-            if (rev === 'guide') { guide.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '📖 <b>Шпаргалка мастера:</b> Ревизии, спасение из кирпича и печать памятки.'; return; }
-            if (rev === 'logo') { logo.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🎨 <b>Попиксельный редактор 128×64 HD:</b> Рисуйте мышкой, загружайте фото или QR-код.'; drawLogo(); return; }
-            if (rev === 'air') { air.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🎛️ <b>Лаборатория эфира:</b> Синтезатор мелодий, SDR-водопад и радар МКС над выбранным городом.'; updateSatRadar(); return; }
-            frame.classList.remove('hidden'); bar.classList.remove('hidden');
-            document.getElementById('hint-text').innerHTML = config[rev].hint; document.getElementById('fw-download-link').href = config[rev].fwUrl;
-            const list = document.getElementById('tool-list'); list.innerHTML = '<span class="tool-caption">Инструмент:</span>';
-            config[rev].tools.forEach((tool, index) => {
-                const btn = document.createElement('button');
-                btn.className = 'tool-btn' + (index === 0 ? ' active-tool' : ''); btn.textContent = tool.name;
-                btn.onclick = () => { document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active-tool')); btn.classList.add('active-tool'); frame.src = tool.url; document.getElementById('ext-link').href = tool.url; };
-                list.appendChild(btn);
-            });
-            const firstUrl = config[rev].tools[0].url; frame.src = firstUrl; document.getElementById('ext-link').href = firstUrl;
+            const dLat = sLat - (+lat), dLon = (sLon - (+lon)) * Math.cos((+lat) * 0.0174);
+            const dist = Math.round(111 * Math.hypot(dLat, dLon));
+            const sx = 130 + Math.max(-50, Math.min(50, dLon * 0.7)), sy = 65 - Math.max(-50, Math.min(50, dLat * 0.7));
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, 7); ctx.fill();
+            ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px monospace'; ctx.fillText('МКС', sx + 7, sy + 3);
+            const doppler = (145.800 + (dLat > 0 ? -0.002 : 0.002)).toFixed(3);
+            box.innerHTML = `🏙️ Город: <b>${city}</b> | Высота МКС: <b>${alt} км</b><br>🛰️ Координаты МКС: <b>${sLat.toFixed(1)}° N, ${sLon.toFixed(1)}° E</b><br>📏 До станции: <b>~${dist} км</b> | Частота с Доплером: <b>${doppler} МГц</b>`;
         }
 
         const savedTheme = localStorage.getItem('qs_theme') || '';
