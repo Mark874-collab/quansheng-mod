@@ -12,12 +12,12 @@
         .brand-accent { color: #38bdf8; }
         .tag { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
         .rev-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .rev-btn { background: #1b2230; color: #94a3b8; border: 1px solid #283244; padding: 7px 15px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
+        .rev-btn { background: #1b2230; color: #94a3b8; border: 1px solid #283244; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
         .rev-btn:hover { color: #fff; border-color: #475569; }
         .rev-btn.active-v1 { background: #2563eb; color: #fff; border-color: #3b82f6; box-shadow: 0 0 14px rgba(37, 99, 235, 0.4); }
         .rev-btn.active-v2 { background: #7c3aed; color: #fff; border-color: #8b5cf6; box-shadow: 0 0 14px rgba(124, 58, 237, 0.4); }
         .rev-btn.active-v3 { background: #059669; color: #fff; border-color: #10b981; box-shadow: 0 0 14px rgba(5, 150, 105, 0.4); }
-        .rev-btn.active-emu { background: #d97706; color: #fff; border-color: #f59e0b; box-shadow: 0 0 14px rgba(217, 119, 6, 0.4); }
+        .rev-btn.active-emu, .rev-btn.active-guide { background: #d97706; color: #fff; border-color: #f59e0b; box-shadow: 0 0 14px rgba(217, 119, 6, 0.4); }
         .tools-bar { background: #0e131b; border-bottom: 1px solid #283244; padding: 9px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
         .tool-list { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
         .tool-caption { font-size: 12px; color: #94a3b8; margin-right: 4px; font-weight: 600; }
@@ -29,8 +29,17 @@
         .link-btn:hover { background: rgba(56, 189, 248, 0.2); color: #fff; }
         .hint-strip { background: #141a24; border-bottom: 1px solid #283244; padding: 7px 22px; font-size: 12.5px; color: #cbd5e1; }
         .hint-strip b { color: #fbbf24; }
-        main { flex: 1; width: 100%; height: 100%; background: #090c10; }
+        main { flex: 1; width: 100%; height: 100%; background: #090c10; overflow: hidden; }
         iframe { width: 100%; height: 100%; border: none; background: #ffffff; }
+        .hidden { display: none !important; }
+        .guide-wrap { width: 100%; height: 100%; overflow-y: auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; align-content: start; }
+        .card { background: #161d2b; border: 1px solid #283244; border-radius: 10px; padding: 16px; }
+        .card h3 { color: #38bdf8; font-size: 15px; margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        td { padding: 7px 6px; border-bottom: 1px solid #283244; text-align: left; }
+        .q-btn { display: block; width: 100%; text-align: left; background: #1e2638; border: 1px solid #334155; color: #fff; padding: 9px 12px; border-radius: 7px; margin-bottom: 7px; cursor: pointer; font-size: 12.5px; }
+        .q-btn:hover { border-color: #38bdf8; }
+        .q-res { background: #064e3b; border: 1px solid #10b981; color: #a7f3d0; padding: 10px; border-radius: 7px; font-size: 12.5px; margin-top: 8px; }
     </style>
 </head>
 <body>
@@ -41,9 +50,10 @@
             <button id="rev-v2" class="rev-btn" onclick="setRevision('v2')">Ревизия V2</button>
             <button id="rev-v3" class="rev-btn" onclick="setRevision('v3')">Ревизия V3</button>
             <button id="rev-emu" class="rev-btn" onclick="setRevision('emu')">🕹️ Эмулятор</button>
+            <button id="rev-guide" class="rev-btn" onclick="setRevision('guide')">📖 Шпаргалка</button>
         </div>
     </header>
-    <div class="tools-bar">
+    <div class="tools-bar" id="sub-bar">
         <div class="tool-list" id="tool-list"></div>
         <div class="action-links">
             <input type="file" id="bin-input" accept=".bin" style="display:none" onchange="checkBinFile(event)">
@@ -54,7 +64,30 @@
         </div>
     </div>
     <div class="hint-strip" id="hint-text"></div>
-    <main><iframe id="frame" allow="serial; usb"></iframe></main>
+    <main>
+        <iframe id="frame" allow="serial; usb"></iframe>
+        <div id="guide-panel" class="guide-wrap hidden">
+            <div class="card">
+                <h3>🔍 Определитель ревизии рации (V1 / V2 / V3)</h3>
+                <button class="q-btn" onclick="showRevInfo('v1')">1. На наклейке под АКБ НЕТ пометки V2/V3, вход через <b>PTT</b></button>
+                <button class="q-btn" onclick="showRevInfo('v2')">2. На наклейке написано <b>V2</b> (или пропал звук от прошивки V1)</button>
+                <button class="q-btn" onclick="showRevInfo('v3')">3. Новая рация V3 / UV-K1, вход через <b>PTT + Боковую кнопку 2</b></button>
+                <div id="q-res" class="q-res hidden"></div>
+            </div>
+            <div class="card">
+                <h3>⌨️ Горячие клавиши F4HWN и Egzumer</h3>
+                <table>
+                    <tr><td><b>F + 5</b></td><td>Анализатор спектра («Водопад»)</td></tr>
+                    <tr><td><b>F + 0</b></td><td>Переключение модуляции (FM / AM / USB)</td></tr>
+                    <tr><td><b>F + 1</b></td><td>Выбор шага частоты (Step)</td></tr>
+                    <tr><td><b>F + 2</b></td><td>Мощность передачи (Low / Mid / High)</td></tr>
+                    <tr><td><b>F + 8</b></td><td>Подсветка и инверсия экрана</td></tr>
+                    <tr><td><b>F + *</b></td><td>Сканер частот и поиск субтонов (CTCSS/DCS)</td></tr>
+                    <tr><td><b>PTT + F + Вкл</b></td><td>Скрытое сервисное меню калибровок</td></tr>
+                </table>
+            </div>
+        </div>
+    </main>
     <script translate="no">
         const ownHost = window.location.origin;
         const config = {
@@ -94,27 +127,28 @@
             }
         };
         function setRevision(rev) {
-            ['v1', 'v2', 'v3', 'emu'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
+            ['v1', 'v2', 'v3', 'emu', 'guide'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
             document.getElementById('rev-' + rev).classList.add('active-' + rev);
+            const frame = document.getElementById('frame'), guide = document.getElementById('guide-panel'), bar = document.getElementById('sub-bar');
+            if (rev === 'guide') {
+                frame.classList.add('hidden'); bar.classList.add('hidden'); guide.classList.remove('hidden');
+                document.getElementById('hint-text').innerHTML = '📖 <b>Шпаргалка мастера:</b> Определение ревизии платы и комбинации горячих клавиш.';
+                return;
+            }
+            guide.classList.add('hidden'); frame.classList.remove('hidden'); bar.classList.remove('hidden');
             document.getElementById('hint-text').innerHTML = config[rev].hint;
             document.getElementById('fw-download-link').href = config[rev].fwUrl;
-            const list = document.getElementById('tool-list');
-            list.innerHTML = '<span class="tool-caption">Инструмент:</span>';
+            const list = document.getElementById('tool-list'); list.innerHTML = '<span class="tool-caption">Инструмент:</span>';
             config[rev].tools.forEach((tool, index) => {
                 const btn = document.createElement('button');
-                btn.className = 'tool-btn' + (index === 0 ? ' active-tool' : '');
-                btn.textContent = tool.name;
+                btn.className = 'tool-btn' + (index === 0 ? ' active-tool' : ''); btn.textContent = tool.name;
                 btn.onclick = () => {
                     document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active-tool'));
-                    btn.classList.add('active-tool');
-                    document.getElementById('frame').src = tool.url;
-                    document.getElementById('ext-link').href = tool.url;
+                    btn.classList.add('active-tool'); frame.src = tool.url; document.getElementById('ext-link').href = tool.url;
                 };
                 list.appendChild(btn);
             });
-            const firstUrl = config[rev].tools[0].url;
-            document.getElementById('frame').src = firstUrl;
-            document.getElementById('ext-link').href = firstUrl;
+            const firstUrl = config[rev].tools[0].url; frame.src = firstUrl; document.getElementById('ext-link').href = firstUrl;
         }
         async function checkUsbCable() {
             if (!('serial' in navigator)) return alert('❌ Ваш браузер не поддерживает Web Serial. Откройте сайт в Chrome, Edge или Яндекс.Браузере.');
@@ -122,15 +156,17 @@
             catch (e) { alert('⚠️ Порт не выбран или кабель не подключён к ПК.'); }
         }
         function checkBinFile(e) {
-            const file = e.target.files[0];
-            if (!file) return;
+            const file = e.target.files[0]; if (!file) return;
             const kb = (file.size / 1024).toFixed(1);
-            if (file.size <= 61440) {
-                alert(`✅ Файл "${file.name}" (${kb} КБ)\n\nРазмер в норме (до 60 КБ). Безопасно подходит для ревизий V1 / V2 (и V3, если файл собран под V3).`);
-            } else {
-                alert(`⚠️ ВНИМАНИЕ! Файл "${file.name}" (${kb} КБ)\n\nРазмер превышает 60 КБ! Эта прошивка ТОЛЬКО для новой ревизии V3 / UV-K1. Ни в коем случае не заливайте её в старые V1 или V2!`);
-            }
+            if (file.size <= 61440) alert(`✅ Файл "${file.name}" (${kb} КБ)\n\nРазмер в норме (до 60 КБ). Безопасно подходит для ревизий V1 / V2.`);
+            else alert(`⚠️ ВНИМАНИЕ! Файл "${file.name}" (${kb} КБ)\n\nРазмер больше 60 КБ! Эта прошивка ТОЛЬКО для новой ревизии V3 / UV-K1.`);
             e.target.value = '';
+        }
+        function showRevInfo(r) {
+            const res = document.getElementById('q-res'); res.classList.remove('hidden');
+            if (r === 'v1') res.innerHTML = '✅ <b>Это Ревизия V1!</b> Выбирайте синюю вкладку <b>Ревизия V1</b>. Подходят любые прошивки до 60 КБ.';
+            if (r === 'v2') res.innerHTML = '⚡ <b>Это Ревизия V2!</b> Выбирайте фиолетовую вкладку <b>Ревизия V2</b> и качайте файлы с пометкой <b>V2</b>.';
+            if (r === 'v3') res.innerHTML = '🚀 <b>Это новая Ревизия V3!</b> Выбирайте зелёную вкладку <b>Ревизия V3</b> и прошивайте через <b>UV Studio v3.0.0</b>.';
         }
         setRevision('v1');
     </script>
