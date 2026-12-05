@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quansheng Universal Flasher — V1 / V2 / V3</title>
+    <title>Quansheng Universal Flasher — V1 / V2 / V3 + Эмулятор</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
         body { background: #090c10; color: #f1f5f9; display: flex; flex-direction: column; height: 100vh; }
@@ -12,11 +12,12 @@
         .brand-accent { color: #38bdf8; }
         .tag { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
         .rev-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .rev-btn { background: #1b2230; color: #94a3b8; border: 1px solid #283244; padding: 7px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
+        .rev-btn { background: #1b2230; color: #94a3b8; border: 1px solid #283244; padding: 7px 15px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
         .rev-btn:hover { color: #fff; border-color: #475569; }
         .rev-btn.active-v1 { background: #2563eb; color: #fff; border-color: #3b82f6; box-shadow: 0 0 14px rgba(37, 99, 235, 0.4); }
         .rev-btn.active-v2 { background: #7c3aed; color: #fff; border-color: #8b5cf6; box-shadow: 0 0 14px rgba(124, 58, 237, 0.4); }
         .rev-btn.active-v3 { background: #059669; color: #fff; border-color: #10b981; box-shadow: 0 0 14px rgba(5, 150, 105, 0.4); }
+        .rev-btn.active-emu { background: #d97706; color: #fff; border-color: #f59e0b; box-shadow: 0 0 14px rgba(217, 119, 6, 0.4); }
         .tools-bar { background: #0e131b; border-bottom: 1px solid #283244; padding: 9px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
         .tool-list { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
         .tool-caption { font-size: 12px; color: #94a3b8; margin-right: 4px; font-weight: 600; }
@@ -39,6 +40,7 @@
             <button id="rev-v1" class="rev-btn active-v1" onclick="setRevision('v1')">Ревизия V1</button>
             <button id="rev-v2" class="rev-btn" onclick="setRevision('v2')">Ревизия V2</button>
             <button id="rev-v3" class="rev-btn" onclick="setRevision('v3')">Ревизия V3</button>
+            <button id="rev-emu" class="rev-btn" onclick="setRevision('emu')">🕹️ Эмулятор</button>
         </div>
     </header>
     <div class="tools-bar">
@@ -79,17 +81,25 @@
                     { name: '1. F4HWN UV Studio v3.0.0 (Прошивка + Экран)', url: 'https://' + 'armel' + '.github' + '.io/uvstudio/' },
                     { name: '2. F4HWN UVTools2 (Загрузчик V3)', url: 'https://' + 'armel' + '.github' + '.io/uvtools2/' }
                 ]
+            },
+            emu: {
+                hint: '🕹️ <b>Браузерный эмулятор рации (UV-K1 / UV-K5 V3):</b> Нажимайте кнопки виртуальной рации и тестируйте прошивку F4HWN прямо в браузере!',
+                fwUrl: 'https://' + 'github' + '.com/armel/uv-k1-k5v3-firmware-custom/releases',
+                tools: [
+                    { name: '1. UV-K1 / V3 App Bench (Эмулятор F4HWN)', url: 'https://' + 'dobrishinov' + '.github' + '.io/uvk1-app-bench/' }
+                ]
             }
         };
         function setRevision(rev) {
             document.getElementById('rev-v1').className = 'rev-btn';
             document.getElementById('rev-v2').className = 'rev-btn';
             document.getElementById('rev-v3').className = 'rev-btn';
+            document.getElementById('rev-emu').className = 'rev-btn';
             document.getElementById('rev-' + rev).classList.add('active-' + rev);
             document.getElementById('hint-text').innerHTML = config[rev].hint;
             document.getElementById('fw-download-link').href = config[rev].fwUrl;
             const list = document.getElementById('tool-list');
-            list.innerHTML = '<span class="tool-caption">Прошивальщик:</span>';
+            list.innerHTML = '<span class="tool-caption">Инструмент:</span>';
             config[rev].tools.forEach((tool, index) => {
                 const btn = document.createElement('button');
                 btn.className = 'tool-btn' + (index === 0 ? ' active-tool' : '');
