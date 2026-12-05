@@ -1,3 +1,31 @@
+            document.getElementById('swr-o').innerHTML = `📊 Отражённая мощность: <b>${ref}%</b> ` + (s <= 1.5 ? '(Отлично!)' : (s <= 2.5 ? '(Допустимо)' : '(⚠️ Опасно для передатчика!)'));
+        }
+        function calcBat() { const c=+document.getElementById('b-c').value, p=+document.getElementById('b-p').value; document.getElementById('bat-o').innerHTML=`🔋 Автономность: <b>~${Math.round(c/p)} ч.</b>`; }
+        function calcQTH() {
+            const a=document.getElementById('q1').value.toUpperCase(), b=document.getElementById('q2').value.toUpperCase();
+            if(a.length<4||b.length<4)return;
+            const la1=(a.charCodeAt(1)-65)*10-90+ +a[3], lo1=(a.charCodeAt(0)-65)*20-180+ +a[2]*2;
+            const la2=(b.charCodeAt(1)-65)*10-90+ +b[3], lo2=(b.charCodeAt(0)-65)*20-180+ +b[2]*2;
+            document.getElementById('qth-o').innerHTML=`🧭 Расстояние: <b>~${Math.round(111*Math.hypot(la2-la1,(lo2-lo1)*Math.cos(la1*0.0174)))} км</b>`;
+        }
+        function tone(f,t) { const c=new AudioContext(),o=c.createOscillator(); o.frequency.value=f; o.connect(c.destination); o.start(); o.stop(c.currentTime+t); }
+        function roger() { tone(1200,0.08); setTimeout(()=>tone(1600,0.12),90); }
+        function playM() {
+            const m = {S:'...',O:'---',T:'-',U:'..-',L:'.-..',A:'.-','7':'--...','3':'...--'};
+            const s = document.getElementById('m-in').value.toUpperCase().split('').map(x=>m[x]||'.-').join(' ');
+            document.getElementById('m-out').textContent = 'Код: ' + s; tone(750, 0.5);
+        }
+        let ti=null; function runTOT() { clearInterval(ti); let s=60; ti=setInterval(()=>{ s--; document.getElementById('tot-t').textContent='00:'+(s<10?'0'+s:s); if(s===10)tone(1000,0.3); if(s<=0){clearInterval(ti);tone(600,0.6);} },1000); }
+        function saveNote() { localStorage.setItem('qs_note', document.getElementById('note-box').value); }
+        function calcOrd() { document.getElementById('ord-o').innerHTML=`💵 Сумма: <b>${(+document.getElementById('o-n').value)*(+document.getElementById('o-p').value)} ₽</b>`; }
+        function prtCard() { const w=window.open('','','width=450,height=350'); w.document.write('<h3>📻 Памятка Quansheng</h3><p>F+5 Спектр | F+0 Модуляция | F+2 Мощность | F+* Сканер</p><script>window.print()<\/script>'); }
+
+        document.getElementById('rad-cnt').textContent = localStorage.getItem('rc') || 0;
+        setRev('v1');
+        openLab(localStorage.getItem('last_tab') || 'flash');
+    </script>
+</body>
+</html>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
