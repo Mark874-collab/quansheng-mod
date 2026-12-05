@@ -78,7 +78,8 @@
             <a id="ext-link" class="link-btn" href="#" target="_blank">↗</a>
         </div>
     </div>
-    <div class="hint-strip" id="hint-text"></div><main>
+    <div class="hint-strip" id="hint-text"></div>
+    <main>
         <iframe id="frame" allow="serial; usb"></iframe>
         <div id="guide-panel" class="guide-wrap hidden">
             <div class="card">
@@ -188,7 +189,6 @@
             const firstUrl = config[rev].tools[0].url; frame.src = firstUrl; document.getElementById('ext-link').href = firstUrl;
         }
         async function checkUsbCable() {
-                   async function checkUsbCable() {
             if (!('serial' in navigator)) return alert('❌ Ваш браузер не поддерживает Web Serial. Откройте сайт в Chrome, Edge или Яндекс.Браузере.');
             try { await navigator.serial.requestPort(); alert('✅ Отлично! USB-кабель программирования обнаружен и готов к работе.'); }
             catch (e) { alert('⚠️ Порт не выбран или кабель не подключён к ПК.'); }
