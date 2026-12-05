@@ -188,6 +188,7 @@
             const firstUrl = config[rev].tools[0].url; frame.src = firstUrl; document.getElementById('ext-link').href = firstUrl;
         }
         async function checkUsbCable() {
+                   async function checkUsbCable() {
             if (!('serial' in navigator)) return alert('❌ Ваш браузер не поддерживает Web Serial. Откройте сайт в Chrome, Edge или Яндекс.Браузере.');
             try { await navigator.serial.requestPort(); alert('✅ Отлично! USB-кабель программирования обнаружен и готов к работе.'); }
             catch (e) { alert('⚠️ Порт не выбран или кабель не подключён к ПК.'); }
