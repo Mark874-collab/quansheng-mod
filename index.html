@@ -24,8 +24,8 @@
         .tool-btn { background: #1b2230; color: #cbd5e1; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
         .tool-btn:hover { background: #283347; color: #fff; }
         .tool-btn.active-tool { background: #f8fafc; color: #0f172a; border-color: #ffffff; }
-        .action-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-        .link-btn { background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25); padding: 5px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600; }
+        .action-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .link-btn { background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25); padding: 5px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600; cursor: pointer; }
         .link-btn:hover { background: rgba(56, 189, 248, 0.2); color: #fff; }
         .hint-strip { background: #141a24; border-bottom: 1px solid #283244; padding: 7px 22px; font-size: 12.5px; color: #cbd5e1; }
         .hint-strip b { color: #fbbf24; }
@@ -46,6 +46,7 @@
     <div class="tools-bar">
         <div class="tool-list" id="tool-list"></div>
         <div class="action-links">
+            <button class="link-btn" style="color:#34d399;border-color:rgba(52,211,153,0.3);" onclick="checkUsbCable()">🔌 Проверить USB-кабель</button>
             <a id="fw-download-link" class="link-btn" href="#" target="_blank">📥 Скачать прошивки (.bin)</a>
             <a id="ext-link" class="link-btn" href="#" target="_blank">Открыть отдельно ↗</a>
         </div>
@@ -115,6 +116,15 @@
             const firstUrl = config[rev].tools[0].url;
             document.getElementById('frame').src = firstUrl;
             document.getElementById('ext-link').href = firstUrl;
+        }
+        async function checkUsbCable() {
+            if (!('serial' in navigator)) return alert('❌ Ваш браузер не поддерживает Web Serial. Откройте сайт в Chrome, Edge или Яндекс.Браузере.');
+            try {
+                await navigator.serial.requestPort();
+                alert('✅ Отлично! USB-кабель программирования обнаружен и готов к работе.');
+            } catch (e) {
+                alert('⚠️ Порт не выбран или кабель не подключён к ПК.');
+            }
         }
         setRevision('v1');
     </script>
