@@ -83,34 +83,32 @@
     <main>
         <iframe id="frame" allow="serial; usb"></iframe>
 
-        <!-- ОТСЕК SSTV-ТРАНСИВЕРА (ПЕРЕДАЧА И ПРИЁМ КАРТИНОК ПО РАДИО) -->
         <div id="sstv-panel" class="guide-wrap hidden">
             <div class="card">
-                <h3>📡 Передатчик SSTV (Отправка фото по рации)</h3>
-                <p>Загрузите фото или впишите позывной. Зажмите PTT на рации возле динамика ПК:</p>
+                <h3>📡 Передатчик SSTV (Отправка фото звуком)</h3>
+                <p>Загрузите фото или впишите позывной. Поднесите телефон/рацию к динамику:</p>
                 <input type="file" accept="image/*" onchange="loadSstvPhoto(event)">
                 <input type="text" id="sstv-call" value="73 DE QUANSHENG!" oninput="drawSstvText()">
-                <canvas id="sstv-tx-canvas" width="160" height="120" style="width:240px;height:180px;"></canvas>
+                <canvas id="sstv-tx-canvas" width="120" height="90" style="width:240px;height:180px;"></canvas>
                 <div style="text-align:center;">
-                    <button class="link-btn" style="background:#059669;color:#fff;" onclick="transmitSSTV()">📡 Передать в эфир (~8 сек)</button>
+                    <button class="link-btn" style="background:#059669;color:#fff;" onclick="transmitSSTV()">📡 Передать в эфир (~11 сек)</button>
                     <button class="link-btn" style="color:#f87171;" onclick="stopSSTV()">⏹ Стоп</button>
                 </div>
                 <div id="sstv-tx-stat" class="q-res hidden"></div>
             </div>
 
             <div class="card">
-                <h3>🛰️ Приёмник SSTV (Декодер снимков из эфира / МКС)</h3>
-                <p>Поднесите рацию к микрофону ПК (частота МКС: <b>145.800 МГц</b>) — картинка проявится построчно:</p>
-                <canvas id="sstv-rx-canvas" width="160" height="120" style="width:240px;height:180px;"></canvas>
+                <h3>🛰️ Приёмник SSTV (Декодер из эфира / МКС)</h3>
+                <p>Нажмите «Принимать» на принимающем устройстве (без шумодава!):</p>
+                <canvas id="sstv-rx-canvas" width="120" height="90" style="width:240px;height:180px;"></canvas>
                 <div style="text-align:center;">
                     <button class="link-btn" style="background:#2563eb;color:#fff;" onclick="startSstvRx()">🎙️ Принимать из эфира</button>
                     <button class="link-btn" style="color:#f87171;" onclick="stopSstvRx()">⏹ Стоп</button>
-                    <button class="link-btn" onclick="saveSstvRx()">💾 Сохранить снимок</button>
+                    <button class="link-btn" onclick="saveSstvRx()">💾 Сохранить</button>
                 </div>
                 <div id="sstv-rx-stat" class="q-res hidden"></div>
             </div>
         </div>
-        <!-- ШПАРГАЛКА -->
         <div id="guide-panel" class="guide-wrap hidden">
             <div class="card">
                 <h3>🔍 Определитель ревизии рации (V1 / V2 / V3)</h3>
@@ -187,7 +185,7 @@
             const frame = document.getElementById('frame'), guide = document.getElementById('guide-panel'), sstv = document.getElementById('sstv-panel'), bar = document.getElementById('sub-bar');
             frame.classList.add('hidden'); guide.classList.add('hidden'); sstv.classList.add('hidden'); bar.classList.add('hidden');
             if (rev === 'guide') { guide.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '📖 <b>Шпаргалка мастера:</b> Ревизии, спасение из кирпича и печать памятки.'; return; }
-            if (rev === 'sstv') { sstv.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🛰️ <b>SSTV-трансивер:</b> Передавайте картинки звуком через рацию и принимайте снимки с орбиты!'; drawSstvText(); return; }
+            if (rev === 'sstv') { sstv.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🛰️ <b>SSTV-трансивер:</b> Передавайте картинки звуком между ПК и телефоном/рацией!'; drawSstvText(); return; }
             frame.classList.remove('hidden'); bar.classList.remove('hidden');
             document.getElementById('hint-text').innerHTML = config[rev].hint;
             document.getElementById('fw-download-link').href = config[rev].fwUrl;
@@ -224,34 +222,35 @@
             w.document.write('<h2>📻 Памятка владельца Quansheng</h2><p><b>F+5</b> Спектр | <b>F+0</b> FM/AM/USB | <b>F+2</b> Мощность | <b>F+*</b> Сканер</p><script>window.print();<\/script>');
             w.document.close();
         }
-        // SSTV ПЕРЕДАТЧИК И ПРИЁМНИК
-        let txCtx = null, txOsc = null, rxStream = null, rxAnim = null;
+        // УЛУЧШЕННЫЙ SSTV МОДЕМ (БЕЗ ШУМОДАВА, ПОСТРОЧНАЯ СИНХРОНИЗАЦИЯ)
+        let txCtx = null, txOsc = null, rxStream = null, rxCtx = null, rxProc = null;
         function drawSstvText() {
             const c = document.getElementById('sstv-tx-canvas'), ctx = c.getContext('2d');
-            ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 160, 120);
-            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.strokeRect(4, 4, 152, 112);
-            ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 14px monospace'; ctx.textAlign = 'center';
-            ctx.fillText('SSTV SPACE LINK', 80, 48);
-            ctx.fillStyle = '#fff'; ctx.font = '12px monospace';
-            ctx.fillText(document.getElementById('sstv-call').value.slice(0, 18), 80, 78);
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 120, 90);
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.strokeRect(3, 3, 114, 84);
+            ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('SSTV SPACE', 60, 36);
+            ctx.fillStyle = '#fff'; ctx.font = '10px monospace';
+            ctx.fillText(document.getElementById('sstv-call').value.slice(0, 16), 60, 62);
         }
         function loadSstvPhoto(e) {
             const img = new Image();
-            img.onload = () => { const ctx = document.getElementById('sstv-tx-canvas').getContext('2d'); ctx.drawImage(img, 0, 0, 160, 120); };
+            img.onload = () => document.getElementById('sstv-tx-canvas').getContext('2d').drawImage(img, 0, 0, 120, 90);
             img.src = URL.createObjectURL(e.target.files[0]);
         }
         function transmitSSTV() {
             stopSSTV();
-            const c = document.getElementById('sstv-tx-canvas'), data = c.getContext('2d').getImageData(0, 0, 160, 120).data;
-            txCtx = new AudioContext(); txOsc = txCtx.createOscillator(); txOsc.connect(txCtx.destination);
+            const c = document.getElementById('sstv-tx-canvas'), data = c.getContext('2d').getImageData(0, 0, 120, 90).data;
+            txCtx = new (window.AudioContext || window.webkitAudioContext)(); txOsc = txCtx.createOscillator();
+            txOsc.connect(txCtx.destination);
             const now = txCtx.currentTime, st = document.getElementById('sstv-tx-stat');
-            st.classList.remove('hidden'); st.innerHTML = '📡 <b>Передача SSTV-сигнала в эфир...</b>';
-            txOsc.frequency.setValueAtTime(1900, now); txOsc.frequency.setValueAtTime(1200, now + 0.3);
-            let t = now + 0.4;
-            for (let y = 0; y < 120; y++) {
-                txOsc.frequency.setValueAtTime(1200, t); t += 0.005;
-                for (let x = 0; x < 160; x += 4) {
-                    const i = (y * 160 + x) * 4, lum = (data[i] + data[i+1] + data[i+2]) / 3;
+            st.classList.remove('hidden'); st.innerHTML = '📡 <b>Передача SSTV в эфир...</b>';
+            txOsc.frequency.setValueAtTime(1900, now); txOsc.frequency.setValueAtTime(1200, now + 0.4);
+            let t = now + 0.5;
+            for (let y = 0; y < 90; y++) {
+                txOsc.frequency.setValueAtTime(1200, t); t += 0.025;
+                for (let x = 0; x < 120; x += 2) {
+                    const i = (y * 120 + x) * 4, lum = (data[i] + data[i+1] + data[i+2]) / 3;
                     txOsc.frequency.setValueAtTime(1500 + (lum / 255) * 800, t); t += 0.0015;
                 }
             }
@@ -261,28 +260,35 @@
         function stopSSTV() { if (txOsc) { try { txOsc.stop(); } catch(e){} txOsc = null; } }
         async function startSstvRx() {
             stopSstvRx();
-            rxStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            const ac = new AudioContext(), src = ac.createMediaStreamSource(rxStream), an = ac.createAnalyser();
-            an.fftSize = 2048; src.connect(an);
-            const buf = new Float32Array(an.fftSize), c = document.getElementById('sstv-rx-canvas'), ctx = c.getContext('2d');
-            const st = document.getElementById('sstv-rx-stat'); st.classList.remove('hidden'); st.innerHTML = '🎙️ <b>Слушаю эфир (построчная развёртка)...</b>';
-            let y = 0, x = 0;
-            function scan() {
-                an.getFloatTimeDomainData(buf);
-                let zc = 0; for (let i = 1; i < buf.length; i++) if ((buf[i-1] < 0 && buf[i] >= 0)) zc++;
-                const freq = (zc * ac.sampleRate) / buf.length;
-                if (freq > 1100 && freq < 1300) { x = 0; y = (y + 1) % 120; }
-                else if (freq >= 1450 && freq <= 2350) {
-                    const lum = Math.min(255, Math.max(0, ((freq - 1500) / 800) * 255));
-                    ctx.fillStyle = `rgb(${lum},${lum},${lum})`; ctx.fillRect(x, y, 3, 1);
-                    x = (x + 3) % 160;
+            rxStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+            rxCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const src = rxCtx.createMediaStreamSource(rxStream);
+            rxProc = rxCtx.createScriptProcessor(512, 1, 1);
+            const c = document.getElementById('sstv-rx-canvas'), ctx = c.getContext('2d');
+            ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 120, 90);
+            const st = document.getElementById('sstv-rx-stat'); st.classList.remove('hidden');
+            let y = 0, x = 0, syncLock = false;
+            rxProc.onaudioprocess = (e) => {
+                const buf = e.inputBuffer.getChannelData(0);
+                let zc = 0; for (let i = 1; i < buf.length; i++) if (buf[i-1] < 0 && buf[i] >= 0) zc++;
+                const freq = Math.round((zc * rxCtx.sampleRate) / buf.length);
+                st.innerHTML = `🎙️ Частота эфира: <b>${freq} Гц</b> | Строка: <b>${y}/90</b>`;
+                if (freq >= 1120 && freq <= 1320) {
+                    if (!syncLock) { x = 0; y = (y + 1) % 90; syncLock = true; }
+                } else if (freq >= 1450 && freq <= 2380) {
+                    syncLock = false;
+                    const lum = Math.min(255, Math.max(0, Math.round(((freq - 1500) / 800) * 255)));
+                    ctx.fillStyle = `rgb(${lum},${lum},${lum})`; ctx.fillRect(x, y, 2, 1);
+                    x = (x + 2) % 120;
                 }
-                rxAnim = requestAnimationFrame(scan);
-            }
-            scan();
+            };
+            src.connect(rxProc); rxProc.connect(rxCtx.destination);
         }
-        function stopSstvRx() { cancelAnimationFrame(rxAnim); if (rxStream) rxStream.getTracks().forEach(t => t.stop()); }
-        function saveSstvRx() { const a = document.createElement('a'); a.download = 'sstv_space_rx.png'; a.href = document.getElementById('sstv-rx-canvas').toDataURL(); a.click(); }
+        function stopSstvRx() {
+            if (rxProc) { rxProc.disconnect(); rxProc = null; }
+            if (rxStream) { rxStream.getTracks().forEach(t => t.stop()); rxStream = null; }
+        }
+        function saveSstvRx() { const a = document.createElement('a'); a.download = 'sstv_rx.png'; a.href = document.getElementById('sstv-rx-canvas').toDataURL(); a.click(); }
 
         const savedTheme = localStorage.getItem('qs_theme') || '';
         document.body.className = savedTheme; document.getElementById('theme-select').value = savedTheme;
