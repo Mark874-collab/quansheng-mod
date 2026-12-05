@@ -88,7 +88,6 @@
     <main>
         <iframe id="frame" allow="serial; usb"></iframe>
 
-        <!-- ОТСЕК ЛОГОТИПА 128x64 HD -->
         <div id="logo-panel" class="guide-wrap hidden">
             <div class="card">
                 <h3>🎨 Конструктор экрана рации (128×64 пикс.)</h3>
@@ -116,7 +115,6 @@
                 </div>
             </div>
         </div>
-        <!-- ОТСЕК: ПИАНИНО МЕЛОДИЙ + SDR-ВОДОПАД + РАДАР СПУТНИКОВ -->
         <div id="air-panel" class="guide-wrap hidden">
             <div class="card">
                 <h3>🎹 Синтезатор мелодии включения (Boot Melody)</h3>
@@ -171,7 +169,6 @@
                 <div id="sat-info" class="q-res">Загрузка орбитальных данных...</div>
             </div>
         </div>
-        <!-- ШПАРГАЛКА -->
         <div id="guide-panel" class="guide-wrap hidden">
             <div class="card">
                 <h3>🔍 Определитель ревизии рации (V1 / V2 / V3)</h3>
@@ -239,49 +236,7 @@
                 ]
             }
         };
-        function changeTheme(cls) { document.body.className = cls; localStorage.setItem('qs_theme', cls); }
-        function addFlashedCount() { const c = (+localStorage.getItem('qs_flashed') || 0) + 1; localStorage.setItem('qs_flashed', c); document.getElementById('flashed-cnt').textContent = c; }
-        function resetFlashedCount() { localStorage.setItem('qs_flashed', 0); document.getElementById('flashed-cnt').textContent = 0; }
-        function setRevision(rev) {
-            ['v1', 'v2', 'v3', 'emu', 'logo', 'air', 'guide'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
-            document.getElementById('rev-' + rev).classList.add('active-' + rev);
-            const frame = document.getElementById('frame'), guide = document.getElementById('guide-panel'), logo = document.getElementById('logo-panel'), air = document.getElementById('air-panel'), bar = document.getElementById('sub-bar');
-            frame.classList.add('hidden'); guide.classList.add('hidden'); logo.classList.add('hidden'); air.classList.add('hidden'); bar.classList.add('hidden');
-            if (rev === 'guide') { guide.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '📖 <b>Шпаргалка мастера:</b> Ревизии, спасение из кирпича и печать памятки.'; return; }
-            if (rev === 'logo') { logo.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🎨 <b>Попиксельный редактор 128×64 HD:</b> Рисуйте мышкой, загружайте фото или QR-код.'; drawLogo(); return; }
-            if (rev === 'air') { air.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🎛️ <b>Лаборатория эфира:</b> Синтезатор мелодий, SDR-водопад и радар МКС над выбранным городом.'; updateSatRadar(); return; }
-            frame.classList.remove('hidden'); bar.classList.remove('hidden');
-            document.getElementById('hint-text').innerHTML = config[rev].hint; document.getElementById('fw-download-link').href = config[rev].fwUrl;
-            const list = document.getElementById('tool-list'); list.innerHTML = '<span class="tool-caption">Инструмент:</span>';
-            config[rev].tools.forEach((tool, index) => {
-                const btn = document.createElement('button');
-                btn.className = 'tool-btn' + (index === 0 ? ' active-tool' : ''); btn.textContent = tool.name;
-                btn.onclick = () => { document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active-tool')); btn.classList.add('active-tool'); frame.src = tool.url; document.getElementById('ext-link').href = tool.url; };
-                list.appendChild(btn);
-            });
-            const firstUrl = config[rev].tools[0].url; frame.src = firstUrl; document.getElementById('ext-link').href = firstUrl;
-        }
-        async function checkUsbCable() {
-            if (!('serial' in navigator)) return alert('❌ Откройте сайт в Chrome, Edge или Яндекс.Браузере.');
-            try { await navigator.serial.requestPort(); alert('✅ USB-кабель обнаружен!'); } catch (e) { alert('⚠️ Порт не выбран.'); }
-        }
-        function checkBinFile(e) {
-            const f = e.target.files[0]; if (!f) return; const kb = (f.size / 1024).toFixed(1);
-            alert(f.size <= 61440 ? `✅ "${f.name}" (${kb} КБ) — подходит для V1 / V2.` : `⚠️ "${f.name}" (${kb} КБ) — больше 60 КБ! ТОЛЬКО для V3!`); e.target.value = '';
-        }
-        function showRevInfo(r) {
-            const res = document.getElementById('q-res'); res.classList.remove('hidden');
-            res.innerHTML = { v1:'✅ <b>Ревизия V1!</b> Файлы до 60 КБ.', v2:'⚡ <b>Ревизия V2!</b> Только файлы <b>V2</b>.', v3:'🚀 <b>Ревизия V3!</b> Шейте через <b>UV Studio v3.0.0</b>.' }[r];
-        }
-        function showRescue(s) {
-            const res = document.getElementById('rescue-res'); res.classList.remove('hidden');
-            res.innerHTML = ['','🚑 Выньте АКБ на 10с, зажмите <b>PTT</b> (или <b>PTT+Бок2</b> для V3), включите и залейте прошивку.','🔊 В V2 залили файл от V1! Скачайте сборку <b>V2</b> и прошейте заново.','🔄 Войдите в режим прошивки и сделайте сброс EEPROM в <b>UVTools2</b>.'][s];
-        }
-        function printClientCard() {
-            const w = window.open('', '', 'width=500,height=440');
-            w.document.write('<h2>📻 Памятка Quansheng</h2><p><b>F+5</b> Спектр | <b>F+0</b> FM/AM/USB | <b>F+2</b> Мощность | <b>F+*</b> Сканер</p><script>window.print();<\/script>'); w.document.close();
-        }
-        // ЛОГОТИПЫ 128x64 HD
+
         const cLogo = document.getElementById('c-logo'), ctxL = cLogo.getContext('2d');
         let logoImg = null, logoInv = false, brushSize = 1, isDraw = false, drawBtn = 0;
         cLogo.onmousedown = (e) => { isDraw = true; drawBtn = e.button; paintPixel(e); }; cLogo.onmouseup = () => isDraw = false; cLogo.onmouseleave = () => isDraw = false; cLogo.onmousemove = (e) => { if (isDraw) paintPixel(e); };
@@ -313,7 +268,6 @@
         }
         function toggleBacklight() { cLogo.style.filter = cLogo.style.filter ? '' : 'brightness(0.45) contrast(1.4)'; }
 
-        // ПИАНИНО МЕЛОДИЙ + SDR-ВОДОПАД + РАДАР МКС
         let melodyNotes = [];
         function playNote(freq, name) {
             const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator();
@@ -341,3 +295,26 @@
         async function updateSatRadar() {
             const [lat, lon, city] = document.getElementById('city-sel').value.split(',');
             const c = document.getElementById('c-radar'), ctx = c.getContext('2d'), box = document.getElementById('sat-info');
+            ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 260, 130);
+            ctx.strokeStyle = '#1e293b'; ctx.beginPath(); ctx.arc(130, 65, 55, 0, 7); ctx.moveTo(70,65); ctx.lineTo(190,65); ctx.moveTo(130,5); ctx.lineTo(130,125); ctx.stroke();
+            try {
+                const r = await fetch('https://wheretheiss.at').then(x => x.json());
+                const dLat = r.latitude - (+lat), dLon = (r.longitude - (+lon)) * Math.cos((+lat) * 0.0174);
+                const dist = Math.round(111 * Math.hypot(dLat, dLon));
+                const sx = 130 + Math.max(-50, Math.min(50, dLon * 0.8)), sy = 65 - Math.max(-50, Math.min(50, dLat * 0.8));
+                ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, 7); ctx.fill();
+                ctx.fillStyle = '#fbbf24'; ctx.font = '10px monospace'; ctx.fillText('МКС', sx + 7, sy + 3);
+                const doppler = (145.800 + (dLat > 0 ? -0.002 : 0.002)).toFixed(3);
+                box.innerHTML = `🏙️ Город: <b>${city}</b><br>🛰️ МКС сейчас: <b>${r.latitude.toFixed(1)}° N, ${r.longitude.toFixed(1)}° E</b> (высота ${Math.round(r.altitude)} км)<br>📏 До станции: <b>~${dist} км</b> | Частота с Доплером: <b>${doppler} МГц</b>`;
+            } catch (e) {
+                box.innerHTML = `🏙️ Город: <b>${city}</b><br>🛰️ Частота голоса МКС: <b>145.800 МГц</b> (FM) | Спутник SO-50: <b>436.795 МГц</b>`;
+            }
+        }
+
+        const savedTheme = localStorage.getItem('qs_theme') || '';
+        document.body.className = savedTheme; document.getElementById('theme-select').value = savedTheme;
+        document.getElementById('flashed-cnt').textContent = localStorage.getItem('qs_flashed') || 0;
+        setRevision('v1');
+    </script>
+</body>
+</html>
