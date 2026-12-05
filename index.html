@@ -214,3 +214,16 @@
         }
         function printClientCard() {
             const w = window.open('', '', 'width=520,height=480');
+        function printClientCard() {
+            const w = window.open('', '', 'width=520,height=480');
+            w.document.write('<html><head><title>Памятка Quansheng</title><style>body{font-family:Arial,sans-serif;padding:20px;line-height:1.5;}h2{border-bottom:2px solid #000;padding-bottom:6px;}td{padding:4px 8px;border-bottom:1px solid #ccc;}</style></head><body><h2>📻 Памятка владельца рации Quansheng</h2><p><b>Основные горячие клавиши (F4HWN / Egzumer):</b></p><table><tr><td><b>F + 5</b></td><td>Анализатор спектра («Водопад»)</td></tr><tr><td><b>F + 0</b></td><td>Смена модуляции (FM / AM / USB)</td></tr><tr><td><b>F + 1</b></td><td>Выбор шага частоты (Step)</td></tr><tr><td><b>F + 2</b></td><td>Мощность (Low / Mid / High)</td></tr><tr><td><b>F + 8</b></td><td>Подсветка и инверсия экрана</td></tr><tr><td><b>F + *</b></td><td>Сканер частот и субтонов</td></tr></table><p style="margin-top:14px;font-size:12px;">⚠️ Не нажимайте передачу (PTT) без прикрученной антенны!</p><script>window.print();<\/script></body></html>');
+            w.document.close();
+        }
+        const savedTheme = localStorage.getItem('qs_theme') || '';
+        document.body.className = savedTheme;
+        document.getElementById('theme-select').value = savedTheme;
+        document.getElementById('flashed-cnt').textContent = localStorage.getItem('qs_flashed') || 0;
+        setRevision('v1');
+    </script>
+</body>
+</html>
