@@ -11,10 +11,11 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
         body { background: var(--bg); color: var(--tx); display: flex; flex-direction: column; height: 100vh; transition: 0.2s; }
         header { background: var(--hd); border-bottom: 1px solid var(--bd); padding: 11px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-        .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; }
+        .brand { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; flex-wrap: wrap; }
         .brand-accent { color: var(--ac); }
         .tag { background: rgba(56, 189, 248, 0.12); color: var(--ac); border: 1px solid var(--bd); font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
         .theme-sel { background: var(--btn); color: var(--tx); border: 1px solid var(--bd); padding: 5px 9px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .theme-sel:hover { border-color: var(--ac); }
         .rev-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .rev-btn { background: var(--btn); color: var(--dm); border: 1px solid var(--bd); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
         .rev-btn:hover { color: #fff; border-color: #475569; }
@@ -55,6 +56,9 @@
                 <option value="t-red">🔴 Ночная радиорубка</option>
                 <option value="t-mat">🟢 Зелёная матрица</option>
             </select>
+            <button class="theme-sel" onclick="addFlashedCount()" ondblclick="resetFlashedCount()" title="Клик: +1 рация | Двойной клик: сброс">
+                📻 Прошито: <b id="flashed-cnt">0</b> (+1)
+            </button>
         </div>
         <div class="rev-group">
             <button id="rev-v1" class="rev-btn active-v1" onclick="setRevision('v1')">Ревизия V1</button>
@@ -74,8 +78,7 @@
             <a id="ext-link" class="link-btn" href="#" target="_blank">↗</a>
         </div>
     </div>
-    <div class="hint-strip" id="hint-text"></div>
-    <main>
+    <div class="hint-strip" id="hint-text"></div><main>
         <iframe id="frame" allow="serial; usb"></iframe>
         <div id="guide-panel" class="guide-wrap hidden">
             <div class="card">
@@ -150,6 +153,15 @@
         function changeTheme(cls) {
             document.body.className = cls;
             localStorage.setItem('qs_theme', cls);
+        }
+        function addFlashedCount() {
+            const c = (+localStorage.getItem('qs_flashed') || 0) + 1;
+            localStorage.setItem('qs_flashed', c);
+            document.getElementById('flashed-cnt').textContent = c;
+        }
+        function resetFlashedCount() {
+            localStorage.setItem('qs_flashed', 0);
+            document.getElementById('flashed-cnt').textContent = 0;
         }
         function setRevision(rev) {
             ['v1', 'v2', 'v3', 'emu', 'guide'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
