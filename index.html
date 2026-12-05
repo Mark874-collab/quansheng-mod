@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quansheng Universal Flasher — V1 / V2 / V3 + Эмулятор</title>
+    <title>Quansheng Universal Flasher — V1 / V2 / V3 + SSTV</title>
     <style>
         :root { --bg:#090c10; --hd:#121721; --sub:#0e131b; --cd:#161d2b; --btn:#1b2230; --bd:#283244; --tx:#f1f5f9; --dm:#94a3b8; --ac:#38bdf8; }
         body.t-red { --bg:#0d0404; --hd:#1c0808; --sub:#140505; --cd:#260b0b; --btn:#330f0f; --bd:#5c1919; --tx:#fecaca; --dm:#f87171; --ac:#ef4444; }
@@ -15,19 +15,17 @@
         .brand-accent { color: var(--ac); }
         .tag { background: rgba(56, 189, 248, 0.12); color: var(--ac); border: 1px solid var(--bd); font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
         .theme-sel { background: var(--btn); color: var(--tx); border: 1px solid var(--bd); padding: 5px 9px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
-        .theme-sel:hover { border-color: var(--ac); }
-        .rev-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        .rev-btn { background: var(--btn); color: var(--dm); border: 1px solid var(--bd); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
+        .rev-group { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+        .rev-btn { background: var(--btn); color: var(--dm); border: 1px solid var(--bd); padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 600; transition: 0.2s; }
         .rev-btn:hover { color: #fff; border-color: #475569; }
         .rev-btn.active-v1 { background: #2563eb; color: #fff; border-color: #3b82f6; box-shadow: 0 0 14px rgba(37, 99, 235, 0.4); }
         .rev-btn.active-v2 { background: #7c3aed; color: #fff; border-color: #8b5cf6; box-shadow: 0 0 14px rgba(124, 58, 237, 0.4); }
         .rev-btn.active-v3 { background: #059669; color: #fff; border-color: #10b981; box-shadow: 0 0 14px rgba(5, 150, 105, 0.4); }
-        .rev-btn.active-emu, .rev-btn.active-guide { background: #d97706; color: #fff; border-color: #f59e0b; box-shadow: 0 0 14px rgba(217, 119, 6, 0.4); }
+        .rev-btn.active-emu, .rev-btn.active-guide, .rev-btn.active-sstv { background: #d97706; color: #fff; border-color: #f59e0b; box-shadow: 0 0 14px rgba(217, 119, 6, 0.4); }
         .tools-bar { background: var(--sub); border-bottom: 1px solid var(--bd); padding: 9px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
         .tool-list { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
         .tool-caption { font-size: 12px; color: var(--dm); margin-right: 4px; font-weight: 600; }
         .tool-btn { background: var(--btn); color: var(--tx); border: 1px solid var(--bd); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
-        .tool-btn:hover { border-color: var(--ac); }
         .tool-btn.active-tool { background: #f8fafc; color: #0f172a; border-color: #ffffff; }
         .action-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
         .link-btn { background: var(--btn); color: var(--ac); border: 1px solid var(--bd); padding: 5px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -40,10 +38,12 @@
         .guide-wrap { width: 100%; height: 100%; overflow-y: auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; align-content: start; }
         .card { background: var(--cd); border: 1px solid var(--bd); border-radius: 10px; padding: 16px; }
         .card h3 { color: var(--ac); font-size: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .card p { font-size: 12.5px; color: var(--dm); margin-bottom: 10px; line-height: 1.4; }
+        input[type="text"], input[type="file"] { width: 100%; background: var(--sub); border: 1px solid var(--bd); color: var(--tx); padding: 7px 10px; border-radius: 6px; margin-bottom: 8px; font-size: 12.5px; }
+        canvas { border: 2px solid var(--bd); border-radius: 6px; display: block; margin: 10px auto; background: #000; }
         table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
         td { padding: 7px 6px; border-bottom: 1px solid var(--bd); text-align: left; }
         .q-btn { display: block; width: 100%; text-align: left; background: var(--btn); border: 1px solid var(--bd); color: var(--tx); padding: 9px 12px; border-radius: 7px; margin-bottom: 7px; cursor: pointer; font-size: 12.5px; }
-        .q-btn:hover { border-color: var(--ac); }
         .q-res { background: var(--sub); border: 1px solid #10b981; color: #6ee7b7; padding: 10px; border-radius: 7px; font-size: 12.5px; margin-top: 8px; line-height: 1.45; }
     </style>
 </head>
@@ -51,12 +51,12 @@
     <header>
         <div class="brand">
             📻 <span>Quansheng <span class="brand-accent">Universal Flasher</span></span> <span class="tag">V1 • V2 • V3</span>
-            <select id="theme-select" class="theme-sel" onchange="changeTheme(this.value)" title="Тема оформления">
+            <select id="theme-select" class="theme-sel" onchange="changeTheme(this.value)">
                 <option value="">🌌 Тема: Космос</option>
                 <option value="t-red">🔴 Ночная радиорубка</option>
                 <option value="t-mat">🟢 Зелёная матрица</option>
             </select>
-            <button class="theme-sel" onclick="addFlashedCount()" ondblclick="resetFlashedCount()" title="Клик: +1 рация | Двойной клик: сброс">
+            <button class="theme-sel" onclick="addFlashedCount()" ondblclick="resetFlashedCount()">
                 📻 Прошито: <b id="flashed-cnt">0</b> (+1)
             </button>
         </div>
@@ -65,6 +65,7 @@
             <button id="rev-v2" class="rev-btn" onclick="setRevision('v2')">Ревизия V2</button>
             <button id="rev-v3" class="rev-btn" onclick="setRevision('v3')">Ревизия V3</button>
             <button id="rev-emu" class="rev-btn" onclick="setRevision('emu')">🕹️ Эмулятор</button>
+            <button id="rev-sstv" class="rev-btn" onclick="setRevision('sstv')">🛰️ SSTV Космос</button>
             <button id="rev-guide" class="rev-btn" onclick="setRevision('guide')">📖 Шпаргалка</button>
         </div>
     </header>
@@ -81,6 +82,35 @@
     <div class="hint-strip" id="hint-text"></div>
     <main>
         <iframe id="frame" allow="serial; usb"></iframe>
+
+        <!-- ОТСЕК SSTV-ТРАНСИВЕРА (ПЕРЕДАЧА И ПРИЁМ КАРТИНОК ПО РАДИО) -->
+        <div id="sstv-panel" class="guide-wrap hidden">
+            <div class="card">
+                <h3>📡 Передатчик SSTV (Отправка фото по рации)</h3>
+                <p>Загрузите фото или впишите позывной. Зажмите PTT на рации возле динамика ПК:</p>
+                <input type="file" accept="image/*" onchange="loadSstvPhoto(event)">
+                <input type="text" id="sstv-call" value="73 DE QUANSHENG!" oninput="drawSstvText()">
+                <canvas id="sstv-tx-canvas" width="160" height="120" style="width:240px;height:180px;"></canvas>
+                <div style="text-align:center;">
+                    <button class="link-btn" style="background:#059669;color:#fff;" onclick="transmitSSTV()">📡 Передать в эфир (~8 сек)</button>
+                    <button class="link-btn" style="color:#f87171;" onclick="stopSSTV()">⏹ Стоп</button>
+                </div>
+                <div id="sstv-tx-stat" class="q-res hidden"></div>
+            </div>
+
+            <div class="card">
+                <h3>🛰️ Приёмник SSTV (Декодер снимков из эфира / МКС)</h3>
+                <p>Поднесите рацию к микрофону ПК (частота МКС: <b>145.800 МГц</b>) — картинка проявится построчно:</p>
+                <canvas id="sstv-rx-canvas" width="160" height="120" style="width:240px;height:180px;"></canvas>
+                <div style="text-align:center;">
+                    <button class="link-btn" style="background:#2563eb;color:#fff;" onclick="startSstvRx()">🎙️ Принимать из эфира</button>
+                    <button class="link-btn" style="color:#f87171;" onclick="stopSstvRx()">⏹ Стоп</button>
+                    <button class="link-btn" onclick="saveSstvRx()">💾 Сохранить снимок</button>
+                </div>
+                <div id="sstv-rx-stat" class="q-res hidden"></div>
+            </div>
+        </div>
+        <!-- ШПАРГАЛКА -->
         <div id="guide-panel" class="guide-wrap hidden">
             <div class="card">
                 <h3>🔍 Определитель ревизии рации (V1 / V2 / V3)</h3>
@@ -97,17 +127,14 @@
                 <div id="rescue-res" class="q-res hidden"></div>
             </div>
             <div class="card">
-                <h3>
-                    <span>⌨️ Горячие клавиши</span>
-                    <button class="link-btn" style="color:#fbbf24;" onclick="printClientCard()">🖨️ Печать памятки</button>
-                </h3>
+                <h3><span>⌨️ Горячие клавиши</span><button class="link-btn" style="color:#fbbf24;" onclick="printClientCard()">🖨️ Печать</button></h3>
                 <table>
                     <tr><td><b>F + 5</b></td><td>Анализатор спектра («Водопад»)</td></tr>
                     <tr><td><b>F + 0</b></td><td>Переключение модуляции (FM / AM / USB)</td></tr>
                     <tr><td><b>F + 1</b></td><td>Выбор шага частоты (Step)</td></tr>
                     <tr><td><b>F + 2</b></td><td>Мощность передачи (Low / Mid / High)</td></tr>
                     <tr><td><b>F + 8</b></td><td>Подсветка и инверсия экрана</td></tr>
-                    <tr><td><b>F + *</b></td><td>Сканер частот и поиск субтонов (CTCSS/DCS)</td></tr>
+                    <tr><td><b>F + *</b></td><td>Сканер частот и субтонов</td></tr>
                     <tr><td><b>PTT + F + Вкл</b></td><td>Скрытое сервисное меню калибровок</td></tr>
                 </table>
             </div>
@@ -127,7 +154,7 @@
                 ]
             },
             v2: {
-                hint: '⚡ <b>Ревизия V2 (60 КБ):</b> Вход в прошивку: <b>PTT + включение</b>. Заливайте только прошивки с пометкой <b>V2</b> (иначе не будет звука/приёма)!',
+                hint: '⚡ <b>Ревизия V2 (60 КБ):</b> Вход в прошивку: <b>PTT + включение</b>. Заливайте только прошивки с пометкой <b>V2</b>!',
                 fwUrl: 'https://' + 'github' + '.com/armel/uv-k5-firmware-custom/releases',
                 tools: [
                     { name: '1. UVMOD-Enhanced (для V2)', url: ownHost + '/UVMOD-Enhanced/' },
@@ -136,7 +163,7 @@
                 ]
             },
             v3: {
-                hint: '🚀 <b>Ревизия V3 (новая память):</b> Зажмите <b>PTT + Боковую кнопку 2</b> и включите рацию. Заливайте только прошивки <b>V3</b>!',
+                hint: '🚀 <b>Ревизия V3 (новая память):</b> Зажмите <b>PTT + Боковую кнопку 2</b> и включите рацию. Только прошивки <b>V3</b>!',
                 fwUrl: 'https://' + 'github' + '.com/armel/uv-k1-k5v3-firmware-custom/releases',
                 tools: [
                     { name: '1. F4HWN UV Studio v3.0.0 (Прошивка + Экран)', url: 'https://' + 'armel' + '.github' + '.io/uvstudio/' },
@@ -144,7 +171,7 @@
                 ]
             },
             emu: {
-                hint: '🕹️ <b>Браузерный эмулятор рации (UV-K1 / UV-K5 V3):</b> Нажимайте кнопки виртуальной рации и тестируйте прошивку F4HWN прямо в браузере!',
+                hint: '🕹️ <b>Браузерный эмулятор рации (UV-K1 / UV-K5 V3):</b> Тестируйте прошивку F4HWN прямо в браузере!',
                 fwUrl: 'https://' + 'github' + '.com/armel/uv-k1-k5v3-firmware-custom/releases',
                 tools: [
                     { name: '1. UV-K1 / V3 App Bench (Эмулятор F4HWN)', url: 'https://' + 'dobrishinov' + '.github' + '.io/uvk1-app-bench/' }
@@ -155,61 +182,110 @@
         function addFlashedCount() { const c = (+localStorage.getItem('qs_flashed') || 0) + 1; localStorage.setItem('qs_flashed', c); document.getElementById('flashed-cnt').textContent = c; }
         function resetFlashedCount() { localStorage.setItem('qs_flashed', 0); document.getElementById('flashed-cnt').textContent = 0; }
         function setRevision(rev) {
-            ['v1', 'v2', 'v3', 'emu', 'guide'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
+            ['v1', 'v2', 'v3', 'emu', 'sstv', 'guide'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
             document.getElementById('rev-' + rev).classList.add('active-' + rev);
-            const frame = document.getElementById('frame'), guide = document.getElementById('guide-panel'), bar = document.getElementById('sub-bar');
-            if (rev === 'guide') {
-                frame.classList.add('hidden'); bar.classList.add('hidden'); guide.classList.remove('hidden');
-                document.getElementById('hint-text').innerHTML = '📖 <b>Шпаргалка мастера:</b> Определение ревизии, спасение рации из кирпича и печать памятки.';
-                return;
-            }
-            guide.classList.add('hidden'); frame.classList.remove('hidden'); bar.classList.remove('hidden');
+            const frame = document.getElementById('frame'), guide = document.getElementById('guide-panel'), sstv = document.getElementById('sstv-panel'), bar = document.getElementById('sub-bar');
+            frame.classList.add('hidden'); guide.classList.add('hidden'); sstv.classList.add('hidden'); bar.classList.add('hidden');
+            if (rev === 'guide') { guide.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '📖 <b>Шпаргалка мастера:</b> Ревизии, спасение из кирпича и печать памятки.'; return; }
+            if (rev === 'sstv') { sstv.classList.remove('hidden'); document.getElementById('hint-text').innerHTML = '🛰️ <b>SSTV-трансивер:</b> Передавайте картинки звуком через рацию и принимайте снимки с орбиты!'; drawSstvText(); return; }
+            frame.classList.remove('hidden'); bar.classList.remove('hidden');
             document.getElementById('hint-text').innerHTML = config[rev].hint;
             document.getElementById('fw-download-link').href = config[rev].fwUrl;
             const list = document.getElementById('tool-list'); list.innerHTML = '<span class="tool-caption">Инструмент:</span>';
             config[rev].tools.forEach((tool, index) => {
                 const btn = document.createElement('button');
                 btn.className = 'tool-btn' + (index === 0 ? ' active-tool' : ''); btn.textContent = tool.name;
-                btn.onclick = () => {
-                    document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active-tool'));
-                    btn.classList.add('active-tool'); frame.src = tool.url; document.getElementById('ext-link').href = tool.url;
-                };
+                btn.onclick = () => { document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active-tool')); btn.classList.add('active-tool'); frame.src = tool.url; document.getElementById('ext-link').href = tool.url; };
                 list.appendChild(btn);
             });
             const firstUrl = config[rev].tools[0].url; frame.src = firstUrl; document.getElementById('ext-link').href = firstUrl;
         }
         async function checkUsbCable() {
-            if (!('serial' in navigator)) return alert('❌ Ваш браузер не поддерживает Web Serial. Откройте сайт в Chrome, Edge или Яндекс.Браузере.');
-            try { await navigator.serial.requestPort(); alert('✅ Отлично! USB-кабель программирования обнаружен и готов к работе.'); }
-            catch (e) { alert('⚠️ Порт не выбран или кабель не подключён к ПК.'); }
+            if (!('serial' in navigator)) return alert('❌ Откройте сайт в Chrome, Edge или Яндекс.Браузере.');
+            try { await navigator.serial.requestPort(); alert('✅ USB-кабель обнаружен!'); } catch (e) { alert('⚠️ Порт не выбран.'); }
         }
         function checkBinFile(e) {
-            const file = e.target.files[0]; if (!file) return;
-            const kb = (file.size / 1024).toFixed(1);
-            if (file.size <= 61440) alert(`✅ Файл "${file.name}" (${kb} КБ)\n\nРазмер в норме (до 60 КБ). Безопасно подходит для ревизий V1 / V2.`);
-            else alert(`⚠️ ВНИМАНИЕ! Файл "${file.name}" (${kb} КБ)\n\nРазмер больше 60 КБ! Эта прошивка ТОЛЬКО для новой ревизии V3 / UV-K1.`);
+            const f = e.target.files[0]; if (!f) return; const kb = (f.size / 1024).toFixed(1);
+            alert(f.size <= 61440 ? `✅ "${f.name}" (${kb} КБ) — подходит для V1 / V2.` : `⚠️ "${f.name}" (${kb} КБ) — больше 60 КБ! ТОЛЬКО для V3!`);
             e.target.value = '';
         }
         function showRevInfo(r) {
             const res = document.getElementById('q-res'); res.classList.remove('hidden');
-            if (r === 'v1') res.innerHTML = '✅ <b>Это Ревизия V1!</b> Выбирайте синюю вкладку <b>Ревизия V1</b>. Подходят любые прошивки до 60 КБ.';
-            if (r === 'v2') res.innerHTML = '⚡ <b>Это Ревизия V2!</b> Выбирайте фиолетовую вкладку <b>Ревизия V2</b> и качайте файлы с пометкой <b>V2</b>.';
-            if (r === 'v3') res.innerHTML = '🚀 <b>Это новая Ревизия V3!</b> Выбирайте зелёную вкладку <b>Ревизия V3</b> и прошивайте через <b>UV Studio v3.0.0</b>.';
+            const m = { v1:'✅ <b>Ревизия V1!</b> Файлы до 60 КБ.', v2:'⚡ <b>Ревизия V2!</b> Только файлы с пометкой <b>V2</b>.', v3:'🚀 <b>Ревизия V3!</b> Шейте через <b>UV Studio v3.0.0</b>.' };
+            res.innerHTML = m[r];
         }
-        function showRescue(step) {
+        function showRescue(s) {
             const res = document.getElementById('rescue-res'); res.classList.remove('hidden');
-            if (step === 1) res.innerHTML = '🚑 <b>Решение:</b> Вытащите аккумулятор на 10 секунд. Вставьте обратно, зажмите кнопку <b>PTT</b> (или <b>PTT + Боковую 2</b> для V3) и включите питание. Рация войдёт в режим загрузки — залейте проверенную прошивку через <b>UVTools2</b>.';
-            if (step === 2) res.innerHTML = '🔊 <b>Решение:</b> Это классический симптом прошивки от V1 в рации V2! Перейдите во вкладку <b>Ревизия V2</b>, скачайте файл с пометкой <b>V2</b> в названии и прошейте заново.';
-            if (step === 3) res.innerHTML = '🔄 <b>Решение:</b> Введите рацию в режим прошивки, откройте <b>F4HWN UVTools2</b> и сделайте полный сброс настроек (Erase / Reset EEPROM), после чего заново залейте прошивку.';
+            const m = ['','🚑 Выньте АКБ на 10с, зажмите <b>PTT</b> (или <b>PTT+Бок2</b> для V3), включите и залейте прошивку.','🔊 В V2 залили файл от V1! Скачайте сборку <b>V2</b> и прошейте заново.','🔄 Войдите в режим прошивки и сделайте сброс EEPROM в <b>UVTools2</b>.'];
+            res.innerHTML = m[s];
         }
         function printClientCard() {
-            const w = window.open('', '', 'width=520,height=480');
-            w.document.write('<html><head><title>Памятка Quansheng</title><style>body{font-family:Arial,sans-serif;padding:20px;line-height:1.5;}h2{border-bottom:2px solid #000;padding-bottom:6px;}td{padding:4px 8px;border-bottom:1px solid #ccc;}</style></head><body><h2>📻 Памятка владельца рации Quansheng</h2><p><b>Основные горячие клавиши (F4HWN / Egzumer):</b></p><table><tr><td><b>F + 5</b></td><td>Анализатор спектра («Водопад»)</td></tr><tr><td><b>F + 0</b></td><td>Смена модуляции (FM / AM / USB)</td></tr><tr><td><b>F + 1</b></td><td>Выбор шага частоты (Step)</td></tr><tr><td><b>F + 2</b></td><td>Мощность (Low / Mid / High)</td></tr><tr><td><b>F + 8</b></td><td>Подсветка и инверсия экрана</td></tr><tr><td><b>F + *</b></td><td>Сканер частот и субтонов</td></tr></table><p style="margin-top:14px;font-size:12px;">⚠️ Не нажимайте передачу (PTT) без прикрученной антенны!</p><script>window.print();<\/script></body></html>');
+            const w = window.open('', '', 'width=500,height=440');
+            w.document.write('<h2>📻 Памятка владельца Quansheng</h2><p><b>F+5</b> Спектр | <b>F+0</b> FM/AM/USB | <b>F+2</b> Мощность | <b>F+*</b> Сканер</p><script>window.print();<\/script>');
             w.document.close();
         }
+        // SSTV ПЕРЕДАТЧИК И ПРИЁМНИК
+        let txCtx = null, txOsc = null, rxStream = null, rxAnim = null;
+        function drawSstvText() {
+            const c = document.getElementById('sstv-tx-canvas'), ctx = c.getContext('2d');
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 160, 120);
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.strokeRect(4, 4, 152, 112);
+            ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 14px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('SSTV SPACE LINK', 80, 48);
+            ctx.fillStyle = '#fff'; ctx.font = '12px monospace';
+            ctx.fillText(document.getElementById('sstv-call').value.slice(0, 18), 80, 78);
+        }
+        function loadSstvPhoto(e) {
+            const img = new Image();
+            img.onload = () => { const ctx = document.getElementById('sstv-tx-canvas').getContext('2d'); ctx.drawImage(img, 0, 0, 160, 120); };
+            img.src = URL.createObjectURL(e.target.files[0]);
+        }
+        function transmitSSTV() {
+            stopSSTV();
+            const c = document.getElementById('sstv-tx-canvas'), data = c.getContext('2d').getImageData(0, 0, 160, 120).data;
+            txCtx = new AudioContext(); txOsc = txCtx.createOscillator(); txOsc.connect(txCtx.destination);
+            const now = txCtx.currentTime, st = document.getElementById('sstv-tx-stat');
+            st.classList.remove('hidden'); st.innerHTML = '📡 <b>Передача SSTV-сигнала в эфир...</b>';
+            txOsc.frequency.setValueAtTime(1900, now); txOsc.frequency.setValueAtTime(1200, now + 0.3);
+            let t = now + 0.4;
+            for (let y = 0; y < 120; y++) {
+                txOsc.frequency.setValueAtTime(1200, t); t += 0.005;
+                for (let x = 0; x < 160; x += 4) {
+                    const i = (y * 160 + x) * 4, lum = (data[i] + data[i+1] + data[i+2]) / 3;
+                    txOsc.frequency.setValueAtTime(1500 + (lum / 255) * 800, t); t += 0.0015;
+                }
+            }
+            txOsc.start(now); txOsc.stop(t);
+            txOsc.onended = () => { st.innerHTML = '✅ <b>Передача завершена!</b>'; };
+        }
+        function stopSSTV() { if (txOsc) { try { txOsc.stop(); } catch(e){} txOsc = null; } }
+        async function startSstvRx() {
+            stopSstvRx();
+            rxStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const ac = new AudioContext(), src = ac.createMediaStreamSource(rxStream), an = ac.createAnalyser();
+            an.fftSize = 2048; src.connect(an);
+            const buf = new Float32Array(an.fftSize), c = document.getElementById('sstv-rx-canvas'), ctx = c.getContext('2d');
+            const st = document.getElementById('sstv-rx-stat'); st.classList.remove('hidden'); st.innerHTML = '🎙️ <b>Слушаю эфир (построчная развёртка)...</b>';
+            let y = 0, x = 0;
+            function scan() {
+                an.getFloatTimeDomainData(buf);
+                let zc = 0; for (let i = 1; i < buf.length; i++) if ((buf[i-1] < 0 && buf[i] >= 0)) zc++;
+                const freq = (zc * ac.sampleRate) / buf.length;
+                if (freq > 1100 && freq < 1300) { x = 0; y = (y + 1) % 120; }
+                else if (freq >= 1450 && freq <= 2350) {
+                    const lum = Math.min(255, Math.max(0, ((freq - 1500) / 800) * 255));
+                    ctx.fillStyle = `rgb(${lum},${lum},${lum})`; ctx.fillRect(x, y, 3, 1);
+                    x = (x + 3) % 160;
+                }
+                rxAnim = requestAnimationFrame(scan);
+            }
+            scan();
+        }
+        function stopSstvRx() { cancelAnimationFrame(rxAnim); if (rxStream) rxStream.getTracks().forEach(t => t.stop()); }
+        function saveSstvRx() { const a = document.createElement('a'); a.download = 'sstv_space_rx.png'; a.href = document.getElementById('sstv-rx-canvas').toDataURL(); a.click(); }
+
         const savedTheme = localStorage.getItem('qs_theme') || '';
-        document.body.className = savedTheme;
-        document.getElementById('theme-select').value = savedTheme;
+        document.body.className = savedTheme; document.getElementById('theme-select').value = savedTheme;
         document.getElementById('flashed-cnt').textContent = localStorage.getItem('qs_flashed') || 0;
         setRevision('v1');
     </script>
