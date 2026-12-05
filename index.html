@@ -151,19 +151,9 @@
                 ]
             }
         };
-        function changeTheme(cls) {
-            document.body.className = cls;
-            localStorage.setItem('qs_theme', cls);
-        }
-        function addFlashedCount() {
-            const c = (+localStorage.getItem('qs_flashed') || 0) + 1;
-            localStorage.setItem('qs_flashed', c);
-            document.getElementById('flashed-cnt').textContent = c;
-        }
-        function resetFlashedCount() {
-            localStorage.setItem('qs_flashed', 0);
-            document.getElementById('flashed-cnt').textContent = 0;
-        }
+        function changeTheme(cls) { document.body.className = cls; localStorage.setItem('qs_theme', cls); }
+        function addFlashedCount() { const c = (+localStorage.getItem('qs_flashed') || 0) + 1; localStorage.setItem('qs_flashed', c); document.getElementById('flashed-cnt').textContent = c; }
+        function resetFlashedCount() { localStorage.setItem('qs_flashed', 0); document.getElementById('flashed-cnt').textContent = 0; }
         function setRevision(rev) {
             ['v1', 'v2', 'v3', 'emu', 'guide'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
             document.getElementById('rev-' + rev).classList.add('active-' + rev);
@@ -212,8 +202,6 @@
             if (step === 2) res.innerHTML = '🔊 <b>Решение:</b> Это классический симптом прошивки от V1 в рации V2! Перейдите во вкладку <b>Ревизия V2</b>, скачайте файл с пометкой <b>V2</b> в названии и прошейте заново.';
             if (step === 3) res.innerHTML = '🔄 <b>Решение:</b> Введите рацию в режим прошивки, откройте <b>F4HWN UVTools2</b> и сделайте полный сброс настроек (Erase / Reset EEPROM), после чего заново залейте прошивку.';
         }
-        function printClientCard() {
-            const w = window.open('', '', 'width=520,height=480');
         function printClientCard() {
             const w = window.open('', '', 'width=520,height=480');
             w.document.write('<html><head><title>Памятка Quansheng</title><style>body{font-family:Arial,sans-serif;padding:20px;line-height:1.5;}h2{border-bottom:2px solid #000;padding-bottom:6px;}td{padding:4px 8px;border-bottom:1px solid #ccc;}</style></head><body><h2>📻 Памятка владельца рации Quansheng</h2><p><b>Основные горячие клавиши (F4HWN / Egzumer):</b></p><table><tr><td><b>F + 5</b></td><td>Анализатор спектра («Водопад»)</td></tr><tr><td><b>F + 0</b></td><td>Смена модуляции (FM / AM / USB)</td></tr><tr><td><b>F + 1</b></td><td>Выбор шага частоты (Step)</td></tr><tr><td><b>F + 2</b></td><td>Мощность (Low / Mid / High)</td></tr><tr><td><b>F + 8</b></td><td>Подсветка и инверсия экрана</td></tr><tr><td><b>F + *</b></td><td>Сканер частот и субтонов</td></tr></table><p style="margin-top:14px;font-size:12px;">⚠️ Не нажимайте передачу (PTT) без прикрученной антенны!</p><script>window.print();<\/script></body></html>');
