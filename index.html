@@ -5,46 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quansheng Universal Flasher — V1 / V2 / V3 + Эмулятор</title>
     <style>
+        :root { --bg:#090c10; --hd:#121721; --sub:#0e131b; --cd:#161d2b; --btn:#1b2230; --bd:#283244; --tx:#f1f5f9; --dm:#94a3b8; --ac:#38bdf8; }
+        body.t-red { --bg:#0d0404; --hd:#1c0808; --sub:#140505; --cd:#260b0b; --btn:#330f0f; --bd:#5c1919; --tx:#fecaca; --dm:#f87171; --ac:#ef4444; }
+        body.t-mat { --bg:#020a02; --hd:#051705; --sub:#031003; --cd:#082408; --btn:#0d330d; --bd:#166534; --tx:#bbf7d0; --dm:#4ade80; --ac:#22c55e; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
-        body { background: #090c10; color: #f1f5f9; display: flex; flex-direction: column; height: 100vh; }
-        header { background: #121721; border-bottom: 1px solid #283244; padding: 11px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        body { background: var(--bg); color: var(--tx); display: flex; flex-direction: column; height: 100vh; transition: 0.2s; }
+        header { background: var(--hd); border-bottom: 1px solid var(--bd); padding: 11px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
         .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; }
-        .brand-accent { color: #38bdf8; }
-        .tag { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
-        .rev-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .rev-btn { background: #1b2230; color: #94a3b8; border: 1px solid #283244; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
+        .brand-accent { color: var(--ac); }
+        .tag { background: rgba(56, 189, 248, 0.12); color: var(--ac); border: 1px solid var(--bd); font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
+        .theme-sel { background: var(--btn); color: var(--tx); border: 1px solid var(--bd); padding: 5px 9px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .rev-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .rev-btn { background: var(--btn); color: var(--dm); border: 1px solid var(--bd); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
         .rev-btn:hover { color: #fff; border-color: #475569; }
         .rev-btn.active-v1 { background: #2563eb; color: #fff; border-color: #3b82f6; box-shadow: 0 0 14px rgba(37, 99, 235, 0.4); }
         .rev-btn.active-v2 { background: #7c3aed; color: #fff; border-color: #8b5cf6; box-shadow: 0 0 14px rgba(124, 58, 237, 0.4); }
         .rev-btn.active-v3 { background: #059669; color: #fff; border-color: #10b981; box-shadow: 0 0 14px rgba(5, 150, 105, 0.4); }
         .rev-btn.active-emu, .rev-btn.active-guide { background: #d97706; color: #fff; border-color: #f59e0b; box-shadow: 0 0 14px rgba(217, 119, 6, 0.4); }
-        .tools-bar { background: #0e131b; border-bottom: 1px solid #283244; padding: 9px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .tools-bar { background: var(--sub); border-bottom: 1px solid var(--bd); padding: 9px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
         .tool-list { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-        .tool-caption { font-size: 12px; color: #94a3b8; margin-right: 4px; font-weight: 600; }
-        .tool-btn { background: #1b2230; color: #cbd5e1; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
-        .tool-btn:hover { background: #283347; color: #fff; }
+        .tool-caption { font-size: 12px; color: var(--dm); margin-right: 4px; font-weight: 600; }
+        .tool-btn { background: var(--btn); color: var(--tx); border: 1px solid var(--bd); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+        .tool-btn:hover { border-color: var(--ac); }
         .tool-btn.active-tool { background: #f8fafc; color: #0f172a; border-color: #ffffff; }
         .action-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-        .link-btn { background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25); padding: 5px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600; cursor: pointer; }
-        .link-btn:hover { background: rgba(56, 189, 248, 0.2); color: #fff; }
-        .hint-strip { background: #141a24; border-bottom: 1px solid #283244; padding: 7px 22px; font-size: 12.5px; color: #cbd5e1; }
+        .link-btn { background: var(--btn); color: var(--ac); border: 1px solid var(--bd); padding: 5px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .link-btn:hover { border-color: var(--ac); color: #fff; }
+        .hint-strip { background: var(--hd); border-bottom: 1px solid var(--bd); padding: 7px 22px; font-size: 12.5px; color: var(--tx); }
         .hint-strip b { color: #fbbf24; }
-        main { flex: 1; width: 100%; height: 100%; background: #090c10; overflow: hidden; }
+        main { flex: 1; width: 100%; height: 100%; background: var(--bg); overflow: hidden; }
         iframe { width: 100%; height: 100%; border: none; background: #ffffff; }
         .hidden { display: none !important; }
         .guide-wrap { width: 100%; height: 100%; overflow-y: auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; align-content: start; }
-        .card { background: #161d2b; border: 1px solid #283244; border-radius: 10px; padding: 16px; }
-        .card h3 { color: #38bdf8; font-size: 15px; margin-bottom: 10px; }
+        .card { background: var(--cd); border: 1px solid var(--bd); border-radius: 10px; padding: 16px; }
+        .card h3 { color: var(--ac); font-size: 15px; margin-bottom: 10px; }
         table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-        td { padding: 7px 6px; border-bottom: 1px solid #283244; text-align: left; }
-        .q-btn { display: block; width: 100%; text-align: left; background: #1e2638; border: 1px solid #334155; color: #fff; padding: 9px 12px; border-radius: 7px; margin-bottom: 7px; cursor: pointer; font-size: 12.5px; }
-        .q-btn:hover { border-color: #38bdf8; }
-        .q-res { background: #064e3b; border: 1px solid #10b981; color: #a7f3d0; padding: 10px; border-radius: 7px; font-size: 12.5px; margin-top: 8px; }
+        td { padding: 7px 6px; border-bottom: 1px solid var(--bd); text-align: left; }
+        .q-btn { display: block; width: 100%; text-align: left; background: var(--btn); border: 1px solid var(--bd); color: var(--tx); padding: 9px 12px; border-radius: 7px; margin-bottom: 7px; cursor: pointer; font-size: 12.5px; }
+        .q-btn:hover { border-color: var(--ac); }
+        .q-res { background: var(--sub); border: 1px solid #10b981; color: #6ee7b7; padding: 10px; border-radius: 7px; font-size: 12.5px; margin-top: 8px; line-height: 1.45; }
     </style>
 </head>
 <body>
     <header>
-        <div class="brand">📻 <span>Quansheng <span class="brand-accent">Universal Flasher</span></span> <span class="tag">V1 • V2 • V3</span></div>
+        <div class="brand">
+            📻 <span>Quansheng <span class="brand-accent">Universal Flasher</span></span> <span class="tag">V1 • V2 • V3</span>
+            <select id="theme-select" class="theme-sel" onchange="changeTheme(this.value)" title="Тема оформления">
+                <option value="">🌌 Тема: Космос</option>
+                <option value="t-red">🔴 Ночная радиорубка</option>
+                <option value="t-mat">🟢 Зелёная матрица</option>
+            </select>
+        </div>
         <div class="rev-group">
             <button id="rev-v1" class="rev-btn active-v1" onclick="setRevision('v1')">Ревизия V1</button>
             <button id="rev-v2" class="rev-btn" onclick="setRevision('v2')">Ревизия V2</button>
@@ -57,8 +68,8 @@
         <div class="tool-list" id="tool-list"></div>
         <div class="action-links">
             <input type="file" id="bin-input" accept=".bin" style="display:none" onchange="checkBinFile(event)">
-            <button class="link-btn" style="color:#fbbf24;border-color:rgba(251,191,36,0.35);" onclick="document.getElementById('bin-input').click()">🛡️ Проверить .BIN</button>
-            <button class="link-btn" style="color:#34d399;border-color:rgba(52,211,153,0.3);" onclick="checkUsbCable()">🔌 Проверить USB</button>
+            <button class="link-btn" style="color:#fbbf24;" onclick="document.getElementById('bin-input').click()">🛡️ Проверить .BIN</button>
+            <button class="link-btn" style="color:#34d399;" onclick="checkUsbCable()">🔌 Проверить USB</button>
             <a id="fw-download-link" class="link-btn" href="#" target="_blank">📥 Скачать прошивки</a>
             <a id="ext-link" class="link-btn" href="#" target="_blank">↗</a>
         </div>
@@ -73,6 +84,13 @@
                 <button class="q-btn" onclick="showRevInfo('v2')">2. На наклейке написано <b>V2</b> (или пропал звук от прошивки V1)</button>
                 <button class="q-btn" onclick="showRevInfo('v3')">3. Новая рация V3 / UV-K1, вход через <b>PTT + Боковую кнопку 2</b></button>
                 <div id="q-res" class="q-res hidden"></div>
+            </div>
+            <div class="card">
+                <h3>🚑 Спасатель из «кирпича» (Восстановление)</h3>
+                <button class="q-btn" onclick="showRescue(1)">1. Рация не включается или постоянно горит белый фонарик</button>
+                <button class="q-btn" onclick="showRescue(2)">2. Рация включается, но полностью пропал звук и приём</button>
+                <button class="q-btn" onclick="showRescue(3)">3. Рация зависла на заставке (бутлуп) или сбился экран</button>
+                <div id="rescue-res" class="q-res hidden"></div>
             </div>
             <div class="card">
                 <h3>⌨️ Горячие клавиши F4HWN и Egzumer</h3>
@@ -126,13 +144,17 @@
                 ]
             }
         };
+        function changeTheme(cls) {
+            document.body.className = cls;
+            localStorage.setItem('qs_theme', cls);
+        }
         function setRevision(rev) {
             ['v1', 'v2', 'v3', 'emu', 'guide'].forEach(r => document.getElementById('rev-' + r).className = 'rev-btn');
             document.getElementById('rev-' + rev).classList.add('active-' + rev);
             const frame = document.getElementById('frame'), guide = document.getElementById('guide-panel'), bar = document.getElementById('sub-bar');
             if (rev === 'guide') {
                 frame.classList.add('hidden'); bar.classList.add('hidden'); guide.classList.remove('hidden');
-                document.getElementById('hint-text').innerHTML = '📖 <b>Шпаргалка мастера:</b> Определение ревизии платы и комбинации горячих клавиш.';
+                document.getElementById('hint-text').innerHTML = '📖 <b>Шпаргалка мастера:</b> Определение ревизии, спасение рации из кирпича и горячие клавиши.';
                 return;
             }
             guide.classList.add('hidden'); frame.classList.remove('hidden'); bar.classList.remove('hidden');
@@ -168,6 +190,15 @@
             if (r === 'v2') res.innerHTML = '⚡ <b>Это Ревизия V2!</b> Выбирайте фиолетовую вкладку <b>Ревизия V2</b> и качайте файлы с пометкой <b>V2</b>.';
             if (r === 'v3') res.innerHTML = '🚀 <b>Это новая Ревизия V3!</b> Выбирайте зелёную вкладку <b>Ревизия V3</b> и прошивайте через <b>UV Studio v3.0.0</b>.';
         }
+        function showRescue(step) {
+            const res = document.getElementById('rescue-res'); res.classList.remove('hidden');
+            if (step === 1) res.innerHTML = '🚑 <b>Решение:</b> Вытащите аккумулятор на 10 секунд. Вставьте обратно, зажмите кнопку <b>PTT</b> (или <b>PTT + Боковую 2</b> для V3) и включите питание. Рация войдёт в режим загрузки — залейте проверенную прошивку через <b>UVTools2</b>.';
+            if (step === 2) res.innerHTML = '🔊 <b>Решение:</b> Это классический симптом прошивки от V1 в рации V2! Перейдите во вкладку <b>Ревизия V2</b>, скачайте файл с пометкой <b>V2</b> в названии и прошейте заново.';
+            if (step === 3) res.innerHTML = '🔄 <b>Решение:</b> Введите рацию в режим прошивки, откройте <b>F4HWN UVTools2</b> и сделайте полный сброс настроек (Erase / Reset EEPROM), после чего заново залейте прошивку.';
+        }
+        const savedTheme = localStorage.getItem('qs_theme') || '';
+        document.body.className = savedTheme;
+        document.getElementById('theme-select').value = savedTheme;
         setRevision('v1');
     </script>
 </body>
