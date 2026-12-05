@@ -118,7 +118,71 @@
             </div>
         </div>
         <!-- ШПАРГАЛКА PRO (ВСЕ ФУНКЦИИ) -->
-        <div id="guide-panel" class="guide-wrap hidden">
+        <div id="guide-panel" class="guide-wrap hidden">        <div id="air-panel" class="guide-wrap hidden">
+            <div class="card">
+                <h3><span>🎹 Пианино (18 мелодий)</span>
+                    <select id="mel-wave" class="theme-sel">
+                        <option value="square">📻 Тембр: Рация</option>
+                        <option value="sine">🎹 Тембр: Синт</option>
+                        <option value="sawtooth">🕹️ Тембр: 8-бит</option>
+                    </select>
+                </h3>
+                <div class="piano">
+                    <button class="pkey" onclick="playNote(523)">До</button><button class="pkey" onclick="playNote(587)">Ре</button><button class="pkey" onclick="playNote(659)">Ми</button><button class="pkey" onclick="playNote(698)">Фа</button><button class="pkey" onclick="playNote(784)">Соль</button><button class="pkey" onclick="playNote(880)">Ля</button><button class="pkey" onclick="playNote(988)">Си</button><button class="pkey" onclick="playNote(1046)">До2</button>
+                </div>
+                <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:7px;">
+                    <button class="link-btn" onclick="playPreset('bumer')">🚗 Бумер</button>
+                    <button class="link-btn" onclick="playPreset('brigada')">🕶️ Бригада</button>
+                    <button class="link-btn" onclick="playPreset('gent')">🎩 Джентльмены</button>
+                    <button class="link-btn" onclick="playPreset('term')">🤖 Терминатор</button>
+                    <button class="link-btn" onclick="playPreset('mk')">🐉 Mortal Kombat</button>
+                    <button class="link-btn" onclick="playPreset('tetris')">🧱 Тетрис</button>
+                    <button class="link-btn" onclick="playPreset('pirates')">🏴‍☠️ Пираты</button>
+                    <button class="link-btn" onclick="playPreset('ghost')">👻 Охотники</button>
+                    <button class="link-btn" onclick="playPreset('starwars')">⭐ Зв. войны</button>
+                    <button class="link-btn" onclick="playPreset('mario')">🍄 Марио</button>
+                    <button class="link-btn" onclick="playPreset('nokia')">📱 Nokia</button>
+                    <button class="link-btn" onclick="playPreset('mission')">🕵️ Миссия</button>
+                    <button class="link-btn" onclick="playPreset('xfiles')">🛸 X-Files</button>
+                    <button class="link-btn" onclick="playPreset('kalinka')">💃 Калинка</button>
+                    <button class="link-btn" onclick="playPreset('sektor')">🎸 Сектор Газа</button>
+                    <button class="link-btn" onclick="playPreset('anthem')">🇷🇺 Гимн</button>
+                    <button class="link-btn" onclick="playPreset('siren')">🚨 Сирена</button>
+                </div>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                    <button class="link-btn" style="background:#059669; color:#fff;" onclick="downloadMelodyWAV()">💾 Скачать .WAV</button>
+                    <button class="link-btn" style="background:#2563eb; color:#fff;" onclick="copyMelodyCode()">📋 Код</button>
+                    <button class="link-btn" style="color:#f87171;" onclick="melodyNotes=[];document.getElementById('mel-code').textContent='Очищено...'">🧹</button>
+                </div>
+                <div id="mel-code" class="q-res">Нажмите клавиши или выберите мелодию...</div>
+            </div>
+            <div class="card">
+                <h3>🌊 SDR-водопад + 📟 Декодер Морзе</h3>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                    <button class="link-btn" style="background:#059669; color:#fff;" onclick="startSDR()">🎙️ Запуск SDR + Морзе</button>
+                    <button class="link-btn" style="color:#f87171;" onclick="stopSDR()">⏹ Стоп</button>
+                </div>
+                <canvas id="c-sdr" width="320" height="110" style="width:100%;height:110px;background:#000;"></canvas>
+                <div id="morse-rx" class="q-res">📟 Декодер Морзе из эфира: ожидание сигнала...</div>
+            </div>
+
+            <div class="card">
+                <h3><span>🛰️ HD-Радар спутников</span><button class="link-btn" onclick="updateSatRadar()">🔄 Обновить</button></h3>
+                <div style="display:flex; gap:5px;">
+                    <select id="city-sel" class="inp" onchange="updateSatRadar()">
+                        <option value="54.19,37.61,Тула">📍 Тула</option><option value="55.75,37.61,Москва">📍 Москва</option><option value="59.93,30.33,Санкт-Петербург">📍 Санкт-Петербург</option><option value="56.83,60.60,Екатеринбург">📍 Екатеринбург</option><option value="55.00,82.93,Новосибирск">📍 Новосибирск</option><option value="55.79,49.12,Казань">📍 Казань</option><option value="56.32,44.00,Нижний Новгород">📍 Нижний Новгород</option><option value="53.19,50.10,Самара">📍 Самара</option><option value="47.23,39.70,Ростов-на-Дону">📍 Ростов-на-Дону</option><option value="45.03,38.97,Краснодар">📍 Краснодар</option><option value="51.67,39.18,Воронеж">📍 Воронеж</option><option value="43.58,39.72,Сочи">📍 Сочи</option><option value="43.11,131.88,Владивосток">📍 Владивосток</option><option value="54.71,20.45,Калининград">📍 Калининград</option>
+                    </select>
+                    <select id="sat-sel" class="inp" onchange="updateSatRadar()">
+                        <option value="25544,МКС (ISS),145.800">🛰️ МКС (145.800)</option>
+                        <option value="27607,SO-50,436.795">🛰️ SO-50 (436.795)</option>
+                        <option value="43017,AO-91,145.960">🛰️ AO-91 (145.960)</option>
+                        <option value="33591,NOAA-19,137.100">🌦️ NOAA-19 (137.100)</option>
+                    </select>
+                </div>
+                <canvas id="c-radar" width="520" height="240" style="width:100%;height:130px;background:#020617;"></canvas>
+                <div id="sat-info" class="q-res">Загрузка орбиты...</div>
+            </div>
+        </div>
             <div class="card no-print">
                 <h3>🔍 Определитель ревизии (V1 / V2 / V3)</h3>
                 <button class="q-btn" onclick="showRevInfo('v1')">1. Нет пометки V2/V3 под АКБ, вход через <b>PTT</b></button>
